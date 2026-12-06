@@ -54,3 +54,6 @@ These are relevant roles to discuss, not a list of titles previously held. Scope
 - The public workbench uses fictional examples, sends no live model request and is not a claimed client result.
 - Client source code, private records and confidential documents are not published.
 - 9+ years refers to software delivery overall, not nine years of AI or foundation-model research.
+
+## Public Engineering Proof
+- AI Eval & Guardrails Starter (MIT, Python 3, CI Eval Gate): https://github.com/holyboom/ai-eval-guardrails-starter
