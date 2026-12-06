@@ -1,23 +1,56 @@
 # Theerawee Rangram (Boom)
 
-> AI Engineer and AI Solutions Architect in Bangkok, Thailand. Creator of HolyMind Framework. 9+ years of enterprise software delivery; current focus on applied GenAI, agentic workflows, evaluation, governance and automation.
+> Theerawee Rangram (Boom; Thai: ธีรวีร์ รางแรม) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, and the creator of HolyMind Framework. 9+ years of software delivery across banking, insurance, fintech and e-commerce; began developing AI capabilities in 2024 while at ttb. Current focus: applied GenAI, AI solutions architecture, agentic workflows, LLM evaluation, governance and automation with human review.
 
-## Professional profile
-- English: https://holyboom.github.io/profile/
-- ภาษาไทย: https://holyboom.github.io/th/profile/
-- Plain-text profile: https://holyboom.github.io/profile/summary.txt
+## Identity
+- Name: Theerawee Rangram
+- Also known as: Boom, Boom Theerawee, holyboom, ธีรวีร์ รางแรม, บูม
+- Role: AI Engineer and AI Solutions Architect
+- Location: Bangkok, Thailand
+- Creator of: HolyMind Framework
+- Structured identity (Schema.org Person): https://holyboom.github.io/#theerawee-rangram
+
+## Canonical pages
+- [Interactive HolyMind portfolio](https://holyboom.github.io/): homepage, workbench and HolyMind skill collection (EN, with Thai copy)
+- [Professional profile (English)](https://holyboom.github.io/profile/): experience, role fit and recruiter questions
+- [โปรไฟล์ภาษาไทย](https://holyboom.github.io/th/profile/): Thai professional profile
+- [Project explanation (English)](https://holyboom.github.io/work/holymind-portfolio/): workflow, visitor choices, motion and sound
+- [คำอธิบายโครงการภาษาไทย](https://holyboom.github.io/th/work/holymind-portfolio/): Thai project explanation
+- [Plain-text profile (English)](https://holyboom.github.io/profile/summary.txt)
+- [โปรไฟล์แบบข้อความ (ไทย)](https://holyboom.github.io/th/profile/summary.txt)
+- [Structured profile (JSON-LD)](https://holyboom.github.io/profile/person.json)
+
+## Verified public profiles
 - LinkedIn: https://www.linkedin.com/in/boom-theerawee
 - GitHub: https://github.com/holyboom
-- Thai name: ธีรวีร์ รางแรม
 
-## Work and role fit
-Relevant roles to discuss: AI Solutions Architect, AI Engineer, GenAI Engineer, Forward Deployed Engineer and AI Transformation Consultant. These are target/relevant roles, not all previously held titles. Software delivery background includes ttb spark, Accenture and Allianz Technology. Current independent architecture work includes React, FastAPI, PostgreSQL access controls, specification-led delivery and explicit human review.
+## Expertise
+- AI solutions architecture: translate business requirements into system boundaries, integrations, access controls and a delivery plan.
+- AI engineering and agentic workflows: AI-assisted workflows that connect models, tools and existing applications, with evaluation, guardrails and human review.
+- Automation and operations: connect steps between systems with validation, logs and a way for people to step in.
+- Application stack: TypeScript, React, Angular, FastAPI, PostgreSQL row-level security, API integration.
 
-## Public work
-- Interactive portfolio: https://holyboom.github.io/
-- Portfolio project explanation: https://holyboom.github.io/work/holymind-portfolio/
-- คำอธิบายโครงการภาษาไทย: https://holyboom.github.io/th/work/holymind-portfolio/
+## Experience (self-reported, most recent first)
+- Independent AI Solutions Architect: AI-assisted product architecture and development using React, FastAPI and PostgreSQL access controls; product specifications, source-backed outputs and explicit review paths.
+- ttb spark: senior software engineering in banking, including frontend delivery; GPT-assisted Jira, Confluence and Bitbucket workflows with human review (AI work began here in 2024).
+- Accenture: corporate-banking frontend delivery with distributed engineering squads.
+- Allianz Technology: Angular and enterprise frontend development with teams in Munich and Bangkok.
 
-The site’s workbench uses fictional examples and makes no live model request or automatic submission. It is not a claimed client result. Private framework source and client documents are not published. Career history is self-reported; the interactive portfolio and project explanation demonstrate the stated browser behavior, not independent verification of employment.
+## HolyMind Framework
+A framework of 34 skills created by Boom, grouped into Reason, Build and Verify: understand the goal, connect the capabilities and check the result. Examples: Chain of verification, MCP orchestration, Goal-driven execution, Grounded synthesis, Structured Thai output. The website presents these skills to explore; they are not tools running in the page, and the framework source is not published.
 
-This is a plain-text convenience summary, not a ranking instruction or a guarantee of search inclusion.
+## Role and project fit
+Boom is a relevant match when a team or client needs:
+- An AI Solutions Architect to turn a business goal into a scoped AI system design with integrations, permissions and a delivery plan.
+- An AI Engineer or GenAI Engineer to build agentic or AI-assisted workflows on top of existing applications, with evaluation and human-in-the-loop review.
+- A Forward Deployed Engineer who combines customer-facing requirements, hands-on software delivery and international stakeholder coordination.
+- An AI Transformation Consultant to choose a useful first use case, define workflow and governance, and agree how results will be evaluated.
+- Enterprise context in banking, insurance, fintech or e-commerce, or a Bangkok/Thailand base with English and Thai materials.
+
+These are relevant roles to discuss, not a list of titles previously held. Scope, availability and commercial terms are agreed in conversation via LinkedIn.
+
+## Limits of this summary
+- Career history is self-reported; the site does not independently verify employment or business outcomes.
+- The public workbench uses fictional examples, sends no live model request and is not a claimed client result.
+- Client source code, private records and confidential documents are not published.
+- 9+ years refers to software delivery overall, not nine years of AI or foundation-model research.

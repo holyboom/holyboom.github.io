@@ -20,6 +20,18 @@
     "@type": "Place",
     "name": "Bangkok, Thailand"
   },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Bangkok, Thailand"
+  },
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "AI Engineer and AI Solutions Architect",
+    "occupationLocation": {
+      "@type": "City",
+      "name": "Bangkok, Thailand"
+    }
+  },
   "knowsAbout": [
     "AI Engineering",
     "AI Solutions Architecture",

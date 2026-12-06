@@ -7,7 +7,7 @@
     "en",
     "th"
   ],
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-06",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://holyboom.github.io/#theerawee-rangram",
@@ -28,6 +28,18 @@
     "workLocation": {
       "@type": "Place",
       "name": "Bangkok, Thailand"
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Bangkok, Thailand"
+    },
+    "hasOccupation": {
+      "@type": "Occupation",
+      "name": "AI Engineer and AI Solutions Architect",
+      "occupationLocation": {
+        "@type": "City",
+        "name": "Bangkok, Thailand"
+      }
     },
     "knowsAbout": [
       "AI Engineering",

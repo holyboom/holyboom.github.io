@@ -8,7 +8,7 @@ LI='https://www.linkedin.com/in/boom-theerawee'
 GITHUB='https://github.com/holyboom'
 PUBLIC_WORK=BASE+'/work/holymind-portfolio/'
 PUBLIC_WORK_TH=BASE+'/th/work/holymind-portfolio/'
-UPDATED='2026-11-16'
+UPDATED='2026-12-06'
 E=html.escape
 person={
  '@type':'Person','@id':BASE+'/#theerawee-rangram','name':'Theerawee Rangram',
@@ -17,6 +17,8 @@ person={
  'description':'Bangkok-based AI Engineer and AI Solutions Architect, creator of HolyMind Framework, with 9+ years of software delivery across banking, insurance, fintech and e-commerce.',
  'url':BASE+'/profile/','sameAs':[LI,GITHUB],
  'workLocation':{'@type':'Place','name':'Bangkok, Thailand'},
+ 'areaServed':{'@type':'Place','name':'Bangkok, Thailand'},
+ 'hasOccupation':{'@type':'Occupation','name':'AI Engineer and AI Solutions Architect','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'}},
  'knowsAbout':['AI Engineering','AI Solutions Architecture','Generative AI','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','AI Governance','Human-in-the-loop Systems','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security','HolyMind Framework']
 }
 data={
@@ -106,7 +108,7 @@ data={
 }}
 for lang,d in data.items():
  url=BASE+'/'+d['path']+'/'
- schema={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile','url':url,'inLanguage':lang,'dateModified':UPDATED,'mainEntity':person}
+ schema={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile','url':url,'inLanguage':lang,'dateModified':UPDATED,'isPartOf':{'@type':'WebSite','@id':BASE+'/#website','name':'Theerawee Rangram (Boom) — HolyMind Portfolio','url':BASE+'/'},'mainEntity':person,'hasPart':{'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in d['questions']]}}
  fits=''.join('<div class="fit-row"><h3>'+E(k)+'</h3><p>'+E(v)+'</p></div>' for k,v in d['fits'])
  jobs=''.join('<div class="career-row"><h3>'+E(k)+'</h3><p>'+E(v)+'</p></div>' for k,v in d['jobs'])
  links=''.join('<li><a href="'+E(u,quote=True)+'">'+E(t)+' <span aria-hidden="true">↗</span></a></li>' for t,u in d['proofs'])
@@ -116,8 +118,8 @@ for lang,d in data.items():
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(d['title'])}</title><meta name="description" content="{E(d['description'],quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#100b1b">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{BASE}/profile/"><link rel="alternate" hreflang="th" href="{BASE}/th/profile/"><link rel="alternate" hreflang="x-default" href="{BASE}/profile/">
-<meta property="og:type" content="profile"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(d['title'],quote=True)}"><meta property="og:description" content="{E(d['description'],quote=True)}"><meta property="og:image" content="{BASE}/assets/readme/cover-desktop-dark.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/profile/profile.css"><link rel="alternate" type="text/plain" href="/profile/summary.txt" title="Professional profile in plain text">
+<meta property="og:type" content="profile"><meta property="og:site_name" content="Theerawee Rangram (Boom) — HolyMind Portfolio"><meta property="og:locale" content="{'th_TH' if lang=='th' else 'en_US'}"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(d['title'],quote=True)}"><meta property="og:description" content="{E(d['description'],quote=True)}"><meta property="og:image" content="{BASE}/assets/readme/cover-desktop-dark.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/profile/profile.css"><link rel="alternate" type="text/plain" href="/profile/summary.txt" title="Professional profile in plain text"><link rel="alternate" type="text/plain" href="{BASE}/llms.txt" title="LLMs Summary">
 <script type="application/ld+json">{schema_json}</script>
 </head><body><a class="skip" href="#profile">{'ข้ามไปที่โปรไฟล์' if lang=='th' else 'Skip to profile'}</a>
 <header><a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a><nav aria-label="{'เปลี่ยนภาษา' if lang=='th' else 'Language'}"><span aria-current="page">{'ไทย' if lang=='th' else 'English'}</span><a href="{d['other']}" lang="{'en' if lang=='th' else 'th'}">{d['languageLabel']}</a></nav></header>
