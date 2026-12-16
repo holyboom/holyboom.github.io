@@ -57,3 +57,4 @@ These are relevant roles to discuss, not a list of titles previously held. Scope
 
 ## Public Engineering Proof
 - AI Eval & Guardrails Starter (MIT, Python 3, CI Eval Gate): https://github.com/holyboom/ai-eval-guardrails-starter
+- J.A.R.V.I.S. Smart Living (AI-engineered hospitality showcase & Cloudflare Workers/D1 architecture): https://jarvis-penthouse.holyboom18.workers.dev/
