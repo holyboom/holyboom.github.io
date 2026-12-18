@@ -1,0 +1,364 @@
+/* HolyMind Skill Capability Visualizer (skill-motion-v33)
+ * Live, bespoke per-skill capability choreography inside #skill-dialog.
+ * Preserves HolyMind's obsidian-plum identity (#100b1b / #a274ee / #67e8f9 / #f2cc8f)
+ * and original pixel-neon skill artwork.
+ */
+
+.skill-dialog{
+ width:min(640px,calc(100% - 36px));
+ max-height:calc(100dvh - 40px);
+ padding:26px 28px 28px;
+ border:1px solid rgba(162,116,238,.44);
+ border-radius:20px;
+ background:
+  radial-gradient(120% 80% at 50% -10%,rgba(162,116,238,.16),transparent 60%),
+  linear-gradient(180deg,#181026 0%,#120b1e 100%);
+ box-shadow:
+  0 28px 80px rgba(4,2,10,.78),
+  0 0 0 1px rgba(255,255,255,.04) inset;
+ overflow-y:auto;
+}
+.skill-dialog[data-category="build"]{
+ border-color:rgba(103,232,249,.42);
+ background:
+  radial-gradient(120% 80% at 50% -10%,rgba(103,232,249,.13),transparent 60%),
+  linear-gradient(180deg,#171127 0%,#110c1f 100%);
+}
+.skill-dialog[data-category="verify"]{
+ border-color:rgba(242,204,143,.42);
+ background:
+  radial-gradient(120% 80% at 50% -10%,rgba(242,204,143,.13),transparent 60%),
+  linear-gradient(180deg,#1a1224 0%,#120b1d 100%);
+}
+.skill-dialog::backdrop{
+ background:rgba(7,4,14,.84);
+ backdrop-filter:blur(6px);
+ -webkit-backdrop-filter:blur(6px);
+}
+
+/* Top compact identity header: preserves original pixel-neon artwork beside title & category */
+.dialog-header{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding-right:52px;
+ margin-bottom:16px;
+}
+.dialog-header .dialog-art{
+ flex:none;
+ margin:0;
+ width:74px;
+ height:74px;
+ border-radius:16px;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(circle at 50% 45%,rgba(162,116,238,.20),rgba(16,11,27,.86) 76%);
+ border:1px solid rgba(162,116,238,.28);
+ box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+.skill-dialog[data-category="build"] .dialog-header .dialog-art{
+ background:radial-gradient(circle at 50% 45%,rgba(103,232,249,.18),rgba(16,11,27,.86) 76%);
+ border-color:rgba(103,232,249,.28);
+}
+.skill-dialog[data-category="verify"] .dialog-header .dialog-art{
+ background:radial-gradient(circle at 50% 45%,rgba(242,204,143,.18),rgba(16,11,27,.86) 76%);
+ border-color:rgba(242,204,143,.28);
+}
+.dialog-header .dialog-art img{
+ width:62px;
+ height:62px;
+ object-fit:contain;
+ filter:drop-shadow(0 4px 12px rgba(0,0,0,.45));
+}
+.dialog-heading{
+ min-width:0;
+ flex:1;
+}
+.dialog-heading .dialog-category{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ margin:0 0 6px;
+ padding:3px 10px;
+ border-radius:999px;
+ font-size:11px;
+ font-weight:600;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+ color:#d9c2ff;
+ background:rgba(162,116,238,.16);
+ border:1px solid rgba(162,116,238,.34);
+}
+.skill-dialog[data-category="build"] .dialog-heading .dialog-category{
+ color:#9df3ff;
+ background:rgba(103,232,249,.13);
+ border-color:rgba(103,232,249,.32);
+}
+.skill-dialog[data-category="verify"] .dialog-heading .dialog-category{
+ color:#f7dcb0;
+ background:rgba(242,204,143,.14);
+ border-color:rgba(242,204,143,.32);
+}
+.dialog-heading h2{
+ font-size:clamp(22px,3.2vw,28px);
+ line-height:1.2;
+ letter-spacing:-.02em;
+ margin:0;
+ max-width:100%;
+ overflow-wrap:anywhere;
+}
+
+/* Live Capability Animation Stage */
+.skill-motion-stage{
+ position:relative;
+ border-radius:14px;
+ overflow:hidden;
+ border:1px solid rgba(188,176,206,.18);
+ background:
+  radial-gradient(90% 100% at 50% 50%,rgba(28,18,48,.82),rgba(10,6,18,.98) 84%);
+ box-shadow:
+  0 1px 0 rgba(255,255,255,.05) inset,
+  0 16px 36px rgba(4,2,10,.45);
+ margin-bottom:18px;
+}
+.skill-dialog[data-category="build"] .skill-motion-stage{
+ border-color:rgba(103,232,249,.22);
+}
+.skill-dialog[data-category="verify"] .skill-motion-stage{
+ border-color:rgba(242,204,143,.22);
+}
+
+.skill-motion-viewport{
+ position:relative;
+ width:100%;
+ height:220px;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+.skill-motion-canvas{
+ display:block;
+ width:100%;
+ height:100%;
+}
+
+/* Bottom phase choreography bar */
+.skill-motion-bar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:9px 12px 10px;
+ border-top:1px solid rgba(188,176,206,.12);
+ background:rgba(11,7,20,.88);
+}
+.skill-motion-phases{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px;
+ flex:1;
+ min-width:0;
+}
+.skill-phase-btn{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:flex-start;
+ gap:5px;
+ padding:5px 8px 6px;
+ border:1px solid transparent;
+ border-radius:8px;
+ background:rgba(255,255,255,.02);
+ color:rgba(188,176,206,.66);
+ font:500 11px/1.2 var(--body,system-ui),sans-serif;
+ text-align:left;
+ cursor:pointer;
+ transition:color .14s ease,background-color .14s ease,border-color .14s ease;
+ min-width:0;
+}
+.skill-phase-btn:hover{
+ color:#efe8fa;
+ background:rgba(162,116,238,.09);
+}
+.skill-phase-btn[aria-current="step"]{
+ color:#f8f4ff;
+ background:rgba(162,116,238,.14);
+ border-color:rgba(162,116,238,.30);
+}
+.skill-dialog[data-category="build"] .skill-phase-btn[aria-current="step"]{
+ background:rgba(103,232,249,.11);
+ border-color:rgba(103,232,249,.28);
+}
+.skill-dialog[data-category="verify"] .skill-phase-btn[aria-current="step"]{
+ background:rgba(242,204,143,.12);
+ border-color:rgba(242,204,143,.30);
+}
+.skill-phase-label{
+ display:block;
+ width:100%;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.skill-phase-track{
+ display:block;
+ width:100%;
+ height:2px;
+ border-radius:999px;
+ background:rgba(188,176,206,.18);
+ overflow:hidden;
+}
+.skill-phase-fill{
+ display:block;
+ width:100%;
+ height:100%;
+ border-radius:999px;
+ background:var(--violet,#a274ee);
+ transform-origin:left center;
+ transform:scaleX(var(--phase-fill,0));
+}
+.skill-dialog[data-category="build"] .skill-phase-fill{
+ background:var(--accent-cyan,#67e8f9);
+}
+.skill-dialog[data-category="verify"] .skill-phase-fill{
+ background:var(--accent-gold,#f2cc8f);
+}
+
+.skill-motion-replay{
+ flex:none;
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ min-height:34px;
+ padding:5px 10px;
+ border:1px solid rgba(188,176,206,.22);
+ border-radius:8px;
+ background:rgba(255,255,255,.04);
+ color:#d7c9ea;
+ font:500 11px/1 var(--body,system-ui),sans-serif;
+ letter-spacing:.02em;
+ cursor:pointer;
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.skill-motion-replay:hover{
+ background:rgba(162,116,238,.18);
+ border-color:rgba(162,116,238,.52);
+ color:#fff;
+}
+.skill-motion-replay svg{
+ width:13px;
+ height:13px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+/* Refine body copy & action spacing inside modal */
+.skill-dialog .dialog-copy>p:not(.dialog-category):not(.journey-status){
+ margin-top:0;
+ font-size:15px;
+ line-height:1.65;
+ color:var(--soft);
+}
+.skill-dialog #carry-skill{
+ margin-top:14px;
+}
+.skill-dialog .journey-status{
+ margin:8px 0 0;
+ min-height:0;
+}
+.skill-dialog .journey-status:empty{
+ display:none;
+}
+.skill-dialog .dialog-copy>.button{
+ margin-top:18px;
+}
+
+@media(max-width:680px){
+ .skill-dialog{
+  width:calc(100% - 24px);
+  max-height:calc(100dvh - 28px);
+  padding:20px 18px 22px;
+ }
+ .dialog-header{
+  gap:12px;
+  padding-right:46px;
+  margin-bottom:14px;
+ }
+ .dialog-header .dialog-art{
+  width:60px;
+  height:60px;
+  border-radius:13px;
+ }
+ .dialog-header .dialog-art img{
+  width:48px;
+  height:48px;
+ }
+ .dialog-heading h2{
+  font-size:21px;
+ }
+ .skill-motion-viewport{
+  height:186px;
+ }
+ .skill-motion-bar{
+  flex-wrap:nowrap;
+  gap:6px;
+  padding:8px 8px 9px;
+ }
+ .skill-motion-phases{
+  display:flex;
+  flex:1;
+  gap:5px;
+  min-width:0;
+ }
+ .skill-phase-btn{
+  flex:1 1 auto;
+  font-size:10px;
+  padding:5px 6px 6px;
+  min-height:34px;
+ }
+ .skill-motion-replay{
+  width:34px;
+  min-width:34px;
+  height:34px;
+  min-height:34px;
+  padding:0;
+  justify-content:center;
+ }
+ .skill-motion-replay span{
+  display:none;
+ }
+ .skill-dialog .dialog-copy>p:not(.dialog-category):not(.journey-status){
+  font-size:14px;
+ }
+ .skill-dialog .dialog-copy>.button{
+  width:100%;
+  margin-top:16px;
+ }
+}
+@media(max-width:360px){
+ .skill-motion-bar{
+  gap:4px;
+  padding:7px 6px 8px;
+ }
+ .skill-motion-phases{
+  gap:4px;
+ }
+ .skill-phase-btn{
+  font-size:9px;
+  padding:4px 4px 5px;
+  min-height:30px;
+ }
+ .skill-motion-replay{
+  width:30px;
+  min-width:30px;
+  height:30px;
+  min-height:30px;
+ }
+}
+
+@media print{
+ .skill-motion-stage{display:none!important}
+}

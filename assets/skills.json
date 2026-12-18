@@ -5,7 +5,6 @@
     "category": "build",
     "purpose": "Keep the business outcome in sight.",
     "description": "Turn an ambition into a clear result, a next action, and a way to see progress.",
-    "example": "Example: define what a useful first automation should accomplish before adding features.",
     "concept": "Goal-directed behavior",
     "concept_th": "ยึดผลลัพธ์ทางธุรกิจเป็นหลัก"
   },
@@ -15,7 +14,6 @@
     "category": "reason",
     "purpose": "See a challenge from several perspectives.",
     "description": "Look at the same question through different professional or user perspectives to uncover overlooked trade-offs.",
-    "example": "Example: review an AI support workflow from the customer, operations, and engineering viewpoints.",
     "concept": "Perspective taking",
     "concept_th": "มองโจทย์จากหลายมุม"
   },
@@ -25,7 +23,6 @@
     "category": "build",
     "purpose": "Coordinate tools around a shared goal.",
     "description": "Connect the roles of tools and information sources into a coherent workflow with clear boundaries.",
-    "example": "Example: plan how an approved knowledge source and a drafting tool should work together.",
     "concept": "Distributed cognition",
     "concept_th": "ประสานเครื่องมือให้ทำงานร่วมกัน"
   },
@@ -35,7 +32,6 @@
     "category": "verify",
     "purpose": "Check a claim against its evidence.",
     "description": "Break a complex answer into checkable claims and inspect the evidence behind the parts that matter.",
-    "example": "Example: verify names, dates, and source support before sharing a research summary.",
     "concept": "Reality testing",
     "concept_th": "ตรวจเทียบหลักฐาน"
   },
@@ -45,7 +41,6 @@
     "category": "reason",
     "purpose": "Define the specification clearly before building.",
     "description": "Describe what a system should do, where its boundaries lie, and what would count as a useful result.",
-    "example": "Example: agree on inputs, outputs, and acceptance criteria for a small prototype.",
     "concept": "Mental modeling",
     "concept_th": "กำหนดสเปกให้ชัดก่อนลงมือทำ"
   },
@@ -55,7 +50,6 @@
     "category": "build",
     "purpose": "Explore independent tasks in parallel.",
     "description": "Divide a broad problem into independent parts, then bring the findings back into one coherent result.",
-    "example": "Example: explore user needs, integration options, and evaluation methods at the same time.",
     "concept": "Parallel processing",
     "concept_th": "แยกงานย่อยทำพร้อมกัน"
   },
@@ -65,7 +59,6 @@
     "category": "verify",
     "purpose": "Bring sources together without losing them.",
     "description": "Combine relevant evidence into a useful explanation while keeping the sources and uncertainties visible.",
-    "example": "Example: compare several documents and clearly separate agreement, conflict, and missing information.",
     "concept": "Grounded integration",
     "concept_th": "สรุปข้อมูลโดยไม่หลุดจากแหล่งอ้างอิง"
   },
@@ -75,7 +68,6 @@
     "category": "reason",
     "purpose": "Make the trade-offs easy to inspect.",
     "description": "Put the question, options, evidence, and trade-offs in one concise view that supports a deliberate choice.",
-    "example": "Example: compare a manual process, a rule-based automation, and an AI-assisted workflow.",
     "concept": "Deliberate choice",
     "concept_th": "เทียบข้อดีข้อเสียให้เห็นชัดก่อนตัดสินใจ"
   },
@@ -85,7 +77,6 @@
     "category": "verify",
     "purpose": "Judge a result against the original question.",
     "description": "Revisit a conclusion without quietly rewriting the expectations to fit what happened.",
-    "example": "Example: compare a pilot result with the success criteria agreed before the trial.",
     "concept": "Hindsight-bias resistance",
     "concept_th": "ตรวจผลลัพธ์เทียบกับโจทย์ตั้งต้น"
   },
@@ -95,7 +86,6 @@
     "category": "reason",
     "purpose": "Find a useful place to start.",
     "description": "Match a challenge to a suitable way of thinking or working before moving into detailed execution.",
-    "example": "Example: decide whether the next step needs planning, exploration, or evidence checking.",
     "concept": "Selective attention",
     "concept_th": "เลือกสกิลตั้งต้นให้เหมาะกับงาน"
   },
@@ -105,7 +95,6 @@
     "category": "build",
     "purpose": "Prepare the context for focused work.",
     "description": "Make the working environment and relevant context clear enough to support the task ahead.",
-    "example": "Example: identify the project context and available tools before beginning an engineering session.",
     "concept": "Context scaffolding",
     "concept_th": "เตรียมสภาพแวดล้อมและบริบทให้พร้อมทำงาน"
   },
@@ -115,7 +104,6 @@
     "category": "build",
     "purpose": "Hand over a well-defined piece of work.",
     "description": "Reduce cognitive load by giving a bounded task a clear outcome, useful context, and a review point.",
-    "example": "Example: delegate an isolated implementation task with explicit acceptance criteria.",
     "concept": "Cognitive offloading",
     "concept_th": "ส่งต่องานย่อยที่กำหนดขอบเขตชัดแล้ว"
   },
@@ -125,7 +113,6 @@
     "category": "verify",
     "purpose": "Learn what the system must respect.",
     "description": "Use a mismatch or failed result to identify the constraint that was missing from the original understanding.",
-    "example": "Example: turn a failed import into an explicit validation requirement for the next attempt.",
     "concept": "Boundary awareness",
     "concept_th": "รู้ขอบเขตข้อจำกัด"
   },
@@ -135,7 +122,6 @@
     "category": "build",
     "purpose": "Keep the useful context close.",
     "description": "Distill working information so the next step has the essentials without repeating everything.",
-    "example": "Example: carry forward the current goal, decisions, and open questions after a long session.",
     "concept": "Working-memory efficiency",
     "concept_th": "เก็บบริบทที่จำเป็นไว้ใช้ให้คุ้มค่า"
   },
@@ -145,7 +131,6 @@
     "category": "reason",
     "purpose": "Keep assumptions visible.",
     "description": "Bridge a gap in the available information with a clearly labeled inference, while preserving what remains uncertain.",
-    "example": "Example: outline a tentative workflow while marking integration details that still need confirmation.",
     "concept": "Calibrated inference",
     "concept_th": "อนุมานตามระดับหลักฐาน"
   },
@@ -155,7 +140,6 @@
     "category": "reason",
     "purpose": "Find a way forward when options clash.",
     "description": "Reframe a disagreement to reveal new information, alternatives, or a useful next experiment.",
-    "example": "Example: turn an architecture debate into a small test that can distinguish the options.",
     "concept": "Cognitive flexibility",
     "concept_th": "หาทางออกเมื่อทางเลือกขัดแย้งกัน"
   },
@@ -165,7 +149,6 @@
     "category": "reason",
     "purpose": "Give a proposal a thoughtful challenge.",
     "description": "Explore contrasting arguments around a proposal so that strengths, weaknesses, and unresolved questions become clearer.",
-    "example": "Example: compare the case for a simpler workflow with the case for a more capable agent.",
     "concept": "Dialectical thinking",
     "concept_th": "ตั้งคำถามและทบทวนข้อเสนอจากมุมตรงข้าม"
   },
@@ -175,7 +158,6 @@
     "category": "build",
     "purpose": "Put the next steps in a useful order.",
     "description": "Arrange different ways of working into a sequence that fits the current problem and dependencies.",
-    "example": "Example: clarify the goal, gather evidence, draft a solution, then review the result.",
     "concept": "Executive sequencing",
     "concept_th": "จัดลำดับการทำงาน"
   },
@@ -185,7 +167,6 @@
     "category": "build",
     "purpose": "Improve what matters most.",
     "description": "Examine an existing result for focused improvements that make the work more useful and complete.",
-    "example": "Example: refine a prototype around the point where users struggle most.",
     "concept": "Growth orientation",
     "concept_th": "ปรับปรุงจุดที่ส่งผลต่อคุณค่ามากที่สุด"
   },
@@ -195,7 +176,6 @@
     "category": "verify",
     "purpose": "Turn feedback into a better next version.",
     "description": "Compare an output with a clear expectation, identify a gap, and use the feedback to guide a revision.",
-    "example": "Example: review a generated answer for source support and clarity, then address the weakest part.",
     "concept": "Metacognitive feedback",
     "concept_th": "นำข้อสังเกตมาปรับปรุงงานในรอบถัดไป"
   },
@@ -205,7 +185,6 @@
     "category": "verify",
     "purpose": "Keep the proof easy to trace.",
     "description": "Organize supporting material so someone can find what backs a claim or a completed piece of work.",
-    "example": "Example: gather the relevant sources and check results for a prototype review.",
     "concept": "Memory traceability",
     "concept_th": "สืบย้อนร่องรอยหลักฐาน"
   },
@@ -215,7 +194,6 @@
     "category": "build",
     "purpose": "Keep coordinated work under control.",
     "description": "Think about where a group of tasks can pause safely and what context is needed to continue.",
-    "example": "Example: pause several workstreams while a shared dependency is being clarified.",
     "concept": "Inhibitory control",
     "concept_th": "พักและกลับมาทำงานต่อได้อย่างเป็นระบบ"
   },
@@ -225,7 +203,6 @@
     "category": "reason",
     "purpose": "Look ahead before taking action.",
     "description": "Map the intended steps, dependencies, and unknowns before beginning a piece of work.",
-    "example": "Example: outline an AI pilot from the initial question through a small evaluation.",
     "concept": "Prospective thinking",
     "concept_th": "วางแผนล่วงหน้าก่อนลงมือทำ"
   },
@@ -235,7 +212,6 @@
     "category": "verify",
     "purpose": "Set decision criteria before the result.",
     "description": "Make the conditions for continuing, changing direction, or stopping explicit in advance.",
-    "example": "Example: agree on the evidence needed to expand a pilot before seeing its results.",
     "concept": "Precommitment",
     "concept_th": "ตั้งเกณฑ์ตัดสินใจไว้ก่อนเห็นผลลัพธ์"
   },
@@ -245,7 +221,6 @@
     "category": "reason",
     "purpose": "Connect related contexts clearly.",
     "description": "Bring relevant ideas from one area into another while making the relationship and limits explicit.",
-    "example": "Example: connect a business requirement with the engineering decisions it affects.",
     "concept": "Context integration",
     "concept_th": "เชื่อมบริบทที่เกี่ยวข้องเข้าด้วยกัน"
   },
@@ -255,7 +230,6 @@
     "category": "reason",
     "purpose": "Grow a useful lead into a wider view.",
     "description": "Start from a known idea or source and explore related questions that may improve understanding.",
-    "example": "Example: use one promising workflow as a starting point for investigating adjacent use cases.",
     "concept": "Associative expansion",
     "concept_th": "ต่อยอดจุดตั้งต้นให้เห็นภาพกว้างขึ้น"
   },
@@ -265,7 +239,6 @@
     "category": "verify",
     "purpose": "Look closely at how a capability is defined.",
     "description": "Read a capability with focused attention to its purpose, expectations, and limits.",
-    "example": "Example: inspect whether a tool or skill actually fits the task before relying on it.",
     "concept": "Focused attention",
     "concept_th": "ตรวจดูโครงสร้างและวิธีทำงานของสกิล"
   },
@@ -275,7 +248,6 @@
     "category": "reason",
     "purpose": "Examine a problem through three lenses.",
     "description": "Use three complementary perspectives or techniques to reveal different aspects of the same problem.",
-    "example": "Example: consider a proposed automation through usefulness, feasibility, and risk.",
     "concept": "Triangulation",
     "concept_th": "วิเคราะห์ปัญหาผ่านสามมุมมอง"
   },
@@ -285,7 +257,6 @@
     "category": "build",
     "purpose": "Make the answer clear in Thai.",
     "description": "Organize ideas into a Thai-language response that is easier to read, compare, and act on.",
-    "example": "Example: turn a technical analysis into a concise Thai decision brief.",
     "concept": "Cognitive clarity",
     "concept_th": "จัดโครงสร้างคำตอบภาษาไทยให้อ่านเข้าใจง่าย"
   },
@@ -295,7 +266,6 @@
     "category": "reason",
     "purpose": "Turn scattered thinking into a clear takeaway.",
     "description": "Distill a discussion into the durable idea, decision, or useful pattern that should carry forward.",
-    "example": "Example: capture the key lesson from a prototype review in a concise working principle.",
     "concept": "Cognitive closure",
     "concept_th": "กลั่นความคิดให้ชัด"
   },
@@ -305,7 +275,6 @@
     "category": "build",
     "purpose": "Carry the important context forward.",
     "description": "Summarize the goal, decisions, evidence, and next steps so work can continue with less context loss.",
-    "example": "Example: prepare a compact handoff for the next engineering session.",
     "concept": "Memory continuity",
     "concept_th": "ส่งต่อบริบทไม่สูญหาย"
   },
@@ -315,7 +284,6 @@
     "category": "verify",
     "purpose": "Keep attention on important changes.",
     "description": "Maintain focused awareness of a process and the signals that may deserve a closer look.",
-    "example": "Example: identify which changes in a running workflow should prompt a review.",
     "concept": "Vigilant attention",
     "concept_th": "เฝ้าสังเกตความเปลี่ยนแปลงสำคัญ"
   },
@@ -325,7 +293,6 @@
     "category": "reason",
     "purpose": "Give the work a practical structure.",
     "description": "Translate a goal into a coherent outline of steps, responsibilities, and expected outputs.",
-    "example": "Example: map how a request moves from intake through review to an approved action.",
     "concept": "Implementation intention",
     "concept_th": "วางโครงก่อนลงมือ"
   },
@@ -335,7 +302,6 @@
     "category": "build",
     "purpose": "Move from a plan to the next action.",
     "description": "Follow a defined sequence of work while keeping its intended outcome and checkpoints visible.",
-    "example": "Example: work through a small implementation plan and review the result at each checkpoint.",
     "concept": "Action initiation",
     "concept_th": "เปลี่ยนแผนให้เป็นการลงมือทำจริง"
   }

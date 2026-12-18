@@ -239,10 +239,12 @@
  let dialogOpener = null;
  let dialogNavigation = false;
  let previousOverflow = "";
+ let dialogScrollLocked = false;
 
  function openSkill(skill, opener) {
   if (!dialog || typeof dialog.showModal !== "function") return;
   dialog.dataset.skill=skill.id;
+  dialog.dataset.category=skill.category;
   const carried=window.HolyMindJourney?.snapshot().skill===skill.id;
   byId("carry-skill")?.setAttribute("aria-pressed",String(carried));
   setText("carry-skill-status",carried?skill.name+" is carried in your brief.":"");
@@ -253,12 +255,15 @@
   setText("skill-dialog-category", categoryLabels[skill.category]);
   setText("skill-dialog-title", skill.name);
   setText("skill-dialog-description", skill.description);
-  setText("skill-dialog-example", skill.example);
   const source = byId("skill-source");
   if (source) { source.href = "#workbench"; source.textContent = "Try a business scenario"; }
-  previousOverflow = document.body.style.overflow;
-  document.body.style.overflow = "hidden";
-  dialog.showModal();
+  if (!dialogScrollLocked) {
+   previousOverflow = document.body.style.overflow;
+   document.body.style.overflow = "hidden";
+   dialogScrollLocked = true;
+  }
+  if (!dialog.open) dialog.showModal();
+  document.dispatchEvent(new CustomEvent("holymind:skill-dialog-open", { detail: { id: skill.id, category: skill.category } }));
   byId("close-skill-dialog")?.focus();
  }
  document.addEventListener("holymind:open-skill", event => {
@@ -273,7 +278,11 @@
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
  });
  dialog?.addEventListener("close", () => {
-  document.body.style.overflow = previousOverflow;
+  if (dialog.open) return;
+  if (dialogScrollLocked) {
+   document.body.style.overflow = previousOverflow;
+   dialogScrollLocked = false;
+  }
   if (!dialogNavigation && dialogOpener?.isConnected) dialogOpener.focus({ preventScroll: true });
   if (dialogNavigation) {
    const workbench = byId("workbench");
@@ -354,11 +363,19 @@
  });
  if (grid) {
   grid.setAttribute("aria-busy", "true");
-  fetch("assets/skills.json")
+  fetch("assets/skills.json?v=skill-motion-v33")
    .then(response => { if (!response.ok) throw new Error("Skill summaries unavailable"); return response.json(); })
    .then(data => {
-    if (!Array.isArray(data) || !data.every(skill => typeof skill.id === "string" && /^[a-z0-9-]+$/.test(skill.id) && Object.prototype.hasOwnProperty.call(categoryLabels, skill.category) && [skill.name, skill.purpose, skill.description, skill.example].every(value => typeof value === "string"))) throw new Error("Invalid skill summaries");
-    skills = data;
+    if (!Array.isArray(data) || !data.every(skill => typeof skill.id === "string" && /^[a-z0-9-]+$/.test(skill.id) && Object.prototype.hasOwnProperty.call(categoryLabels, skill.category) && [skill.name, skill.purpose, skill.description].every(value => typeof value === "string"))) throw new Error("Invalid skill summaries");
+    skills = data.map(s => ({
+     id: s.id,
+     name: s.name,
+     category: s.category,
+     purpose: s.purpose,
+     description: s.description,
+     concept: typeof s.concept === "string" ? s.concept : "",
+     concept_th: typeof s.concept_th === "string" ? s.concept_th : ""
+    }));
     window.HolyMindSkills=Object.freeze({list:()=>skills.map(s=>({...s}))});
     document.dispatchEvent(new CustomEvent("holymind:skills-ready"));
     byId("instrument-open")?.removeAttribute("disabled");

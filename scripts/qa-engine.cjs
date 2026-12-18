@@ -49,7 +49,7 @@ const fs = require('fs');
 
   // Brain-tap shockwave + live RMS > 0 coupling
   await page.locator('.brain-trigger[data-brain-target="hero"]').click({ force: true });
-  await page.waitForTimeout(160);
+  await page.waitForFunction(() => window.HolyMindAudio?.readMasterRms() > 0, undefined, { timeout: 1500 }).catch(() => {});
   const afterTap = await page.evaluate(() => ({
    shock: window.HolyMindEngine.snapshot().lastShock,
    audioActive: window.HolyMindEngine.snapshot().audioActive,
@@ -64,7 +64,7 @@ const fs = require('fs');
    const top = document.getElementById('what-i-do').getBoundingClientRect().top + scrollY;
    scrollTo({ top, behavior: 'instant' });
   });
-  await page.waitForTimeout(1800);
+  await page.waitForFunction(() => !window.HolyMindEngine.snapshot().running, undefined, { timeout: 3500 }).catch(() => {});
   const zeroVolBefore = await page.evaluate(() => ({
    audioActive: window.HolyMindEngine.snapshot().audioActive,
    rms: window.HolyMindAudio.readMasterRms(),
@@ -90,7 +90,7 @@ const fs = require('fs');
    const top = document.getElementById('mind-flow').getBoundingClientRect().top + scrollY;
    scrollTo({ top, behavior: 'instant' });
   });
-  await page.waitForFunction(() => window.HolyMindEngine.snapshot().scenes[1] > 0.5, { timeout: 3000 });
+  await page.waitForFunction(() => window.HolyMindEngine.snapshot().scenes[1] > 0.5, undefined, { timeout: 3000 });
   const mindSnap = await page.evaluate(() => ({
    y: scrollY,
    scenes: window.HolyMindEngine.snapshot().scenes,
@@ -133,14 +133,14 @@ const fs = require('fs');
 
   // Live reduced-motion transition (off -> reduce -> no-preference)
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForFunction(() => window.HolyMindEngine.snapshot().reducedMotion === true, { timeout: 3000 });
+  await page.waitForFunction(() => window.HolyMindEngine.snapshot().reducedMotion === true, undefined, { timeout: 3000 });
   const duringRed = await page.evaluate(() => ({
    red: window.HolyMindEngine.snapshot().reducedMotion,
    readyClass: document.documentElement.classList.contains('hm-webgl-ready'),
    running: window.HolyMindEngine.snapshot().running
   }));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.waitForFunction(() => window.HolyMindEngine.snapshot().reducedMotion === false && document.documentElement.classList.contains('hm-webgl-ready'), { timeout: 3000 });
+  await page.waitForFunction(() => window.HolyMindEngine.snapshot().reducedMotion === false && document.documentElement.classList.contains('hm-webgl-ready'), undefined, { timeout: 3000 });
   const afterRed = await page.evaluate(() => ({
    red: window.HolyMindEngine.snapshot().reducedMotion,
    readyClass: document.documentElement.classList.contains('hm-webgl-ready')
