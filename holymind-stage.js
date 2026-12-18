@@ -355,13 +355,12 @@
   const scrollFrac = clamp(scrollY / maxScroll);
 
   // Determine 3-act dark chromatic polarity (NEVER turns body white -> zero white-on-white risk!)
-  const midY = height * 0.48;
   let surface = 'void';
-  if (connectR && connectR.top <= midY) {
+  if (connectR && connectR.top <= height * 0.62) {
    surface = 'electric';
-  } else if (aboutR && aboutR.top <= midY) {
+  } else if (aboutR && aboutR.top <= height * 0.52) {
    surface = 'midnight';
-  } else if (approachR && approachR.top <= midY) {
+  } else if (approachR && approachR.top <= height * 0.65) {
    surface = 'electric';
   }
 

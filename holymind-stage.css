@@ -33,12 +33,12 @@
 html{
  scroll-padding-top:96px;
  background-color:var(--hm-void);
- transition:background-color .72s cubic-bezier(.22,1,.36,1);
+ transition:background-color .42s cubic-bezier(.22,1,.36,1);
 }
 body{
  background-color:var(--hm-void);
  color:var(--hm-ink);
- transition:background-color .72s cubic-bezier(.22,1,.36,1);
+ transition:background-color .42s cubic-bezier(.22,1,.36,1);
  overflow-x:clip;
 }
 html[data-surface="void"],html[data-surface="void"] body{background-color:var(--hm-void)}

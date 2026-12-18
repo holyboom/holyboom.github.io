@@ -69,10 +69,9 @@
    gsap.fromTo('.assembly-rotor',{rotationY:small()?-6:-16,rotationZ:-12,y:20},{rotationY:small()?9:20,rotationZ:12,y:-18,ease:'none',scrollTrigger:scroll('.assembly-exhibit')});
    gsap.fromTo('.assembly-shadow',{scaleX:.8,opacity:.4},{scaleX:1.15,opacity:.9,ease:'none',scrollTrigger:scroll('.assembly-exhibit')});
    gsap.fromTo('.deck-fan',{'--spread':small()?.82:.65,rotationX:12,rotationY:-10},{'--spread':1,rotationX:0,rotationY:10,ease:'none',scrollTrigger:scroll('.skill-instrument','top 90%','bottom 25%')});
-   const sideBySide = services.length >= 3 && Math.abs(services[0].getBoundingClientRect().top - services[2].getBoundingClientRect().top) < 40;
    services.forEach((el,i) => {
-    const startX = small() ? (i%2?12:-12) : sideBySide ? (i===0?-18:i===2?18:0) : (i%2?34:-34);
-    const startRot = small() ? 0 : sideBySide ? (i===0?8:i===2?-8:0) : (i%2?-9:9);
+    const startX = small() ? (i%2?12:-12) : (i===0?-18:i===2?18:0);
+    const startRot = small() ? 0 : (i===0?8:i===2?-8:0);
     gsap.fromTo(el,{rotationY:startRot,x:startX},{rotationY:0,x:0,ease:'none',scrollTrigger:scroll(el,'top 95%','top 35%')});
     gsap.fromTo(el.querySelector('.service-art img'),{rotation:-18,y:12},{rotation:18,y:-12,ease:'none',scrollTrigger:scroll(el)});
     gsap.fromTo(el.querySelector('.service-outline'),{rotation:0},{rotation:90,ease:'none',scrollTrigger:scroll(el)});
