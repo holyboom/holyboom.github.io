@@ -1,0 +1,201 @@
+/* HolyMind Creative-Engineering Layer (lusion-tech-v31)
+ * Adapts Lusion-class interactive technology (GPU WebGL shaders, reversible masked
+ * kinetic typography, live RMS audio waveform canvas, spring-damped specular & magnetic
+ * micro-physics, scroll-velocity depth coupling) strictly within HolyMind's authentic
+ * obsidian-plum (#100b1b / #a274ee / #67e8f9 / #f2cc8f) identity and Sora/DM Sans typography.
+ */
+
+/* 1. Unified GPU WebGL Canvas Layer (z:0 strictly beneath main z:1 and body overlays 7,8,20,28,100) */
+#hm-webgl-canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+ contain:strict;
+ display:block;
+ opacity:0;
+ transition:opacity .55s cubic-bezier(.22,1,.36,1);
+}
+html.hm-webgl-ready #hm-webgl-canvas{
+ opacity:1;
+}
+
+/* Keep main above WebGL canvas without introducing transform/filter/perspective pin ancestors */
+main{
+ position:relative;
+ z-index:1;
+}
+
+/* Selective screen-only translucent dark tints ONLY after first validated GPU draw (preserves print white backgrounds & baseline hues) */
+@media screen{
+ html.hm-webgl-ready body{
+  background-color:var(--night,#100b1b);
+ }
+ html.hm-webgl-ready .hero,
+ html.hm-webgl-ready .mind-flow,
+ html.hm-webgl-ready .workbench,
+ html.hm-webgl-ready .approach,
+ html.hm-webgl-ready .about{
+  background:transparent;
+ }
+ html.hm-webgl-ready .framework{
+  background:rgba(21,16,32,.32);
+ }
+ html.hm-webgl-ready .connect{
+  background:rgba(22,13,33,.30);
+ }
+ html.hm-webgl-ready .masthead{
+  background:rgba(16,11,27,.78);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+ }
+ /* Let GPU perspective depth lattice breathe seamlessly behind pinned assembly plates without harsh box cutout */
+ html.hm-webgl-ready .assembly-pin.is-guided{
+  background:transparent;
+ }
+}
+
+/* Pure 0 opacity fade on 'The mind behind it.' at Boom fireworks peak + clear Mind Flow INTENT label */
+.about-name:has(.signature-period) h2{
+ opacity:calc(1 - var(--boom-emphasis,0));
+}
+@media screen and (min-width:681px){
+ .mind-flow .orbit-stage{
+  margin-top:40px;
+ }
+ .mind-flow .orbit-label-top{
+  top:-34px;
+ }
+}
+
+/* Mobile sticky Mind Flow anchor: full-bleed dark obsidian bar with clean top clearance for the glowing orbital brain */
+@media screen and (max-width:680px){
+ .mind-anchor{
+  padding-top:22px;
+  overflow:visible;
+ }
+ .mind-anchor .orbit-stage{
+  transform:scale(.84);
+  transform-origin:center 58%;
+ }
+ html.hm-webgl-ready .mind-anchor{
+  background:rgba(16,11,27,.94);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  margin-inline:calc(var(--gutter) * -1);
+  padding-inline:var(--gutter);
+  border-bottom:1px solid rgba(162,116,238,.16);
+ }
+}
+
+/* 2. Reversible Scroll-Masked Kinetic Typography (HolyMind Sora headlines untouched in font/size/leading) */
+.hm-kline{
+ display:inline-block;
+ overflow:hidden;
+ vertical-align:bottom;
+ padding-bottom:.10em;
+ margin-bottom:-.10em;
+ perspective:720px;
+}
+.hm-kword{
+ display:inline-block;
+ transform-origin:50% 100%;
+ will-change:transform,opacity;
+ transform:translate3d(0,calc((1 - var(--hm-r,1)) * 108%),0) rotateX(calc((1 - var(--hm-r,1)) * -20deg));
+ opacity:calc(.12 + var(--hm-r,1) * .88);
+}
+@media(prefers-reduced-motion:reduce){
+ .hm-kword{
+  transform:none!important;
+  opacity:1!important;
+  will-change:auto;
+ }
+ .hm-depth-rail{
+  display:none!important;
+ }
+}
+
+/* 3. Live RMS Sine-Wave Audio Canvas inside existing #sound-toggle */
+html.js .sound-toggle.has-hm-wave svg{
+ display:none;
+}
+.hm-audio-wave{
+ display:block;
+ width:22px;
+ height:18px;
+ flex:none;
+ pointer-events:none;
+}
+
+/* 4. Conflict-Free Specular Cursor Rim Sheen (stacked cleanly over existing gradients; NEVER touches ::before/::after or transform) */
+@media screen{
+ html.hm-pointer-fine .challenge-picker button[data-hm-lit="1"],
+ html.hm-pointer-fine .approach-list details[data-hm-lit="1"],
+ html.hm-pointer-fine .brief-drawer[data-hm-lit="1"],
+ html.hm-pointer-fine .skill-library[data-hm-lit="1"],
+ html.hm-pointer-fine .skill-card[data-hm-lit="1"]{
+  background-image:radial-gradient(280px circle at var(--hm-mx,50%) var(--hm-my,50%),rgba(162,116,238,.14),rgba(103,232,249,.04) 45%,transparent 72%);
+ }
+ html.hm-pointer-fine .challenge-picker button[aria-selected="true"][data-hm-lit="1"]{
+  background-image:radial-gradient(260px circle at var(--hm-mx,50%) var(--hm-my,50%),rgba(162,116,238,.16),rgba(103,232,249,.05) 45%,transparent 72%),linear-gradient(90deg,#251b32,transparent);
+ }
+ html.hm-pointer-fine .strategy-panel[data-hm-lit="1"]{
+  background-image:radial-gradient(320px circle at var(--hm-mx,50%) var(--hm-my,50%),rgba(162,116,238,.14),rgba(103,232,249,.04) 45%,transparent 72%),linear-gradient(150deg,#1b1426,#150e20);
+ }
+ html.hm-pointer-fine .approach-list details[data-hm-lit="1"],
+ html.hm-pointer-fine .strategy-panel[data-hm-lit="1"]{
+  border-color:rgba(162,116,238,.42);
+ }
+}
+
+/* 5. Magnetic Spring Pull on Allowlisted Primary CTAs (standalone CSS translate property — zero GSAP transform conflict) */
+html.hm-pointer-fine .nav-contact,
+html.hm-pointer-fine .connect-action .button-primary,
+html.hm-pointer-fine #instrument-open,
+html.hm-pointer-fine #copy-brief{
+ translate:var(--hm-mag-x,0px) var(--hm-mag-y,0px);
+ transition:translate .26s cubic-bezier(.22,1,.36,1),color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+html.hm-pointer-fine [data-hm-mag-active="1"]{
+ transition:translate .06s linear,color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+
+/* 6. Whisper-Quiet Desktop Scroll-Velocity Optical Depth Indicator */
+.hm-depth-rail{
+ position:fixed;
+ right:12px;
+ top:50%;
+ transform:translateY(-50%);
+ width:2px;
+ height:96px;
+ border-radius:999px;
+ background:rgba(188,176,206,.14);
+ z-index:19;
+ pointer-events:none;
+ opacity:0;
+ transition:opacity .4s ease;
+}
+html.hm-engine-ready .hm-depth-rail{
+ opacity:1;
+}
+.hm-depth-thumb{
+ width:100%;
+ height:26px;
+ border-radius:999px;
+ background:linear-gradient(180deg,var(--violet,#a274ee),var(--accent-cyan,#67e8f9));
+ box-shadow:0 0 calc(4px + var(--hm-vel-glow,0) * 10px) rgba(103,232,249,.55);
+ transform:translate3d(0,0,0);
+ will-change:transform;
+}
+@media(max-width:960px){
+ .hm-depth-rail{display:none!important}
+}
+
+@media print{
+ #hm-webgl-canvas,.hm-depth-rail,.hm-audio-wave{display:none!important}
+ html,body,.hero,.mind-flow,.workbench,.framework,.approach,.about,.connect,.assembly-pin{background:#fff!important}
+ html.js .sound-toggle.has-hm-wave svg{display:block!important}
+ .hm-kword{transform:none!important;opacity:1!important}
+}

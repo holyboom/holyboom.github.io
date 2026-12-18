@@ -131,39 +131,20 @@
  }
  function curve(a,b,from,to){
   if(from.id==='services'&&to.id==='delivery'){
-   const cards=[...document.querySelectorAll('.approach-list details')];
-   const intro=q('.approach-intro').getBoundingClientRect();
-   const rects=cards.map(c=>c.getBoundingClientRect());
-   const first=rects[0];
-   if(!small()&&rects.length>=3&&first){
-    const topY=(Math.max(intro.bottom,a.y)+Math.min(...rects.map(r=>r.top)))/2;
-    if(Math.abs(rects[0].top-rects[2].top)<40){
-     const gap=(rects[1].right+rects[2].left)/2;
-     return corridor(a,b,[{x:a.x,y:topY},{x:gap,y:topY},{x:gap,y:b.y}]);
-    }
-    const leftGutter=Math.max(10,Math.min(...rects.map(r=>r.left))-12);
-    return corridor(a,b,[{x:a.x,y:topY},{x:leftGutter,y:topY},{x:leftGutter,y:b.y}]);
+   if(!small()){
+    // Cross the open space beneath the intro, then approach the target from
+    // the column gutter. Never overshoot the destination into its label.
+    const target=q(to.s).getBoundingClientRect(),x=clamp(target.left-16,a.x,b.x);
+    return corridor(a,b,[{x,y:a.y},{x,y:b.y}]);
    }
    // In the stacked layout, stay outside the reading column. Cross only the
    // gap before the first service, then return through the left icon margin.
-   const y=(Math.max(intro.bottom,a.y)+(first?.top??b.y))/2;
-   return corridor(a,b,[{x:innerWidth-8,y:a.y},{x:innerWidth-8,y},{x:10,y},{x:10,y:b.y}]);
-  }
-  if(from.id==='delivery'&&to.id==='signature'){
-   const cards=[...document.querySelectorAll('.approach-list details')];
-   if(cards.length>=3){
-    const rects=cards.map(c=>c.getBoundingClientRect());
-    const below=Math.max(...rects.map(r=>r.bottom))+28;
-    if(!small()&&Math.abs(rects[0].top-rects[2].top)<40){
-     const gap=(rects[1].right+rects[2].left)/2;
-     return corridor(a,b,[{x:gap,y:a.y},{x:gap,y:below},{x:b.x,y:below}]);
-    }
-    const leftGutter=small()?10:Math.max(10,Math.min(...rects.map(r=>r.left))-12);
-    return corridor(a,b,[{x:leftGutter,y:a.y},{x:leftGutter,y:below},{x:b.x,y:below}]);
-   }
+   const intro=q('.approach-intro').getBoundingClientRect(),first=q('.approach-list details').getBoundingClientRect();
+   const y=(Math.max(intro.bottom,a.y)+first.top)/2;
+   return corridor(a,b,[{x:innerWidth-8,y:a.y},{x:innerWidth-8,y},{x:8,y},{x:8,y:b.y}]);
   }
   // Route between pieces via free page margins, not across reading columns.
-  const right=small()||['assembly','system','skills','gallery','services','delivery','signature'].includes(from.id);
+  const right=small()||['assembly','system','skills','gallery','services','signature'].includes(from.id);
   const lane=right?innerWidth-(small()?24:42):(small()?24:42);
   return [a,{x:lane,y:innerHeight*.32},{x:lane,y:innerHeight*.70},b];
  }
