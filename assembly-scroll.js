@@ -46,11 +46,22 @@
    if(!trigger)return;const active=trigger.isActive,p=trigger.progress;sizing=true;
    // Rebuild after restoring natural styles; pinned inline sizes otherwise retain the old viewport.
    trigger.kill(true);trigger=null;last=-1;initialize();
-   if(active&&!seeking){window.scrollTo({top:trigger.start+p*(trigger.end-trigger.start),behavior:'instant'});ScrollTrigger.update();}sizing=false;
-  },200);
+  const targetY=trigger.start+p*(trigger.end-trigger.start);
+  if(active&&!seeking&&Math.abs(targetY-scrollY)>1){window.scrollTo({top:targetY,behavior:'instant'});ScrollTrigger.update();}sizing=false;
+ },200);
  }
+ let lastHeight=document.documentElement.scrollHeight;
+ ScrollTrigger?.addEventListener?.('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
+ const refreshIfChanged=(force=false)=>{
+  if(!trigger)return;
+  const prevTop=root.style.getPropertyValue('--assembly-pin-top'),prevHeight=root.style.getPropertyValue('--assembly-pin-height');
+  size();
+  const h=document.documentElement.scrollHeight;
+  if(!force&&prevTop===root.style.getPropertyValue('--assembly-pin-top')&&prevHeight===root.style.getPropertyValue('--assembly-pin-height')&&Math.abs(h-lastHeight)<=1)return;
+  lastHeight=h;ScrollTrigger.refresh();
+ };
  window.HolyMindAssemblyScroll=Object.freeze({version:'interaction-v10',enabled:()=>!!trigger,seek,snapshot:()=>({enabled:!!trigger,start:trigger?.start||0,end:trigger?.end||0,raw:trigger?.progress||0,value:Number(slider.value),active:!!trigger?.isActive,phase:root.dataset.pinState,viewport:dimensions,ease:'smootherstep',lead,finish})});
  initialize();addEventListener('resize',resize,{passive:true});
- addEventListener('pageshow',()=>{if(trigger){size();ScrollTrigger.refresh();}});
- document.fonts?.ready.then(()=>{if(trigger){size();ScrollTrigger.refresh();}});
+ addEventListener('pageshow',e=>refreshIfChanged(!!e?.persisted));
+ document.fonts?.ready.then(()=>refreshIfChanged(false));
 })();

@@ -2,8 +2,9 @@
 (()=>{
  'use strict';
  const library=document.getElementById('skill-library'),notes=document.getElementById('workbench-notes');if(!library)return;
- let refreshFrame=0,refreshes=0;
- const refresh=()=>{if(refreshFrame)return;refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;window.ScrollTrigger?.refresh();refreshes++;});};
+ let refreshFrame=0,refreshes=0,lastHeight=document.documentElement.scrollHeight;
+ window.ScrollTrigger?.addEventListener?.('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
+ const refresh=()=>{if(refreshFrame)return;refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;const h=document.documentElement.scrollHeight;if(!window.ScrollTrigger||Math.abs(h-lastHeight)<=1)return;lastHeight=h;window.ScrollTrigger.refresh();refreshes++;});};
  library.addEventListener('toggle',refresh);notes?.addEventListener('toggle',refresh);
  document.getElementById('close-skill-library')?.addEventListener('click',()=>{
   window.HolyMindScrollSound?.suppressForNavigation();library.open=false;

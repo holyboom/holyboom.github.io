@@ -7,7 +7,7 @@
     "en",
     "th"
   ],
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-24",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://holyboom.github.io/#theerawee-rangram",
@@ -49,7 +49,17 @@
       "Workflow Automation",
       "LLM Evaluation",
       "Guardrails",
-      "HolyMind Framework"
+      "HolyMind Framework",
+      "Generative AI",
+      "AI Governance",
+      "Agent Orchestration",
+      "Human-in-the-loop Systems",
+      "API Integration",
+      "React",
+      "Angular",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL Row-Level Security"
     ]
   }
 }

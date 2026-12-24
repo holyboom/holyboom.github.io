@@ -6,10 +6,12 @@
  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
  const grid=document.getElementById('skills-grid'),scene=document.getElementById('mind-flow');
  const chapters=[...document.querySelectorAll('.flow-chapter')];
- let sceneContext=null,galleryContext=null,scheduled=0,resizeTimer=0,width=innerWidth;
+ let sceneContext=null,galleryContext=null,scheduled=0,resizeTimer=0,imgRefreshTimer=0,width=innerWidth,lastHeight=document.documentElement.scrollHeight;
  const allowed=()=>document.body.dataset.motion==='on';
  const small=()=>innerWidth<=680;
  const scroll=(trigger,start='top 92%',end='top 40%')=>({trigger,start,end,scrub:.55,invalidateOnRefresh:true});
+ const refreshIfChanged=(force=false)=>{const h=document.documentElement.scrollHeight;if(!force&&Math.abs(h-lastHeight)<=1)return false;lastHeight=h;ScrollTrigger.refresh();return true;};
+ ScrollTrigger.addEventListener('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
  function phase(name){scene.dataset.phase=name;chapters.forEach(el=>el.classList.toggle('is-current',el.dataset.phase===name));}
  function gallery(){
   if(galleryContext)galleryContext.revert();galleryContext=null;
@@ -45,14 +47,24 @@
   });
   gallery();ScrollTrigger.refresh();
  }
- function queueGallery(){if(scheduled)cancelAnimationFrame(scheduled);scheduled=requestAnimationFrame(()=>{scheduled=0;gallery();ScrollTrigger.refresh();});}
- if(grid)new MutationObserver(queueGallery).observe(grid,{childList:true});
+ function queueGallery(event){
+  const isToggle=event?.type==='toggle';
+  if(scheduled)cancelAnimationFrame(scheduled);
+  scheduled=requestAnimationFrame(()=>{
+   scheduled=0;
+   const library=document.getElementById('skill-library');
+   if(!isToggle&&library&&library.open===false)return;
+   gallery();
+   refreshIfChanged(false);
+  });
+ }
+ if(grid)new MutationObserver(()=>queueGallery()).observe(grid,{childList:true});
  document.getElementById('skill-library')?.addEventListener('toggle',queueGallery);
  document.addEventListener('holymind:motion',build);
  document.querySelectorAll('[data-explore-category]').forEach(link=>link.addEventListener('click',()=>document.querySelector('[data-filter="'+link.dataset.exploreCategory+'"]')?.click()));
  addEventListener('resize',()=>{if(width===innerWidth)return;width=innerWidth;clearTimeout(resizeTimer);resizeTimer=setTimeout(build,160);},{passive:true});
- document.addEventListener('load',e=>{if(e.target.tagName==='IMG')ScrollTrigger.refresh();},true);
- document.fonts?.ready.then(()=>ScrollTrigger.refresh());
- addEventListener('pageshow',()=>ScrollTrigger.refresh());
+ document.addEventListener('load',e=>{if(e.target?.tagName!=='IMG')return;clearTimeout(imgRefreshTimer);imgRefreshTimer=setTimeout(()=>refreshIfChanged(false),180);},true);
+ document.fonts?.ready.then(()=>refreshIfChanged(scrollY<4));
+ addEventListener('pageshow',e=>{if(e?.persisted)ScrollTrigger.refresh();else refreshIfChanged(false);});
  phase('reason');build();
 })();

@@ -103,8 +103,11 @@
  portal?.addEventListener('pointerleave',clearTilt);
  document.addEventListener('holymind:motion',()=>{clearTilt();build();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTilt();});
+ let lastHeight=document.documentElement.scrollHeight;
+ ScrollTrigger?.addEventListener?.('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
+ const refreshIfChanged=()=>{const h=document.documentElement.scrollHeight;if(!ScrollTrigger||Math.abs(h-lastHeight)<=1)return;lastHeight=h;ScrollTrigger.refresh();};
  addEventListener('resize',()=>{if(width===innerWidth)return;width=innerWidth;clearTimeout(resizeTimer);resizeTimer=setTimeout(build,210);},{passive:true});
- addEventListener('pageshow',()=>{ScrollTrigger?.refresh();});
- if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger?.refresh());
+ addEventListener('pageshow',e=>{if(e?.persisted)ScrollTrigger?.refresh();else refreshIfChanged();});
+ if(document.fonts)document.fonts.ready.then(refreshIfChanged);
  build();
 })();
