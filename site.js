@@ -277,12 +277,18 @@
   const bounds = dialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
  });
+ function unlockDialogScroll() {
+  if (!dialog || dialog.open || !dialogScrollLocked) return;
+  document.body.style.overflow = previousOverflow;
+  dialogScrollLocked = false;
+ }
+ if (dialog && window.MutationObserver) {
+  new MutationObserver(() => { if (!dialog.open) unlockDialogScroll(); })
+   .observe(dialog, { attributes: true, attributeFilter: ["open"] });
+ }
  dialog?.addEventListener("close", () => {
   if (dialog.open) return;
-  if (dialogScrollLocked) {
-   document.body.style.overflow = previousOverflow;
-   dialogScrollLocked = false;
-  }
+  unlockDialogScroll();
   if (!dialogNavigation && dialogOpener?.isConnected) dialogOpener.focus({ preventScroll: true });
   if (dialogNavigation) {
    const workbench = byId("workbench");
