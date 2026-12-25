@@ -11,7 +11,24 @@
  const small=()=>innerWidth<=680;
  const scroll=(trigger,start='top 92%',end='top 40%')=>({trigger,start,end,scrub:.55,invalidateOnRefresh:true});
  const refreshIfChanged=(force=false)=>{const h=document.documentElement.scrollHeight;if(!force&&Math.abs(h-lastHeight)<=1)return false;lastHeight=h;ScrollTrigger.refresh();return true;};
+ function refreshFrom(el){
+  const pinTrigger=ScrollTrigger.getById('assembly-story'),pinEl=pinTrigger?.pin;
+  const safeBelow=el&&(!pinEl||(!pinEl.contains(el)&&!(el.compareDocumentPosition(pinEl)&Node.DOCUMENT_POSITION_FOLLOWING)&&el!==pinEl));
+  if(!safeBelow){ScrollTrigger.refresh();return true;}
+  const h=document.documentElement.scrollHeight;
+  if(Math.abs(h-lastHeight)<=1)return false;
+  lastHeight=h;
+  ScrollTrigger.getAll().forEach(st=>{
+   if(st.pin||!st.trigger||typeof st.trigger.compareDocumentPosition!=='function')return;
+   if(st.trigger.contains(el)||el.contains(st.trigger)||(el.compareDocumentPosition(st.trigger)&Node.DOCUMENT_POSITION_FOLLOWING))st.refresh();
+  });
+  ScrollTrigger.update();
+  document.dispatchEvent(new CustomEvent('holymind:layout-refreshed'));
+  return true;
+ }
+ window.HolyMindRefreshFrom=refreshFrom;
  ScrollTrigger.addEventListener('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
+ document.addEventListener('holymind:layout-refreshed',()=>{lastHeight=document.documentElement.scrollHeight;});
  function phase(name){scene.dataset.phase=name;chapters.forEach(el=>el.classList.toggle('is-current',el.dataset.phase===name));}
  function gallery(){
   if(galleryContext)galleryContext.revert();galleryContext=null;
@@ -54,8 +71,8 @@
    scheduled=0;
    const library=document.getElementById('skill-library');
    if(!isToggle&&library&&library.open===false)return;
-   gallery();
-   refreshIfChanged(false);
+   if(library?.open){refreshFrom(library);gallery();}
+   else{gallery();refreshFrom(library);}
   });
  }
  if(grid)new MutationObserver(()=>queueGallery()).observe(grid,{childList:true});
@@ -63,7 +80,15 @@
  document.addEventListener('holymind:motion',build);
  document.querySelectorAll('[data-explore-category]').forEach(link=>link.addEventListener('click',()=>document.querySelector('[data-filter="'+link.dataset.exploreCategory+'"]')?.click()));
  addEventListener('resize',()=>{if(width===innerWidth)return;width=innerWidth;clearTimeout(resizeTimer);resizeTimer=setTimeout(build,160);},{passive:true});
- document.addEventListener('load',e=>{if(e.target?.tagName!=='IMG')return;clearTimeout(imgRefreshTimer);imgRefreshTimer=setTimeout(()=>refreshIfChanged(false),180);},true);
+ let imgRefreshEl=null;
+ document.addEventListener('load',e=>{
+  const img=e.target;if(img?.tagName!=='IMG')return;
+  const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'));
+  if(w>0&&h>0&&img.naturalWidth>0&&img.naturalHeight>0&&Math.abs((img.naturalWidth/img.naturalHeight)-(w/h))<0.02)return;
+  if(!imgRefreshEl||img.compareDocumentPosition(imgRefreshEl)&Node.DOCUMENT_POSITION_FOLLOWING)imgRefreshEl=img;
+  clearTimeout(imgRefreshTimer);
+  imgRefreshTimer=setTimeout(()=>{const el=imgRefreshEl;imgRefreshEl=null;refreshFrom(el);},180);
+ },true);
  document.fonts?.ready.then(()=>refreshIfChanged(scrollY<4));
  addEventListener('pageshow',e=>{if(e?.persisted)ScrollTrigger.refresh();else refreshIfChanged(false);});
  phase('reason');build();

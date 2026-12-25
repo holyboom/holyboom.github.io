@@ -18,6 +18,7 @@
 #ai-experiences>.chapter-copy,#title-ai-experiences{scroll-margin-top:inherit}
 /* Keyboard targets clear sticky chrome; section anchor offsets remain independent. */
 html:has(:focus-visible){scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 main :is(a,summary),.site-footer a{scroll-margin-block:110px 20px}
 @media(max-width:767px){main :is(a,summary),.site-footer a{scroll-margin-block-start:124px}:is(.profile-enhanced,.profile-boot) .journey :is(a,summary){scroll-margin-block-start:calc(100px + min(34svh,290px) + 32px)}}
 

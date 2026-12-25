@@ -52,6 +52,7 @@
  }
  let lastHeight=document.documentElement.scrollHeight;
  ScrollTrigger?.addEventListener?.('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
+ document.addEventListener('holymind:layout-refreshed',()=>{lastHeight=document.documentElement.scrollHeight;});
  const refreshIfChanged=(force=false)=>{
   if(!trigger)return;
   const prevTop=root.style.getPropertyValue('--assembly-pin-top'),prevHeight=root.style.getPropertyValue('--assembly-pin-height');

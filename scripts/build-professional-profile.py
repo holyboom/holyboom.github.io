@@ -8,7 +8,7 @@ LI='https://www.linkedin.com/in/boom-theerawee'
 GITHUB='https://github.com/holyboom'
 PUBLIC_WORK=BASE+'/work/holymind-portfolio/'
 PUBLIC_WORK_TH=BASE+'/th/work/holymind-portfolio/'
-UPDATED='2026-12-24'
+UPDATED='2026-12-25'
 E=html.escape
 person={
  '@type':'Person','@id':BASE+'/#theerawee-rangram','name':'Theerawee Rangram',
@@ -17,7 +17,6 @@ person={
  'description':'Bangkok-based AI Engineer and AI Solutions Architect, creator of HolyMind Framework, with 9+ years of software delivery across banking, insurance, fintech and e-commerce.',
  'url':BASE+'/profile/','sameAs':[LI,GITHUB],
  'workLocation':{'@type':'Place','name':'Bangkok, Thailand'},
- 'areaServed':{'@type':'Place','name':'Bangkok, Thailand'},
  'hasOccupation':{'@type':'Occupation','name':'AI Engineer and AI Solutions Architect','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'}},
  'knowsAbout':['AI Engineering','AI Solutions Architecture','Generative AI','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','AI Governance','Human-in-the-loop Systems','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security','HolyMind Framework']
 }

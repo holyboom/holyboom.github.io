@@ -49,8 +49,9 @@
  select(2);
  opener?.addEventListener('click', () => document.dispatchEvent(new CustomEvent('holymind:open-skill', {detail:{id:shards[selected]?.dataset.skill,opener}})));
  const services = [...document.querySelectorAll('.approach-list details')];
- document.querySelector('.about-story')?.addEventListener('toggle',()=>ScrollTrigger?.refresh());
- services.forEach(el => el.addEventListener('toggle', () => {if(ScrollTrigger)ScrollTrigger.refresh();}));
+ const scheduleToggleRefresh=el=>requestAnimationFrame(()=>{if(window.HolyMindRefreshFrom)window.HolyMindRefreshFrom(el);else ScrollTrigger?.refresh();});
+ document.querySelector('.about-story')?.addEventListener('toggle',e=>scheduleToggleRefresh(e.currentTarget));
+ services.forEach(el => el.addEventListener('toggle', () => scheduleToggleRefresh(el)));
  // Interaction with the actual workbench changes the symbol on the top plane.
  document.addEventListener('holymind:step', event => {
   const id = event.detail?.skill;
@@ -105,6 +106,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTilt();});
  let lastHeight=document.documentElement.scrollHeight;
  ScrollTrigger?.addEventListener?.('refresh',()=>{lastHeight=document.documentElement.scrollHeight;});
+ document.addEventListener('holymind:layout-refreshed',()=>{lastHeight=document.documentElement.scrollHeight;});
  const refreshIfChanged=()=>{const h=document.documentElement.scrollHeight;if(!ScrollTrigger||Math.abs(h-lastHeight)<=1)return;lastHeight=h;ScrollTrigger.refresh();};
  addEventListener('resize',()=>{if(width===innerWidth)return;width=innerWidth;clearTimeout(resizeTimer);resizeTimer=setTimeout(build,210);},{passive:true});
  addEventListener('pageshow',e=>{if(e?.persisted)ScrollTrigger?.refresh();else refreshIfChanged();});

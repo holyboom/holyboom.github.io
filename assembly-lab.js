@@ -87,7 +87,8 @@
  addEventListener('resize',()=>{visible();queue(1200);},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;scanStart=0;}else{visible();queue();}});
  addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);raf=0;scanStart=0;});addEventListener('pageshow',()=>{visible();queue();});
- root.querySelector('.assembly-guide').addEventListener('toggle',()=>{window.ScrollTrigger?.refresh();queue();});
+ const guide=root.querySelector('.assembly-guide');
+ guide?.addEventListener('toggle',()=>requestAnimationFrame(()=>{if(window.HolyMindRefreshFrom)window.HolyMindRefreshFrom(guide);else window.ScrollTrigger?.refresh();queue();}));
  if(window.IntersectionObserver)new IntersectionObserver(es=>{inside=es[0].isIntersecting;if(inside)queue();else{if(raf)cancelAnimationFrame(raf);raf=0;scanStart=0;}},{rootMargin:'100px'}).observe(view);
  if(window.ResizeObserver)new ResizeObserver(()=>{visible();queue();}).observe(view);
  window.ScrollTrigger?.addEventListener('refresh',()=>{visible();queue(1000);});
