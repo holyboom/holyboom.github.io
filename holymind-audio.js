@@ -6,6 +6,7 @@
  'use strict';
  const timbres=window.HolyMindTimbres;if(!timbres)return;
  let context=null,master=null,compressor=null,analyser=null,landscape=null;
+ let deferredOutput=false,outputOpening=null,legacyOutput=false;
  let enabled=true,volume=.48,ambience=true,flow=true,unlocked=false,needsGesture=false,disposed=false;
  let played=0,dropped=0,lastStyle=null,token=0,pending=0,peakVoices=0,maxRms=0,lastSynthesisMs=0,lastScheduleMs=0,meterTimer=0;
  let music=null,musicLoading=false,musicResume=0,celebration=null,piano=true;
@@ -25,7 +26,7 @@
  }catch(_){}
  function syncMix(){if(!context)return;const t=context.currentTime;pianoBus?.gain.setTargetAtTime(piano?levels.piano:0,t,.04);reactionBus?.gain.setTargetAtTime(cues?levels.reactions:0,t,.04);}
  function setLevel(name,value){if(!(name in levels))return false;const n=Number(value);if(!Number.isFinite(n))return false;levels[name]=Math.max(0,Math.min(1,n));try{localStorage.setItem('holymind-level-'+name,String(levels[name]));}catch(_){}syncMix();field();ui();return true;}
- const ready=()=>enabled&&unlocked&&!needsGesture&&!disposed&&!document.hidden&&context?.state==='running';
+ const ready=()=>enabled&&unlocked&&!needsGesture&&!disposed&&!document.hidden&&!deferredOutput&&!outputOpening&&context?.state==='running';
  function ui(){
   const waiting=enabled&&(!unlocked||needsGesture),label=waiting?(needsGesture?'Resume sound':'Start sound'):enabled?'Sound on':'Muted';
   if(button){button.setAttribute('aria-pressed',String(enabled&&unlocked&&!needsGesture));button.setAttribute('aria-label',waiting?label:enabled?'Mute HolyMind sound':'Enable HolyMind sound');button.dataset.sound=enabled?'on':'off';const l=button.querySelector('.sound-label');if(l)l.textContent=label;button.title=waiting?'Tap to begin the quiet soundscape':'Mute sound without stopping motion';}
@@ -53,15 +54,58 @@
  function make(){
   if(context)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC){document.body.dataset.sound='unsupported';return false;}
   try{
-   context=new AC({latencyHint:'interactive'});contextCount++;
+   // Chromium's default-device constructor can synchronously block the first
+   // trusted click. Open a silent sink only where the output-switch API exists;
+   // resume in the gesture and connect the same graph to the default device asynchronously.
+   // Safari and other browsers keep their original gesture-unlocked constructor.
+   if(!legacyOutput&&navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium')&&typeof AC.prototype.setSinkId==='function'&&'sinkId'in AC.prototype){
+    try{context=new AC({latencyHint:'interactive',sinkId:{type:'none'}});deferredOutput=typeof context.sinkId==='object'&&context.sinkId?.type==='none';}catch(_){}
+   }
+   if(!context)context=new AC({latencyHint:'interactive'});
+   contextCount++;
    master=context.createGain();master.gain.value=enabled?volume:0;
    compressor=context.createDynamicsCompressor();compressor.threshold.value=-16;compressor.knee.value=14;compressor.ratio.value=5;compressor.attack.value=.003;compressor.release.value=.14;
    analyser=context.createAnalyser();analyser.fftSize=512;master.connect(compressor);compressor.connect(analyser);analyser.connect(context.destination);
    pianoBus=context.createGain();reactionBus=context.createGain();pianoBus.gain.value=piano?levels.piano:0;reactionBus.gain.value=cues?levels.reactions:0;pianoBus.connect(master);reactionBus.connect(master);
    cueMeter=context.createAnalyser();cueMeter.fftSize=512;cueMeter.connect(reactionBus);
-   context.addEventListener('statechange',()=>{if(context.state!=='running'&&unlocked){needsGesture=true;landscape?.silence();stop();ui();}});
+   const watched=context;watched.addEventListener('statechange',()=>{if(watched===context&&watched.state!=='running'&&unlocked&&!outputOpening){needsGesture=true;landscape?.silence();stop();ui();}});
    return true;
   }catch(_){document.body.dataset.sound='unsupported';return false;}
+ }
+ function resumeAudio(){
+  if(outputOpening)return outputOpening;
+  // Invoke resume directly inside the trusted event before any asynchronous work.
+  const resumed=context.state==='running'?Promise.resolve():context.resume();
+  if(!deferredOutput)return resumed;
+  const target=context;
+  const active=()=>enabled&&!disposed&&!document.hidden;
+  outputOpening=Promise.resolve(resumed).then(()=>{
+   if(!active())throw new Error('Audio output activation cancelled');
+   return Promise.resolve().then(()=>target.setSinkId('')).catch(async error=>{
+    // Never keep sending approved sound into a failed silent sink. Close it
+    // before allowing the next trusted gesture to use the original constructor.
+    // Until close succeeds the old context remains the only context.
+    if(target===context&&deferredOutput){
+     try{await target.close();}catch(_){throw error;}
+     context=null;master=null;compressor=null;analyser=null;pianoBus=null;reactionBus=null;cueMeter=null;
+     deferredOutput=false;legacyOutput=true;
+    }
+    throw error;
+   });
+  }).then(()=>{
+   deferredOutput=false;
+   if(!active()){
+    if((disposed||document.hidden)&&target.state==='running')target.suspend().catch(()=>{});
+    throw new Error('Audio output activation cancelled');
+   }
+   // Chromium may suspend the context while switching its sink.
+   return target.state==='running'?undefined:target.resume();
+  }).then(async()=>{
+   if(active())return;
+   if((disposed||document.hidden)&&target.state==='running')await target.suspend().catch(()=>{});
+   throw new Error('Audio output activation cancelled');
+  }).finally(()=>{outputOpening=null;});
+  return outputOpening;
  }
  function buffer(id){
   if(cache.has(id))return cache.get(id);const start=performance.now(),d=pcm.get(id)||timbres.render(id);pcm.set(id,d);
@@ -77,9 +121,9 @@
   if(pending>=3){dropped++;return false;}
   const generation=token,requestAt=performance.now();pending++;
   // Called in the trusted click handler before an await; required on mobile browsers.
-  const resume=context.state==='running'?Promise.resolve():context.resume();
+  const resume=resumeAudio();
   Promise.resolve(resume).then(()=>{
-   pending=Math.max(0,pending-1);if(generation!==token||!enabled||document.hidden||disposed||context.state!=='running')return;
+   if(generation!==token)return;pending=Math.max(0,pending-1);if(!enabled||document.hidden||disposed||context.state!=='running'||deferredOutput||outputOpening)return;
    needsGesture=false;ui();field();if(!cues)return;
    if(performance.now()-requestAt>600){dropped++;return;}
    if(voices.size>=3){const oldest=voices.values().next().value;try{oldest.source.stop();}catch(_){}voices.delete(oldest);}
@@ -89,7 +133,7 @@
    source.onended=()=>{voices.delete(voice);source.disconnect();g.disconnect();};source.start(now+.002);
    stopCue(.8);music?.duck();lastBrainAt=performance.now();landscape?.duck(now);played++;lastStyle=id;lastScheduleMs=performance.now()-requestAt;
    history.push({id,kind,time:performance.now(),rate:source.playbackRate.value});if(history.length>80)history.shift();if(!meterTimer)meter();
-  }).catch(()=>{pending=Math.max(0,pending-1);dropped++;needsGesture=true;ui();});return true;
+  }).catch(()=>{if(generation!==token)return;pending=Math.max(0,pending-1);dropped++;needsGesture=true;ui();});return true;
  }
  function mute(value){
   enabled=!value;stop();if(master)master.gain.setTargetAtTime(enabled?volume:0,context.currentTime,.012);
@@ -118,8 +162,8 @@
   if(!gesture||!enabled||document.hidden||disposed)return false;
   window.HolyMindCueTimbres?.prepare?.();if(ready())return true;if(!make())return false;
   const generation=token;latest={...latest,activity:0,intent:false};window.HolyMindScrollSound?.clearGesture?.();unlocked=true;needsGesture=false;
-  const resumed=context.state==='running'?Promise.resolve():context.resume();
-  feedbackUnlock=Promise.resolve(resumed).then(()=>{if(generation!==token||!enabled||disposed||document.hidden||context.state!=='running')return false;needsGesture=false;ui();field();return true;}).catch(()=>{needsGesture=true;ui();return false;});
+  const resumed=resumeAudio();
+  feedbackUnlock=Promise.resolve(resumed).then(()=>{if(generation!==token||!enabled||disposed||document.hidden||context.state!=='running'||deferredOutput||outputOpening)return false;needsGesture=false;ui();field();return true;}).catch(()=>{if(generation===token){needsGesture=true;ui();}return false;});
   return true;
  }
  let masterMeterBuf=null;
