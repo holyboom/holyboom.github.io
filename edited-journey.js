@@ -26,7 +26,7 @@
  function exposeHash(){
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(_){return;}
   const el=id&&document.getElementById(id);if(!el)return;
-  for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+  for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
  }
  addEventListener('hashchange',exposeHash);exposeHash();
  document.querySelectorAll('[data-explore-category]').forEach(a=>a.addEventListener('click',()=>{library.open=true;refresh(library);}));

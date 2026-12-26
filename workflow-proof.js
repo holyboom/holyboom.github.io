@@ -33,7 +33,7 @@
  const inspector=document.createElement('div');inspector.id='proof-inspector';inspector.className='proof-inspector';
  inspector.innerHTML='<div class="proof-source-heading"><strong id="proof-source-name"></strong><span id="proof-source-status"></span></div><blockquote id="proof-excerpt"></blockquote><div id="proof-rule"></div><p class="proof-example-note">Fictional teaching examples, not client documents or retrieved facts.</p>';
  evidence.insertBefore(inspector,content);
- const artifact=document.createElement('div');artifact.className='proof-result';artifact.innerHTML='<h4 id="proof-artifact-title"></h4><button type="button" class="proof-claim" data-proof-claim="0"><span></span><small></small></button><button type="button" class="proof-claim" data-proof-claim="1"><span></span><small></small></button><div id="proof-exclusion"></div>';
+ const artifact=document.createElement('div');artifact.className='proof-result';artifact.setAttribute('role','region');artifact.innerHTML='<h4 id="proof-artifact-title"></h4><button type="button" class="proof-claim" data-proof-claim="0"><span></span><small></small></button><button type="button" class="proof-claim" data-proof-claim="1"><span></span><small></small></button><div id="proof-exclusion"></div>';
  evidence.insertBefore(artifact,content);
  const status=document.createElement('span');status.className='sr-journey';status.id='proof-selection-status';status.setAttribute('role','status');host.append(status);
  const svg=q('svg.intent-diagram'),flight=document.createElementNS(ns,'g');flight.setAttribute('class','proof-flight');flight.setAttribute('aria-hidden','true');
@@ -85,7 +85,7 @@
   const stamp=s.challenge+':'+s.step+':'+(innerWidth<=680?'mobile':'wide');if(stamp===lastStamp)return;
   const different=scene!==s.challenge;scene=s.challenge;step=s.step;lastStamp=stamp;host.dataset.proofReady='true';
   const story=examples[scene];
-  sourceBar.querySelectorAll('button').forEach((b,i)=>{b.textContent=story.sources[i].id+(i===2?' · held':'');b.setAttribute('aria-label','Inspect '+story.sources[i].name+' — '+story.sources[i].status);});
+  sourceBar.querySelectorAll('button').forEach((b,i)=>{const label=story.sources[i].id+(i===2?' · held':'');b.textContent=label;b.setAttribute('aria-label',label+' — Inspect '+story.sources[i].name+' ('+story.sources[i].status+')');});
   q('#proof-artifact-title').textContent=(step<2?'Preview: ':'')+story.artifact;
   host.querySelectorAll('[data-proof-claim]').forEach((b,i)=>{b.querySelector('span').textContent=story.claims[i];b.querySelector('small').textContent='Trace to '+story.sources[i].id;});
   q('#proof-exclusion').textContent=story.excluded;

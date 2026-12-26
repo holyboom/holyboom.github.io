@@ -178,7 +178,7 @@
  function setMenu(open, restoreFocus = false) {
   if (!menuToggle || !primaryNav) return;
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Menu — Open navigation");
   primaryNav.classList.toggle("is-open", open);
   primaryNav.dataset.open = String(open);
   const label = menuToggle.querySelector(".menu-label");

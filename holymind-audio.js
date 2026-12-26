@@ -29,7 +29,7 @@
  const ready=()=>enabled&&unlocked&&!needsGesture&&!disposed&&!document.hidden&&!deferredOutput&&!outputOpening&&context?.state==='running';
  function ui(){
   const waiting=enabled&&(!unlocked||needsGesture),label=waiting?(needsGesture?'Resume sound':'Start sound'):enabled?'Sound on':'Muted';
-  if(button){button.setAttribute('aria-pressed',String(enabled&&unlocked&&!needsGesture));button.setAttribute('aria-label',waiting?label:enabled?'Mute HolyMind sound':'Enable HolyMind sound');button.dataset.sound=enabled?'on':'off';const l=button.querySelector('.sound-label');if(l)l.textContent=label;button.title=waiting?'Tap to begin the quiet soundscape':'Mute sound without stopping motion';}
+  if(button){button.setAttribute('aria-pressed',String(enabled&&unlocked&&!needsGesture));button.setAttribute('aria-label',waiting?label:enabled?label+' — Mute HolyMind sound':label+' — Enable HolyMind sound');button.dataset.sound=enabled?'on':'off';const l=button.querySelector('.sound-label');if(l)l.textContent=label;button.title=waiting?'Tap to begin the quiet soundscape':'Mute sound without stopping motion';}
   if(control)control.value=String(Math.round(volume*100));if(bedControl)bedControl.checked=ambience;if(flowControl)flowControl.checked=flow;if(cueControl)cueControl.checked=cues;if(pianoControl)pianoControl.checked=piano;
   for(const k of Object.keys(levels)){const input=document.querySelector('[data-sound-level='+k+']');if(input)input.value=String(Math.round(levels[k]*100));}
   document.body.dataset.sound=enabled?(needsGesture?'needs-gesture':unlocked?'enabled':'armed'):'muted';
