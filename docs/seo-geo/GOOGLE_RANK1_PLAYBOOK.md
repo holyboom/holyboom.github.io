@@ -16,28 +16,39 @@ Work for at least 3 hours (ใช้เวลาทำงานขั้นต�
 
 Hard invariants to preserve:
 - Never alter `Person` `@id` (`https://holyboom.github.io/#theerawee-rangram`), `CreativeWork` `@id` (`https://holyboom.github.io/work/holymind-portfolio/#project`), `robots.txt` training-bot opt-out, or any of the 533 approved strings in `scripts/data/profile-gemini-copy.json`.
-- Never reintroduce `data-type="service"`, `<meta name="page-type" content="service">`, or price-less Schema.org `Offer`/`makesOffer` nodes (which trigger Google Peregrine shopping warnings).
+- Never reintroduce `data-type="service"`, `<meta name="page-type" content="service">`, or price-less Schema.org `Offer`/`makesOffer` nodes (which trigger Google Peregrine shopping warnings), and never emit bare `YYYY-MM-DD` dates in `ProfilePage.dateModified` (always use ISO 8601 `DateTime` with explicit timezone offset, e.g. `2026-12-26T21:00:00+07:00`).
 - Never fabricate metrics, client outcomes, employment titles, reviews, or ranking claims. Separate observed SERP/GSC evidence (`E3`) strictly from deploy receipts (`E2`) and inferences.
 
 Decisive acceptance & counter-trials:
-1. Run `npm run check`, `python3 scripts/test-discovery-gate.py`, `npm run build` (which enforces `check-discovery.py`, `seo_geo_bundle_auditor.py` G01-G06, and `seo_rank1_verifier.py` R01-R06 on `dist/`), and headless Playwright QA (`qa-profile-copy.cjs`, `qa-profile-thai.cjs`, `qa-professional-profile.cjs`, `qa-edited-journey.cjs`).
-2. Counter-trial against "looks-like-success": verify that every new or updated route is listed in `publish-manifest.json`, returns `HTTP 200` on live `https://holyboom.github.io`, keeps internal files (`docs/`, `scripts/`, `package.json`) at `HTTP 404`, and keeps `llms-full.txt` at `0` orphan 1,500/1,800-char RAG chunks.
+1. Run `npm run check`, `python3 scripts/test-discovery-gate.py`, `npm run build` (which enforces `check-discovery.py`, `seo_geo_bundle_auditor.py` G01-G06, and `seo_rank1_verifier.py` R01-R06 on `dist/`), and headless Playwright QA (`qa-profile-copy.cjs`, `qa-profile-thai.cjs`, `qa-professional-profile.cjs`, `ENGINE=webkit EXPECTED_BUILD=recruiter-profile qa-edited-journey.cjs`).
+2. Counter-trial against "looks-like-success": verify that every new or updated route (plus `sitemap.xml` and `sitemap-pages.xml`) is listed in `publish-manifest.json`, returns `HTTP 200` on live `https://holyboom.github.io`, keeps internal files (`docs/`, `scripts/`, `package.json`) at `HTTP 404`, and keeps `llms-full.txt` at `0` orphan 1,500/1,800-char RAG chunks.
 3. Inspect live Google SERP + Search Console evidence, fix the highest-impact remaining rank bottleneck, re-run the exact same checks, and close with `nhour_engine.py close-check` separating Observed Evidence, Inference, Proposal, and Unresolved items on Risk Ladder `K=0..4`.
 ```
 
 ---
 
-## 2. Exact Off-Site Authority Consolidation Steps (Cody / iMac Execution)
+## 2. Exact `K=1..K=3` Off-Site Authority & Webmaster Execution Runbook (Cody / iMac)
 
-Now that all **8 canonical HTML routes** are pre-rendered and live on `https://holyboom.github.io/`, execute these four off-site steps to concentrate DR-96 GitHub + Cloudflare Worker + Search Console equity directly onto your canonical pages and overtake `th.jobsdb.com` (`#1` → `#2`):
+All **8 canonical HTML routes**, ISO 8601 `DateTime` (`+07:00`) structured data, `<meta name="author">` + `<link rel="author">`, OpenGraph `profile:*` tags, 3-node `Person.sameAs` (`LinkedIn`, `GitHub`, `DEV.to`), and dual sitemaps (`/sitemap.xml` + pure Sitemap 0.9 `/sitemap-pages.xml`) are compiled and deployed live on `https://holyboom.github.io/`. Execute `K=1..K=3` on Boom's iMac:
 
-### Step A — Point `holyboom/ai-eval-guardrails-starter` (`v0.1.0`) to `/work/ai-eval-guardrails/`
+### `K=1` — Google Search Console & Bing Webmaster Closure (Authenticated Browser on iMac)
+1. **Submit Pure Sitemap 0.9 Key (`/sitemap-pages.xml`) + Refresh `/sitemap.xml` in GSC**:
+   - In Google Search Console (`https://holyboom.github.io/` → *Sitemaps*), submit `https://holyboom.github.io/sitemap-pages.xml` (pure Sitemap 0.9 XML without `xmlns:xhtml`, bypassing GSC's cached `/sitemap.xml` `"Couldn't fetch"` key) and re-submit `https://holyboom.github.io/sitemap.xml` (`8` canonical HTML URLs).
+2. **Trigger `Validate Fix` on GSC `ProfilePage` Structured Data**:
+   - Open GSC → *Enhancements → Profile page → Invalid datetime value for field "dateModified" (3 items)* and click **Validate Fix** (all routes now emit full ISO 8601 `2026-12-26T21:00:00+07:00`).
+3. **Request Indexing on Priority Updated & New Routes (GSC + Bing Webmaster Tools)**:
+   - `https://holyboom.github.io/` *(clears Google's cached `DtcAugmentedPeregrine` shopping classification)*
+   - `https://holyboom.github.io/work/ai-eval-guardrails/` *(new EN Python PDPA/Eval HTML specification route)*
+   - `https://holyboom.github.io/th/work/ai-eval-guardrails/` *(new TH Python PDPA/Eval HTML specification route)*
+   - *(If daily GSC quota permits)* `https://holyboom.github.io/profile/` and `https://holyboom.github.io/th/profile/` to accelerate `ProfilePage` `dateModified` & 3-node `sameAs` recrawl.
+
+### `K=2` — DR-96 GitHub Cross-Repository Link Equity (`gh` CLI on iMac)
 ```bash
-# Point repo homepage directly to the new dedicated HTML specification page (or keep /profile/ and link /work/ai-eval-guardrails/ at top of README.md)
+# 1) Point flagship open-source repository homepage to the new dedicated HTML specification route
 gh repo edit holyboom/ai-eval-guardrails-starter \
   --homepage "https://holyboom.github.io/work/ai-eval-guardrails/"
 
-# Update v0.1.0 release notes to include both HTML spec pages + llms-full.txt
+# 2) Update v0.1.0 release notes with bilingual HTML specification routes + architect profile + llms-full.txt
 gh release edit v0.1.0 \
   --repo holyboom/ai-eval-guardrails-starter \
   --notes "Production LLM evaluation & Thai PDPA PII redaction guardrails (exit codes 0/1/2).
@@ -46,24 +57,18 @@ gh release edit v0.1.0 \
 - Architect Profile (Theerawee Rangram): https://holyboom.github.io/profile/
 - Full AI Grounding Corpus: https://holyboom.github.io/llms-full.txt"
 ```
+3. **Update `holyboom/holyboom` Profile `README.md`** to include direct links to:
+   - `https://holyboom.github.io/work/ai-eval-guardrails/` (EN specification)
+   - `https://holyboom.github.io/th/work/ai-eval-guardrails/` (TH specification)
 
-### Step B — Add the 2 New Engineering Routes to `holyboom/holyboom` Profile `README.md`
-Add under **Public Engineering Proof**:
-- `https://holyboom.github.io/work/ai-eval-guardrails/` (EN specification)
-- `https://holyboom.github.io/th/work/ai-eval-guardrails/` (TH specification)
-
-### Step C — Reciprocal Author Link from `jarvis-penthouse.holyboom18.workers.dev`
-Ensure the footer and JSON-LD `author` / `creator` on `https://jarvis-penthouse.holyboom18.workers.dev/` include:
-- `<a href="https://holyboom.github.io/profile/" rel="author">Theerawee Rangram (Boom) — AI Solutions Architect</a>`
-- `"author": {"@type": "Person", "@id": "https://holyboom.github.io/#theerawee-rangram", "name": "Theerawee Rangram", "url": "https://holyboom.github.io/profile/"}`
-
-### Step D — Google Search Console & JobsDB Lever
-1. **Google Search Console (`https://holyboom.github.io/`)**:
-   - Re-submit `https://holyboom.github.io/sitemap.xml` (`8` canonical HTML URLs).
-   - Run **URL Inspection → Request Indexing** on:
-     1. `https://holyboom.github.io/` *(clears Google's cached `document_shopping_classification` tag now that `data-type="service"`, `page-type="service"`, and `makesOffer` are purged)*
-     2. `https://holyboom.github.io/work/ai-eval-guardrails/` *(indexes the new EN Python PDPA/Eval HTML route)*
-     3. `https://holyboom.github.io/th/work/ai-eval-guardrails/` *(indexes the new TH Python PDPA/Eval HTML route)*
-2. **JobsDB Profile (`th.jobsdb.com/th/profiles/ธีรวีร์-รางแรม-YZkjwyQbMV`)**:
-   - **Option 1 (Keep both `#1` & `#2` on Page 1)**: Keep JobsDB public, add `https://holyboom.github.io/profile/` in the profile summary if supported, and let consolidated GitHub + Worker + internal link equity push `holyboom.github.io/profile/` from `#2` → `#1`.
-   - **Option 2 (Immediate `#1` takeover)**: In JobsDB Account → *Profile Visibility*, switch from *Public search engines* to *Standard (JobsDB employers only)* so recruiters inside JobsDB still find you while `https://holyboom.github.io/profile/` immediately takes `#1` on public Google Search.
+### `K=3` — Entity Consolidation to Overtake `#1` `th.jobsdb.com` (`"Theerawee Rangram"` & `"ธีรวีร์ รางแรม"`)
+1. **DEV Community (`https://dev.to/holyboom_81`) — Bidirectional `sameAs` Closure**:
+   - `https://holyboom.github.io/` now includes `https://dev.to/holyboom_81` in `Person.sameAs` across all 8 routes.
+   - In DEV.to Settings → *Profile*, replace `"404 bio not found"` with `"AI Engineer & AI Solutions Architect in Bangkok (ธีรวีร์ รางแรม) — Creator of HolyMind Framework"` and set **Website URL** = `https://holyboom.github.io/profile/`.
+2. **LinkedIn (`https://www.linkedin.com/in/boom-theerawee`) — Once Owner Touch ID Unlocks STP Sheet**:
+   - Confirm *Contact Info → Website* points to `https://holyboom.github.io/profile/` and *Featured* includes `https://holyboom.github.io/` and `https://holyboom.github.io/work/ai-eval-guardrails/`.
+3. **Cloudflare Worker (`https://jarvis-penthouse.holyboom18.workers.dev/`) — Verified Reciprocal Author Signal**:
+   - Already live and verified (`@id: https://holyboom.github.io/#theerawee-rangram`, `mainEntityOfPage: https://holyboom.github.io/profile/`, `<link rel="author" href="https://holyboom.github.io/">`); preserve on future deploys.
+4. **JobsDB Public Search Visibility Lever (`th.jobsdb.com/th/profiles/ธีรวีร์-รางแรม-YZkjwyQbMV`)**:
+   - **Option A (Dual Page-1 Ownership `#1` + `#2`)**: Keep JobsDB public, add `https://holyboom.github.io/profile/` in the profile summary if supported, and let consolidated GitHub + DEV.to + LinkedIn + Worker + internal link equity lift `holyboom.github.io/profile/` from `#2` → `#1`.
+   - **Option B (Immediate `#1` Takeover)**: In JobsDB Account → *Profile Visibility*, switch from *Public search engines* to *Standard (JobsDB employers only)* so recruiters inside JobsDB still find you while `https://holyboom.github.io/profile/` immediately takes `#1` on public Google Search.

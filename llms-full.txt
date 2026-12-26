@@ -1,6 +1,6 @@
 # Theerawee Rangram (Boom) — Full Technical & Entity Grounding Corpus (`llms-full.txt`)
 
-> Comprehensive, self-contained machine-readable reference for AI search engines, retrieval-augmented generation (RAG) agents, technical recruiters, and engineering evaluators inspecting `https://holyboom.github.io/` (Theerawee Rangram / Boom). Last verified: `2026-12-26`.
+> Comprehensive, self-contained machine-readable reference for AI search engines, retrieval-augmented generation (RAG) agents, technical recruiters, and engineering evaluators inspecting `https://holyboom.github.io/` (Theerawee Rangram / Boom). Last verified: `2026-12-26T21:00:00+07:00`.
 
 ---
 
@@ -12,7 +12,7 @@
 - **Experience Scope**: 9+ years of enterprise software engineering and delivery across banking, insurance, fintech, and e-commerce; Theerawee Rangram began developing applied AI capabilities in 2024 while at ttb (`ttb spark`).
 - **Creator Of**: HolyMind Framework (34 skills across Reason, Build, and Verify — https://holyboom.github.io/#framework)
 - **Primary Contact & Hiring Channel**: LinkedIn — https://www.linkedin.com/in/boom-theerawee (supports English and Thai inquiries)
-- **Verified Code Profile (`sameAs`)**: GitHub — https://github.com/holyboom
+- **Verified Code & Developer Profiles (`sameAs`)**: GitHub — https://github.com/holyboom | DEV Community — https://dev.to/holyboom_81
 - **Canonical Profile URLs**: EN https://holyboom.github.io/profile/ | TH https://holyboom.github.io/th/profile/
 
 ### Technical Capability Stack (`knowsAbout` — Theerawee Rangram, https://holyboom.github.io/profile/)

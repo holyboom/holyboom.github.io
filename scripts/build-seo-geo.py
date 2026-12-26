@@ -147,6 +147,7 @@ def build_route_graph(ssot: dict, route_entry: dict) -> dict:
     person_id = ssot["entity"]["@id"]
     website_id = ssot["website"]["@id"]
     kind = route_entry["schema_kind"]
+    created = ssot.get("created_datetime", "2026-11-12T00:00:00+07:00")
     url = route_entry["canonical_url"]
 
     if kind == "homepage_profile_graph":
@@ -176,6 +177,7 @@ def build_route_graph(ssot: dict, route_entry: dict) -> dict:
                     "url": url,
                     "name": route_entry["title"],
                     "inLanguage": route_entry["in_language"],
+                    "dateCreated": created,
                     "dateModified": updated,
                     "isPartOf": {"@id": website_id},
                     "breadcrumb": {"@id": breadcrumb_id},
@@ -268,7 +270,7 @@ def build_route_graph(ssot: dict, route_entry: dict) -> dict:
                 "description": route_entry["page_description"],
                 "url": url,
                 "inLanguage": route_entry["in_language"],
-                "datePublished": "2026-12-26",
+                "datePublished": "2026-12-26T20:30:00+07:00",
                 "dateModified": updated,
                 "proficiencyLevel": "Expert",
                 "dependencies": "Python 3.9+ standard library (zero third-party packages)",
@@ -367,12 +369,52 @@ def ensure_llms_alternate_links(html_text: str, base_url: str) -> str:
     return html_text
 
 
+def ensure_entity_head_tags(html_text: str, base_url: str) -> str:
+    author_meta = '<meta name="author" content="Theerawee Rangram (Boom · ธีรวีร์ รางแรม)">'
+    if 'name="author"' not in html_text:
+        if '<meta name="theme-color" content="#100b1b">' in html_text:
+            html_text = html_text.replace(
+                '<meta name="theme-color" content="#100b1b">',
+                f'<meta name="theme-color" content="#100b1b">{author_meta}',
+                1,
+            )
+        else:
+            html_text = re.sub(
+                r'(<link rel="canonical" href="[^"]+">)',
+                author_meta + r"\1",
+                html_text,
+                count=1,
+            )
+    author_link = f'<link rel="author" href="{base_url}/profile/">'
+    if 'rel="author"' not in html_text:
+        html_text = re.sub(
+            r'(<link rel="canonical" href="[^"]+">)',
+            r"\1" + author_link,
+            html_text,
+            count=1,
+        )
+    og_profile_tag = '<meta property="og:type" content="profile">'
+    if og_profile_tag in html_text and 'property="profile:first_name"' not in html_text:
+        profile_og_meta = (
+            '<meta property="profile:first_name" content="Theerawee">'
+            '<meta property="profile:last_name" content="Rangram">'
+            '<meta property="profile:username" content="holyboom">'
+        )
+        html_text = html_text.replace(
+            og_profile_tag,
+            og_profile_tag + profile_og_meta,
+            1,
+        )
+    return html_text
+
+
 def update_html_routes(ssot: dict) -> None:
     base_url = ssot["base_url"]
     for route_entry in ssot["routes"]:
         file_path = ROOT / route_entry["file"]
         html_text = file_path.read_text(encoding="utf-8")
         html_text = ensure_llms_alternate_links(html_text, base_url)
+        html_text = ensure_entity_head_tags(html_text, base_url)
 
         if route_entry["schema_kind"] != "bilingual_profile_page":
             graph_payload = build_route_graph(ssot, route_entry)
@@ -396,24 +438,40 @@ def update_html_routes(ssot: dict) -> None:
 
 
 def build_sitemap_xml(ssot: dict) -> str:
+    lastmod_dt = xml_escape(ssot["updated"])
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     for route_entry in ssot["routes"]:
         loc = xml_escape(route_entry["canonical_url"])
-        lastmod = xml_escape(route_entry["lastmod"])
         hreflang_group = route_entry.get("hreflang_group")
-        if not hreflang_group:
-            lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>")
-        else:
-            lines.append("  <url>")
-            lines.append(f"    <loc>{loc}</loc><lastmod>{lastmod}</lastmod>")
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        lines.append(f"    <lastmod>{lastmod_dt}</lastmod>")
+        if hreflang_group:
             for hlang, hurl in hreflang_group.items():
                 lines.append(
                     f'    <xhtml:link rel="alternate" hreflang="{xml_escape(hlang)}" href="{xml_escape(hurl)}"/>'
                 )
-            lines.append("  </url>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def build_sitemap_pages_xml(ssot: dict) -> str:
+    """Pure Sitemap 0.9 XML without xhtml namespace to bypass GSC cached fetch issues."""
+    lastmod_dt = xml_escape(ssot["updated"])
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for route_entry in ssot["routes"]:
+        loc = xml_escape(route_entry["canonical_url"])
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        lines.append(f"    <lastmod>{lastmod_dt}</lastmod>")
+        lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
@@ -465,6 +523,7 @@ def build_llms_txt(ssot: dict) -> str:
 - Location: Bangkok, Thailand
 - LinkedIn: https://www.linkedin.com/in/boom-theerawee
 - GitHub: https://github.com/holyboom
+- DEV Community: https://dev.to/holyboom_81
 
 ## Scope & Honesty Guardrails
 - `9+ years` refers to total enterprise software delivery across banking, insurance, fintech, and e-commerce; applied AI development began in 2024 while at ttb (not 9 years of foundation-model research).
@@ -551,7 +610,7 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 - **Experience Scope**: 9+ years of enterprise software engineering and delivery across banking, insurance, fintech, and e-commerce; Theerawee Rangram began developing applied AI capabilities in 2024 while at ttb (`ttb spark`).
 - **Creator Of**: HolyMind Framework (34 skills across Reason, Build, and Verify — {base}/#framework)
 - **Primary Contact & Hiring Channel**: LinkedIn — https://www.linkedin.com/in/boom-theerawee (supports English and Thai inquiries)
-- **Verified Code Profile (`sameAs`)**: GitHub — https://github.com/holyboom
+- **Verified Code & Developer Profiles (`sameAs`)**: GitHub — https://github.com/holyboom | DEV Community — https://dev.to/holyboom_81
 - **Canonical Profile URLs**: EN {base}/profile/ | TH {base}/th/profile/
 
 ### Technical Capability Stack (`knowsAbout` — Theerawee Rangram, {base}/profile/)
@@ -649,6 +708,7 @@ def sync_profile_schema_file(ssot: dict) -> None:
         "@id": ssot["base_url"] + "/#profile",
         "url": ssot["base_url"] + "/",
         "inLanguage": ["en", "th"],
+        "dateCreated": ssot.get("created_datetime", "2026-11-12T00:00:00+07:00"),
         "dateModified": ssot["updated"],
         "isPartOf": build_website_node(ssot, person["@id"]),
         "mainEntity": person,
@@ -667,6 +727,7 @@ def main() -> int:
     sync_profile_schema_file(ssot)
 
     sitemap_xml = build_sitemap_xml(ssot)
+    sitemap_pages_xml = build_sitemap_pages_xml(ssot)
     llms_txt = build_llms_txt(ssot)
     llms_full_txt = build_llms_full_txt(ssot, skills)
 
@@ -674,6 +735,7 @@ def main() -> int:
 
     for name, content in (
         ("sitemap.xml", sitemap_xml),
+        ("sitemap-pages.xml", sitemap_pages_xml),
         ("llms.txt", llms_txt),
         ("llms-full.txt", llms_full_txt),
     ):

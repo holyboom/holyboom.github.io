@@ -42,6 +42,7 @@
 - Location: Bangkok, Thailand
 - LinkedIn: https://www.linkedin.com/in/boom-theerawee
 - GitHub: https://github.com/holyboom
+- DEV Community: https://dev.to/holyboom_81
 
 ## Scope & Honesty Guardrails
 - `9+ years` refers to total enterprise software delivery across banking, insurance, fintech, and e-commerce; applied AI development began in 2024 while at ttb (not 9 years of foundation-model research).

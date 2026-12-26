@@ -18,6 +18,7 @@ from collections import deque
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -41,6 +42,12 @@ BILINGUAL_PAIRS = (
 )
 
 PERSON_ID = "https://holyboom.github.io/#theerawee-rangram"
+ISO_DATETIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$")
+REQUIRED_SAME_AS = (
+    "https://www.linkedin.com/in/boom-theerawee",
+    "https://github.com/holyboom",
+    "https://dev.to/holyboom_81",
+)
 
 
 class RouteDocParser(HTMLParser):
@@ -220,9 +227,10 @@ def main() -> int:
         f"routes={len(docs)}, issues={len(r01_issues)}" + (f" ({r01_issues[0]})" if r01_issues else ""),
     )
 
-    # R02: 8-Route Canonical & Reciprocal Hreflang Symmetry
+    # R02: 8-Route Canonical, Pure Sitemap 0.9 (/sitemap-pages.xml), & Reciprocal Hreflang Symmetry
     r02_issues: list[str] = list(fetch_errors)
     sitemap_locs: list[str] = []
+    sitemap_pages_locs: list[str] = []
     sitemap_hreflangs: dict[str, dict[str, str]] = {}
     try:
         sitemap_raw = read_resource("/sitemap.xml", args.mode, site_dir, base_url)
@@ -230,9 +238,12 @@ def main() -> int:
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
         for url_el in root.findall("sm:url", ns):
             loc_el = url_el.find("sm:loc", ns)
+            lastmod_el = url_el.find("sm:lastmod", ns)
             if loc_el is not None and loc_el.text:
                 loc = loc_el.text.strip()
                 sitemap_locs.append(loc)
+                if lastmod_el is None or not lastmod_el.text or not ISO_DATETIME_RE.match(lastmod_el.text.strip()):
+                    r02_issues.append(f"sitemap.xml invalid ISO DateTime lastmod for {loc}: {lastmod_el.text if lastmod_el is not None else None}")
                 hl_map: dict[str, str] = {}
                 for xel in url_el.findall("xhtml:link", ns):
                     if xel.attrib.get("rel") == "alternate" and xel.attrib.get("hreflang"):
@@ -241,9 +252,36 @@ def main() -> int:
     except Exception as exc:
         r02_issues.append(f"sitemap.xml: {exc}")
 
+    try:
+        sitemap_pages_raw = read_resource("/sitemap-pages.xml", args.mode, site_dir, base_url)
+        if "xmlns:xhtml" in sitemap_pages_raw or "xhtml:link" in sitemap_pages_raw:
+            r02_issues.append("sitemap-pages.xml must be pure Sitemap 0.9 XML without xhtml namespace")
+        root_pages = ET.fromstring(sitemap_pages_raw)
+        ns_pure = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        for url_el in root_pages.findall("sm:url", ns_pure):
+            loc_el = url_el.find("sm:loc", ns_pure)
+            lastmod_el = url_el.find("sm:lastmod", ns_pure)
+            if loc_el is not None and loc_el.text:
+                loc = loc_el.text.strip()
+                sitemap_pages_locs.append(loc)
+                if lastmod_el is None or not lastmod_el.text or not ISO_DATETIME_RE.match(lastmod_el.text.strip()):
+                    r02_issues.append(f"sitemap-pages.xml invalid ISO DateTime lastmod for {loc}: {lastmod_el.text if lastmod_el is not None else None}")
+    except Exception as exc:
+        r02_issues.append(f"sitemap-pages.xml: {exc}")
+
+    try:
+        robots_raw = read_resource("/robots.txt", args.mode, site_dir, base_url)
+        for sm_path in ("/sitemap.xml", "/sitemap-pages.xml"):
+            if f"{base_url}{sm_path}" not in robots_raw:
+                r02_issues.append(f"robots.txt missing Sitemap: {base_url}{sm_path}")
+    except Exception as exc:
+        r02_issues.append(f"robots.txt: {exc}")
+
     expected_urls = [base_url + r for r in EXPECTED_ROUTES]
     if sorted(sitemap_locs) != sorted(expected_urls):
-        r02_issues.append(f"sitemap URLs mismatch: got {len(sitemap_locs)}, expected {len(expected_urls)}")
+        r02_issues.append(f"sitemap.xml URLs mismatch: got {len(sitemap_locs)}, expected {len(expected_urls)}")
+    if sorted(sitemap_pages_locs) != sorted(expected_urls):
+        r02_issues.append(f"sitemap-pages.xml URLs mismatch: got {len(sitemap_pages_locs)}, expected {len(expected_urls)}")
 
     for route, doc in docs.items():
         expected_u = base_url + route
@@ -268,9 +306,9 @@ def main() -> int:
 
     record(
         "R02",
-        "8-Route Canonical & Reciprocal Hreflang Symmetry",
+        "8-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
         not r02_issues,
-        f"sitemap_urls={len(sitemap_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
+        f"sitemap_urls={len(sitemap_locs)}, pure_sitemap_urls={len(sitemap_pages_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
         + (f" ({r02_issues[0]})" if r02_issues else ""),
     )
 
@@ -358,10 +396,28 @@ def main() -> int:
         + (f" ({r04_issues[0]})" if r04_issues else ""),
     )
 
-    # R05: Schema.org Entity Continuity (#theerawee-rangram, <10k chars, 0 dangling)
+    # R05: Schema.org Entity Continuity (#theerawee-rangram, ISO DateTime, 3-node sameAs, Author Head)
     r05_issues: list[str] = []
     max_len = 0
+    expected_author_href = f"{base_url}/profile/"
     for route, doc in docs.items():
+        author_metas = [m.get("content", "") for m in doc.metas if m.get("name", "").lower() == "author"]
+        if len(author_metas) != 1 or "Theerawee Rangram" not in author_metas[0]:
+            r05_issues.append(f"{route}: missing or invalid <meta name='author'> ({author_metas})")
+        author_links = [l.get("href", "") for l in doc.links if "author" in l.get("rel", "").lower().split()]
+        if author_links != [expected_author_href]:
+            r05_issues.append(f"{route}: expected <link rel='author' href='{expected_author_href}'>, got {author_links}")
+
+        og_types = [m.get("content", "") for m in doc.metas if m.get("property", "").lower() == "og:type"]
+        if "profile" in og_types:
+            og_props = {m.get("property", "").lower(): m.get("content", "") for m in doc.metas if m.get("property")}
+            if (
+                og_props.get("profile:first_name") != "Theerawee"
+                or og_props.get("profile:last_name") != "Rangram"
+                or og_props.get("profile:username") != "holyboom"
+            ):
+                r05_issues.append(f"{route}: missing/mismatched OpenGraph profile:* tags")
+
         if len(doc.jsonld_blocks) != 1:
             r05_issues.append(f"{route}: expected 1 JSON-LD block, got {len(doc.jsonld_blocks)}")
             continue
@@ -376,20 +432,35 @@ def main() -> int:
         dangling = [x for x in referenced if "#" in x and x not in defined]
         if dangling:
             r05_issues.append(f"{route}: dangling @id {dangling}")
+
+        date_fields_checked = 0
+        for node in walk_jsonld_nodes(parsed):
+            for df in ("dateModified", "dateCreated", "datePublished"):
+                if df in node:
+                    date_fields_checked += 1
+                    val = str(node[df])
+                    if not ISO_DATETIME_RE.match(val):
+                        r05_issues.append(f"{route}: {node.get('@type')} {df}={val!r} is not ISO 8601 DateTime with timezone")
+        if date_fields_checked == 0:
+            r05_issues.append(f"{route}: missing dateModified in JSON-LD")
+
         people = [n for n in walk_jsonld_nodes(parsed) if n.get("@type") == "Person"]
         if not people or any(p.get("@id") != PERSON_ID for p in people):
             r05_issues.append(f"{route}: missing or mismatched Person @id")
         else:
             p0 = people[0]
             same_as = p0.get("sameAs", [])
-            if "https://www.linkedin.com/in/boom-theerawee" not in same_as or "https://github.com/holyboom" not in same_as:
-                r05_issues.append(f"{route}: incomplete Person.sameAs")
+            for req_sa in REQUIRED_SAME_AS:
+                if req_sa not in same_as:
+                    r05_issues.append(f"{route}: Person.sameAs missing {req_sa}")
+            if any("instagram.com" in str(u).lower() for u in same_as):
+                r05_issues.append(f"{route}: forbidden instagram.com in Person.sameAs")
 
     record(
         "R05",
-        "Schema.org Entity Continuity & Self-Contained @graph (<10k)",
+        "Schema.org Entity Continuity, ISO DateTime, 3-Node sameAs & Author Head",
         not r05_issues,
-        f"routes={len(docs)}, max_jsonld_chars={max_len}, issues={len(r05_issues)}"
+        f"routes={len(docs)}, max_jsonld_chars={max_len}, sameAs={len(REQUIRED_SAME_AS)}, issues={len(r05_issues)}"
         + (f" ({r05_issues[0]})" if r05_issues else ""),
     )
 

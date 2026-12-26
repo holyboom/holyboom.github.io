@@ -7,7 +7,8 @@
     "en",
     "th"
   ],
-  "dateModified": "2026-12-26",
+  "dateCreated": "2026-11-12T00:00:00+07:00",
+  "dateModified": "2026-12-26T21:00:00+07:00",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://holyboom.github.io/#website",
@@ -49,7 +50,8 @@
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
     "sameAs": [
       "https://www.linkedin.com/in/boom-theerawee",
-      "https://github.com/holyboom"
+      "https://github.com/holyboom",
+      "https://dev.to/holyboom_81"
     ],
     "workLocation": {
       "@type": "Place",

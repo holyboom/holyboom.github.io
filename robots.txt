@@ -22,3 +22,4 @@ User-agent: Applebot-Extended
 Disallow: /
 
 Sitemap: https://holyboom.github.io/sitemap.xml
+Sitemap: https://holyboom.github.io/sitemap-pages.xml

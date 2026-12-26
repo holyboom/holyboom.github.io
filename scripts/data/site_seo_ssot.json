@@ -1,6 +1,8 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-26",
+  "version": "1.1.0",
+  "created_datetime": "2026-11-12T00:00:00+07:00",
+  "updated": "2026-12-26T21:00:00+07:00",
+  "updated_date": "2026-12-26",
   "base_url": "https://holyboom.github.io",
   "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
   "entity": {
@@ -22,7 +24,8 @@
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
     "sameAs": [
       "https://www.linkedin.com/in/boom-theerawee",
-      "https://github.com/holyboom"
+      "https://github.com/holyboom",
+      "https://dev.to/holyboom_81"
     ],
     "workLocation": {
       "@type": "Place",
