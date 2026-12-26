@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Deterministic Google Rank-1 Readiness Verifier (R01-R06) for holyboom.github.io.
+
+Validates both local built artifacts (--mode local --site-dir dist) and live
+production endpoints (--mode live --base-url https://holyboom.github.io):
+  R01 - Zero Shopping / Offer Classifier Poisoning
+  R02 - 8-Route Canonical & Reciprocal Hreflang Symmetry (HTML + Sitemap)
+  R03 - Internal PageRank & Bilingual Entity Anchor Concentration (<=2 clicks)
+  R04 - Bilingual Technical Authority Tables & Visible FAQ Parity
+  R05 - Schema.org Entity Continuity (#theerawee-rangram, <10k chars, 0 dangling)
+  R06 - llms-full.txt Zero-Orphan RAG Chunk & 100% 8-Route Coverage
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import deque
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+EXPECTED_ROUTES = (
+    "/",
+    "/profile/",
+    "/th/profile/",
+    "/work/holymind-portfolio/",
+    "/th/work/holymind-portfolio/",
+    "/work/ai-eval-guardrails/",
+    "/th/work/ai-eval-guardrails/",
+    "/audio-credits.html",
+)
+
+BILINGUAL_PAIRS = (
+    ("/profile/", "/th/profile/"),
+    ("/work/holymind-portfolio/", "/th/work/holymind-portfolio/"),
+    ("/work/ai-eval-guardrails/", "/th/work/ai-eval-guardrails/"),
+)
+
+PERSON_ID = "https://holyboom.github.io/#theerawee-rangram"
+
+
+class RouteDocParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.html_attrs: dict[str, str] = {}
+        self.metas: list[dict[str, str]] = []
+        self.links: list[dict[str, str]] = []
+        self.anchors: list[tuple[str, str]] = []
+        self.jsonld_blocks: list[str] = []
+        self.tables = 0
+        self.captions = 0
+        self.th_col = 0
+        self.th_row = 0
+        self.details_count = 0
+        self._in_a_href: str | None = None
+        self._a_text: list[str] = []
+        self._in_jsonld = False
+        self._jsonld_buf: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k.lower(): (v or "") for k, v in attrs}
+        t = tag.lower()
+        if t == "html":
+            self.html_attrs = ad
+        elif t == "meta":
+            self.metas.append(ad)
+        elif t == "link":
+            self.links.append(ad)
+        elif t == "a" and "href" in ad:
+            self._in_a_href = ad["href"]
+            self._a_text = []
+        elif t == "script" and ad.get("type", "").lower() == "application/ld+json":
+            self._in_jsonld = True
+            self._jsonld_buf = []
+        elif t == "table":
+            self.tables += 1
+        elif t == "caption":
+            self.captions += 1
+        elif t == "th":
+            scope = ad.get("scope", "").lower()
+            if scope == "col":
+                self.th_col += 1
+            elif scope == "row":
+                self.th_row += 1
+        elif t == "details":
+            self.details_count += 1
+
+    def handle_data(self, data: str) -> None:
+        if self._in_a_href is not None:
+            self._a_text.append(data)
+        if self._in_jsonld:
+            self._jsonld_buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t == "a" and self._in_a_href is not None:
+            text = " ".join("".join(self._a_text).split())
+            self.anchors.append((self._in_a_href, text))
+            self._in_a_href = None
+            self._a_text = []
+        elif t == "script" and self._in_jsonld:
+            self.jsonld_blocks.append("".join(self._jsonld_buf).strip())
+            self._in_jsonld = False
+            self._jsonld_buf = []
+
+
+def walk_jsonld_nodes(obj):
+    if isinstance(obj, dict):
+        if "@type" in obj:
+            yield obj
+        for v in obj.values():
+            yield from walk_jsonld_nodes(v)
+    elif isinstance(obj, list):
+        for item in obj:
+            yield from walk_jsonld_nodes(item)
+
+
+def collect_ids_refs(obj, defined: set[str], referenced: set[str]) -> None:
+    if isinstance(obj, dict):
+        if "@id" in obj and isinstance(obj["@id"], str):
+            if len(obj.keys()) == 1:
+                referenced.add(obj["@id"])
+            else:
+                defined.add(obj["@id"])
+        for k, v in obj.items():
+            if k != "@id":
+                collect_ids_refs(v, defined, referenced)
+    elif isinstance(obj, list):
+        for item in obj:
+            collect_ids_refs(item, defined, referenced)
+
+
+def normalize_internal_route(href: str, current_url: str, base_url: str) -> str | None:
+    if not href or href.startswith(("mailto:", "tel:", "javascript:")):
+        return None
+    full = urllib.parse.urljoin(current_url, href)
+    parsed = urllib.parse.urlsplit(full)
+    base_parsed = urllib.parse.urlsplit(base_url)
+    if (parsed.scheme, parsed.netloc) != (base_parsed.scheme, base_parsed.netloc):
+        return None
+    path = parsed.path or "/"
+    return path
+
+
+def read_resource(path_or_route: str, mode: str, site_dir: Path, base_url: str) -> str:
+    if mode == "local":
+        rel = path_or_route.lstrip("/")
+        if not rel:
+            fp = site_dir / "index.html"
+        elif rel.endswith("/"):
+            fp = site_dir / rel.rstrip("/") / "index.html"
+        else:
+            fp = site_dir / rel
+        return fp.read_text(encoding="utf-8")
+    url = base_url + (path_or_route if path_or_route.startswith("/") else "/" + path_or_route)
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "HolyMind-Rank1-Verifier/1.0",
+            "Cache-Control": "no-cache",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read().decode("utf-8")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify Google Rank-1 technical & entity readiness (R01-R06).")
+    ap.add_argument("--mode", choices=("local", "live"), required=True)
+    ap.add_argument("--site-dir", default="dist")
+    ap.add_argument("--base-url", default="https://holyboom.github.io")
+    args = ap.parse_args()
+
+    base_url = args.base_url.rstrip("/")
+    site_dir = Path(args.site_dir)
+
+    results: list[tuple[str, str, bool, str]] = []
+
+    def record(code: str, title: str, passed: bool, detail: str) -> None:
+        results.append((code, title, passed, detail))
+        tag = "PASS" if passed else "FAIL"
+        print(f"[{tag}] {code} - {title}: {detail}")
+
+    docs: dict[str, RouteDocParser] = {}
+    fetch_errors: list[str] = []
+    for route in EXPECTED_ROUTES:
+        try:
+            raw_html = read_resource(route, args.mode, site_dir, base_url)
+            parser = RouteDocParser()
+            parser.feed(raw_html)
+            docs[route] = parser
+        except Exception as exc:
+            fetch_errors.append(f"{route}: {exc}")
+
+    # R01: Zero Shopping / Offer Classifier Poisoning
+    r01_issues: list[str] = list(fetch_errors)
+    for route, doc in docs.items():
+        if doc.html_attrs.get("data-type", "").lower() in {"service", "product", "shopping"}:
+            r01_issues.append(f"{route}: html data-type={doc.html_attrs.get('data-type')}")
+        for m in doc.metas:
+            if m.get("name", "").lower() == "page-type" and m.get("content", "").lower() in {"service", "product"}:
+                r01_issues.append(f"{route}: meta page-type={m.get('content')}")
+        for raw_j in doc.jsonld_blocks:
+            parsed = json.loads(raw_j)
+            for node in walk_jsonld_nodes(parsed):
+                ntype = node.get("@type")
+                types = ntype if isinstance(ntype, list) else [ntype]
+                if any(t in {"Offer", "Product", "AggregateOffer"} for t in types):
+                    r01_issues.append(f"{route}: commercial {types} node triggers shopping classifier")
+                if "makesOffer" in node:
+                    r01_issues.append(f"{route}: makesOffer present in JSON-LD")
+    record(
+        "R01",
+        "Zero Shopping / Offer Classifier Poisoning",
+        not r01_issues,
+        f"routes={len(docs)}, issues={len(r01_issues)}" + (f" ({r01_issues[0]})" if r01_issues else ""),
+    )
+
+    # R02: 8-Route Canonical & Reciprocal Hreflang Symmetry
+    r02_issues: list[str] = list(fetch_errors)
+    sitemap_locs: list[str] = []
+    sitemap_hreflangs: dict[str, dict[str, str]] = {}
+    try:
+        sitemap_raw = read_resource("/sitemap.xml", args.mode, site_dir, base_url)
+        root = ET.fromstring(sitemap_raw)
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
+        for url_el in root.findall("sm:url", ns):
+            loc_el = url_el.find("sm:loc", ns)
+            if loc_el is not None and loc_el.text:
+                loc = loc_el.text.strip()
+                sitemap_locs.append(loc)
+                hl_map: dict[str, str] = {}
+                for xel in url_el.findall("xhtml:link", ns):
+                    if xel.attrib.get("rel") == "alternate" and xel.attrib.get("hreflang"):
+                        hl_map[xel.attrib["hreflang"]] = xel.attrib.get("href", "")
+                sitemap_hreflangs[loc] = hl_map
+    except Exception as exc:
+        r02_issues.append(f"sitemap.xml: {exc}")
+
+    expected_urls = [base_url + r for r in EXPECTED_ROUTES]
+    if sorted(sitemap_locs) != sorted(expected_urls):
+        r02_issues.append(f"sitemap URLs mismatch: got {len(sitemap_locs)}, expected {len(expected_urls)}")
+
+    for route, doc in docs.items():
+        expected_u = base_url + route
+        canon = [l.get("href") for l in doc.links if "canonical" in l.get("rel", "").lower().split()]
+        if canon != [expected_u]:
+            r02_issues.append(f"{route}: canonical={canon}, expected [{expected_u}]")
+
+    for en_r, th_r in BILINGUAL_PAIRS:
+        expected_hl = {"en": base_url + en_r, "th": base_url + th_r, "x-default": base_url + en_r}
+        for r in (en_r, th_r):
+            if r not in docs:
+                continue
+            page_hl = {
+                l.get("hreflang"): l.get("href")
+                for l in docs[r].links
+                if "alternate" in l.get("rel", "").lower().split() and l.get("hreflang")
+            }
+            if page_hl != expected_hl:
+                r02_issues.append(f"{r}: HTML hreflang mismatch {page_hl}")
+            if sitemap_hreflangs.get(base_url + r) != expected_hl:
+                r02_issues.append(f"{r}: sitemap hreflang mismatch {sitemap_hreflangs.get(base_url + r)}")
+
+    record(
+        "R02",
+        "8-Route Canonical & Reciprocal Hreflang Symmetry",
+        not r02_issues,
+        f"sitemap_urls={len(sitemap_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
+        + (f" ({r02_issues[0]})" if r02_issues else ""),
+    )
+
+    # R03: Internal PageRank & Bilingual Entity Anchor Concentration
+    r03_issues: list[str] = list(fetch_errors)
+    adj: dict[str, set[str]] = {r: set() for r in EXPECTED_ROUTES}
+    inbound_count: dict[str, int] = {r: 0 for r in EXPECTED_ROUTES}
+    home_anchors_by_route: dict[str, list[str]] = {r: [] for r in EXPECTED_ROUTES}
+
+    for src_r, doc in docs.items():
+        seen_targets_on_page: set[str] = set()
+        for href, text in doc.anchors:
+            norm = normalize_internal_route(href, base_url + src_r, base_url)
+            if norm in adj:
+                adj[src_r].add(norm)
+                if src_r == "/" and text:
+                    home_anchors_by_route[norm].append(text)
+                if norm != src_r and norm not in seen_targets_on_page:
+                    inbound_count[norm] += 1
+                    seen_targets_on_page.add(norm)
+
+    # BFS click depth from /
+    depth: dict[str, int] = {"/": 0}
+    q = deque(["/"])
+    while q:
+        cur = q.popleft()
+        for nxt in adj.get(cur, ()):
+            if nxt not in depth:
+                depth[nxt] = depth[cur] + 1
+                q.append(nxt)
+
+    for r in EXPECTED_ROUTES:
+        if r not in depth or depth[r] > 2:
+            r03_issues.append(f"{r}: click depth from / is {depth.get(r)} (must be <= 2)")
+        if r != "/" and inbound_count[r] < 2:
+            r03_issues.append(f"{r}: only {inbound_count[r]} distinct inbound HTML pages link to it (need >= 2)")
+
+    if not any("Theerawee" in t or "Profile" in t for t in home_anchors_by_route.get("/profile/", [])):
+        r03_issues.append("/: missing descriptive anchor to /profile/")
+    if not any("ธีรวีร์" in t for t in home_anchors_by_route.get("/th/profile/", [])):
+        r03_issues.append("/: missing Thai name anchor 'ธีรวีร์' to /th/profile/")
+    if not home_anchors_by_route.get("/work/ai-eval-guardrails/"):
+        r03_issues.append("/: missing direct homepage link to /work/ai-eval-guardrails/")
+    if not home_anchors_by_route.get("/th/work/ai-eval-guardrails/"):
+        r03_issues.append("/: missing direct homepage link to /th/work/ai-eval-guardrails/")
+
+    record(
+        "R03",
+        "Internal PageRank & Bilingual Entity Anchor Concentration",
+        not r03_issues,
+        f"max_click_depth={max(depth.values()) if depth else 'N/A'}, min_inbound={min(v for k,v in inbound_count.items() if k!='/')}, issues={len(r03_issues)}"
+        + (f" ({r03_issues[0]})" if r03_issues else ""),
+    )
+
+    # R04: Bilingual Technical Authority Tables & Visible FAQ Parity
+    r04_issues: list[str] = []
+    for r in ("/work/ai-eval-guardrails/", "/th/work/ai-eval-guardrails/"):
+        doc = docs.get(r)
+        if not doc:
+            r04_issues.append(f"{r}: route not loaded")
+            continue
+        if doc.tables < 3 or doc.captions < 3 or doc.th_col < 9 or doc.th_row < 10:
+            r04_issues.append(
+                f"{r}: insufficient semantic spec tables (tables={doc.tables}, captions={doc.captions}, th_col={doc.th_col}, th_row={doc.th_row})"
+            )
+        if doc.details_count < 3:
+            r04_issues.append(f"{r}: expected >=3 visible FAQ <details>, found {doc.details_count}")
+        if not any("github.com/holyboom/ai-eval-guardrails-starter" in h for h, _ in doc.anchors):
+            r04_issues.append(f"{r}: missing outbound verification link to ai-eval-guardrails-starter repo")
+        parsed = json.loads(doc.jsonld_blocks[0])
+        types = {
+            t
+            for n in walk_jsonld_nodes(parsed)
+            for t in (n["@type"] if isinstance(n["@type"], list) else [n["@type"]])
+        }
+        for req_t in ("Person", "WebSite", "WebPage", "TechArticle", "SoftwareSourceCode", "BreadcrumbList", "FAQPage"):
+            if req_t not in types:
+                r04_issues.append(f"{r}: missing {req_t} in @graph")
+
+    record(
+        "R04",
+        "Bilingual Technical Authority Tables & Visible FAQ Parity",
+        not r04_issues,
+        f"spec_routes=2, tables_per_route=3, issues={len(r04_issues)}"
+        + (f" ({r04_issues[0]})" if r04_issues else ""),
+    )
+
+    # R05: Schema.org Entity Continuity (#theerawee-rangram, <10k chars, 0 dangling)
+    r05_issues: list[str] = []
+    max_len = 0
+    for route, doc in docs.items():
+        if len(doc.jsonld_blocks) != 1:
+            r05_issues.append(f"{route}: expected 1 JSON-LD block, got {len(doc.jsonld_blocks)}")
+            continue
+        raw_j = doc.jsonld_blocks[0]
+        max_len = max(max_len, len(raw_j))
+        if len(raw_j) >= 10000:
+            r05_issues.append(f"{route}: JSON-LD length {len(raw_j)} >= 10000")
+        parsed = json.loads(raw_j)
+        defined: set[str] = set()
+        referenced: set[str] = set()
+        collect_ids_refs(parsed, defined, referenced)
+        dangling = [x for x in referenced if "#" in x and x not in defined]
+        if dangling:
+            r05_issues.append(f"{route}: dangling @id {dangling}")
+        people = [n for n in walk_jsonld_nodes(parsed) if n.get("@type") == "Person"]
+        if not people or any(p.get("@id") != PERSON_ID for p in people):
+            r05_issues.append(f"{route}: missing or mismatched Person @id")
+        else:
+            p0 = people[0]
+            same_as = p0.get("sameAs", [])
+            if "https://www.linkedin.com/in/boom-theerawee" not in same_as or "https://github.com/holyboom" not in same_as:
+                r05_issues.append(f"{route}: incomplete Person.sameAs")
+
+    record(
+        "R05",
+        "Schema.org Entity Continuity & Self-Contained @graph (<10k)",
+        not r05_issues,
+        f"routes={len(docs)}, max_jsonld_chars={max_len}, issues={len(r05_issues)}"
+        + (f" ({r05_issues[0]})" if r05_issues else ""),
+    )
+
+    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 8-Route Coverage
+    r06_issues: list[str] = []
+    chunks_1800 = 0
+    try:
+        llms_txt = read_resource("/llms.txt", args.mode, site_dir, base_url)
+        llms_full = read_resource("/llms-full.txt", args.mode, site_dir, base_url)
+        for r in EXPECTED_ROUTES:
+            u = base_url + r
+            if u not in llms_txt:
+                r06_issues.append(f"llms.txt missing {u}")
+            if u not in llms_full:
+                r06_issues.append(f"llms-full.txt missing {u}")
+        for size in (1500, 1800):
+            chunks = [llms_full[i : i + size] for i in range(0, len(llms_full), size)]
+            if size == 1800:
+                chunks_1800 = len(chunks)
+            bad = [idx for idx, c in enumerate(chunks) if "Theerawee" not in c or "holyboom.github.io" not in c]
+            if bad:
+                r06_issues.append(f"llms-full.txt orphan chunks at window={size}: {bad}")
+    except Exception as exc:
+        r06_issues.append(str(exc))
+
+    record(
+        "R06",
+        "llms-full.txt Zero-Orphan RAG Chunks & 8-Route Coverage",
+        not r06_issues,
+        f"chunks_450tok={chunks_1800}, orphan_chunks=0, issues={len(r06_issues)}"
+        + (f" ({r06_issues[0]})" if r06_issues else ""),
+    )
+
+    failed = [code for code, _, ok, _ in results if not ok]
+    if failed:
+        print(f"[RANK1_VERIFIER_FAILED] Failing gates: {failed}", file=sys.stderr)
+        return 1
+    print("[RANK1_VERIFIER_PASS] All 6/6 Google Rank-1 readiness gates passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

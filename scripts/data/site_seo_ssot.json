@@ -245,6 +245,76 @@
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง"
     },
     {
+      "file": "work/ai-eval-guardrails/index.html",
+      "route": "/work/ai-eval-guardrails/",
+      "canonical_url": "https://holyboom.github.io/work/ai-eval-guardrails/",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/ai-eval-guardrails/",
+        "th": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
+        "x-default": "https://holyboom.github.io/work/ai-eval-guardrails/"
+      },
+      "schema_kind": "tech_article_software_graph",
+      "page_name": "Thai PDPA PII Redaction & Deterministic LLM Eval Gate in Python",
+      "page_description": "Zero-dependency Python 3.9+ reference architecture by Theerawee Rangram (Boom) for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA PII redaction across ASCII and Thai numerals (ThaiPDPARedactor), and merge-blocking GitHub Actions CI (eval_gate.py).",
+      "breadcrumb_parent_name": "Theerawee Rangram",
+      "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
+      "breadcrumb_leaf": "AI Eval & Thai PDPA Guardrails",
+      "faqs": [
+        [
+          "Why pair deterministic Python guardrails with LLM evaluation instead of using an LLM judge alone?",
+          "LLM judges are valuable for semantic quality, tone, and rubric grading, but they are non-deterministic and add network latency and token cost. Deterministic checks guarantee zero-latency enforcement for hard invariants—such as banned financial promises, Thai PDPA identifier masking, and schema validity—before or alongside model-graded evaluations."
+        ],
+        [
+          "Why does ThaiPDPARedactor explicitly handle Thai numerals (๐–๙) and Unicode dashes?",
+          "Real Thai documents, government forms, and chat messages routinely mix Thai numerals and non-ASCII typographic dashes from Word, PDF, or mobile keyboards. Standard English PII regex libraries only scan ASCII 0–9 and hyphen-minus, leaving Thai-script national IDs and phone numbers unmasked."
+        ],
+        [
+          "How does this starter relate to Boom’s enterprise AI Solutions Architecture work?",
+          "It isolates the verification pattern Boom applies when designing production GenAI and agentic workflows in Bangkok: define clear input/output boundaries, enforce deterministic safety and privacy checks in CI, and route ambiguous or unsupported claims to human review."
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.1.0 release."
+    },
+    {
+      "file": "th/work/ai-eval-guardrails/index.html",
+      "route": "/th/work/ai-eval-guardrails/",
+      "canonical_url": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
+      "lang": "th",
+      "in_language": "th",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/ai-eval-guardrails/",
+        "th": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
+        "x-default": "https://holyboom.github.io/work/ai-eval-guardrails/"
+      },
+      "schema_kind": "tech_article_software_graph",
+      "page_name": "ระบบคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยและการประเมินความถูกต้อง LLM ด้วย Python",
+      "page_description": "สถาปัตยกรรม Python 3.9+ แบบไร้แพ็กเกจภายนอกโดย ธีรวีร์ รางแรม (Boom) สำหรับตรวจความถูกต้องของคำตอบ LLM (TruthfulnessGuard) ปิดบังข้อมูลส่วนบุคคลทั้งเลขไทยและอารบิก (ThaiPDPARedactor) และบล็อกการ Merge บน GitHub Actions CI (eval_gate.py)",
+      "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
+      "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
+      "breadcrumb_leaf": "ระบบประเมิน LLM & คัดกรอง PDPA",
+      "faqs": [
+        [
+          "ทำไมจึงต้องมีชั้นตรวจสอบแบบ Deterministic ด้วย Python ควบคู่กับการประเมินโมเดล LLM?",
+          "การใช้โมเดลช่วยประเมิน (LLM-as-a-judge) เหมาะกับการตรวจน้ำเสียงหรือคุณภาพเชิงความหมาย แต่ผลลัพธ์อาจแกว่งและมีค่าใช้จ่ายต่อรอบ ส่วนกฎแบบ Deterministic ใน Python ทำงานได้ทันทีโดยไม่มี Latency และรับประกันได้ว่าข้อห้ามสำคัญและการปิดบังข้อมูลส่วนบุคคลจะทำงานเหมือนเดิมทุกครั้ง"
+        ],
+        [
+          "ทำไม ThaiPDPARedactor จึงต้องรองรับเลขไทย (๐–๙) และเครื่องหมายขีดหลายรูปแบบ?",
+          "ข้อมูลจริงจากแบบฟอร์มราชการ เอกสาร PDF และแชตของลูกค้าในไทยมักมีเลขไทยหรือขีดคั่นพิเศษปะปนอยู่เสมอ หากใช้ Regex ที่ตรวจเฉพาะเลขอารบิก 0–9 ข้อมูลระบุตัวตนสำคัญอาจหลุดรอดเข้าสู่ระบบ AI หรือ Log ได้"
+        ],
+        [
+          "โครงการนี้เชื่อมโยงกับงานออกแบบ AI Solutions Architecture ของ ธีรวีร์ รางแรม อย่างไร?",
+          "โครงการนี้แสดงวิธีแยกขอบเขตความปลอดภัยที่ตรวจสอบได้ออกมาเป็นด่าน CI ที่ชัดเจน ซึ่งเป็นหลักการเดียวกับที่ใช้ออกแบบระบบ GenAI และ Agentic Workflows ให้ทีมองค์กรในกรุงเทพฯ"
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | License: MIT | Python 3.9+ | คำอธิบายสถาปัตยกรรมเชิงลึกฉบับภาษาไทยของ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขอารบิก 0-9 และเลขไทย ๐-๙ พร้อมตรวจความคงที่เมื่อรันซ้ำ) และ eval_gate.py (Exit Code 0/1/2 สำหรับบล็อก Regression ใน GitHub Actions CI) โดย ธีรวีร์ รางแรม (Boom)"
+    },
+    {
       "file": "audio-credits.html",
       "route": "/audio-credits.html",
       "canonical_url": "https://holyboom.github.io/audio-credits.html",

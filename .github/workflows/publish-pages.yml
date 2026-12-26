@@ -36,9 +36,10 @@ jobs:
         run: python3 scripts/test-discovery-gate.py
       - name: Build and validate public files
         run: npm run build
-      - name: Audit SEO & GEO bundle gates (G01-G06) and IndexNow dry-run
+      - name: Audit SEO & GEO bundle gates (G01-G06), Rank-1 gates (R01-R06), and IndexNow dry-run
         run: |
           python3 scripts/seo_geo_bundle_auditor.py --mode local --site-dir dist --base-url https://holyboom.github.io --require-llms-full
+          python3 scripts/seo_rank1_verifier.py --mode local --site-dir dist --base-url https://holyboom.github.io
           python3 scripts/indexnow_batch_pinger.py --sitemap dist/sitemap.xml --host holyboom.github.io --key e0ad7af3e67c2e99f62f08ac4b786ec5 --dry-run
       - name: Install browser test dependencies
         run: |

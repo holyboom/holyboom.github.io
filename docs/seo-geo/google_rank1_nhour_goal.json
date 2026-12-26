@@ -1,0 +1,201 @@
+{
+  "goal_metadata": {
+    "title": "Google #1 Website Authority & Bilingual Technical Landing Architecture for holyboom.github.io",
+    "prompt_director_source": "local_guidance",
+    "target_domain": "https://holyboom.github.io",
+    "baseline_observed_utc": "2026-12-26T20:10:15Z",
+    "baseline_serp_e3": {
+      "HolyMind Framework": {
+        "rank_1_url": "https://holyboom.github.io/",
+        "holyboom_best_rank": 1
+      },
+      "Theerawee Rangram": {
+        "rank_1_url": "https://th.jobsdb.com/th/profiles/%E0%B8%98%E0%B8%B5%E0%B8%A3%E0%B8%A7%E0%B8%B5%E0%B8%A3%E0%B9%8C-%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1-YZkjwyQbMV",
+        "holyboom_profile_rank": 2,
+        "holyboom_home_rank": 3
+      },
+      "ธีรวีร์ รางแรม": {
+        "rank_1_url": "https://th.jobsdb.com/th/profiles/%E0%B8%98%E0%B8%B5%E0%B8%A3%E0%B8%A7%E0%B8%B5%E0%B8%A3%E0%B9%8C-%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1-YZkjwyQbMV",
+        "holyboom_home_rank": 6,
+        "holyboom_th_profile_rank": "indexed_below_home",
+        "google_classifier_anomaly": "DtcAugmentedPeregrine shopping/price warning observed on https://holyboom.github.io/"
+      },
+      "Thai PDPA PII redaction Python LLM evaluation": {
+        "rank_1_url": "https://www.mdpi.com/2076-3417/15/9/4923",
+        "recent_competitor_page1": "https://apify.com/thai-data-tools/thai-pii-redactor/output-schema",
+        "holyboom_best_rank": "not_in_top_10_missing_dedicated_html_route"
+      }
+    },
+    "essential_criteria": [
+      {
+        "id": "C01",
+        "name": "n-hour-dynamic-expansion v2.1.2 Cloud Skill & Deterministic Engine Operational",
+        "expected": "SKILL.md v2.1.2 + nhour_engine.py + 3 reference guides registered in Cloud Personal Skills and passing init/plan-check.",
+        "looks_like_success_failure": "Skill copied to .agents/skills without save_skill registration or accidentally overwritten with v1/v2.0."
+      },
+      {
+        "id": "C02",
+        "name": "Purge Google Shopping Classifier Signals on index.html",
+        "expected": "Zero data-type=service, meta page-type=service, or price-less Schema.org Offer nodes in dist/index.html while keeping ProfilePage + Person #theerawee-rangram intact.",
+        "looks_like_success_failure": "Removing makesOffer accidentally removes Person or ProfilePage node required by check-discovery.py line 336."
+      },
+      {
+        "id": "C03",
+        "name": "Consolidate Bilingual EN/TH Internal Link Equity Without Breaking Copy/Height Budgets",
+        "expected": "Homepage and work case-study routes link prominently with descriptive EN/TH anchor text to /profile/, /th/profile/, /work/holymind-portfolio/, and /work/ai-eval-guardrails/ while keeping 533/533 profile copy checks and <9000px mobile homepage height.",
+        "looks_like_success_failure": "Adding visible links shifts an XPath in profile-copy-locations.json or pushes 390x844 homepage scrollHeight >= 9000."
+      },
+      {
+        "id": "C04",
+        "name": "Pre-Rendered Bilingual Static HTML Authority Pages (/work/ai-eval-guardrails/ EN & TH)",
+        "expected": "Static HTML routes /work/ai-eval-guardrails/ and /th/work/ai-eval-guardrails/ ship in dist/ with single H1, reciprocal hreflang, self-contained TechArticle + SoftwareSourceCode @graph (<10k chars, 0 dangling # @id), verifiable architecture/exit-code tables, sitemap.xml (8 HTML URLs), llms.txt, and llms-full.txt (0 orphan RAG chunks).",
+        "looks_like_success_failure": "Pages exist in source repo and pass local HTML checks, but are omitted from publish-manifest.json and 404 on live GitHub Pages."
+      },
+      {
+        "id": "C05",
+        "name": "Deterministic Rank-1 Readiness Verifier & Off-Site Authority Consolidation Kit",
+        "expected": "scripts/seo_rank1_verifier.py passes 100% locally and against live https://holyboom.github.io, IndexNow returns HTTP 200 for all 8 HTML routes + llms endpoints, and GOOGLE_RANK1_PLAYBOOK.md provides exact Cody/operator execution steps.",
+        "looks_like_success_failure": "Verifier passes local dist/ while live CDN still serves old sitemap or private docs leak as HTTP 200."
+      }
+    ]
+  },
+  "domains": {
+    "SEO / Growth": {
+      "impact": 5,
+      "leverage": 5,
+      "safety": 5
+    },
+    "Engineering": {
+      "impact": 5,
+      "leverage": 5,
+      "safety": 5
+    },
+    "Verification": {
+      "impact": 5,
+      "leverage": 4,
+      "safety": 5
+    },
+    "Product / UX": {
+      "impact": 4,
+      "leverage": 4,
+      "safety": 5
+    },
+    "Data / Operations": {
+      "impact": 4,
+      "leverage": 4,
+      "safety": 5
+    },
+    "Infrastructure": {
+      "impact": 4,
+      "leverage": 4,
+      "safety": 4
+    }
+  },
+  "tasks": [
+    {
+      "id": "T01-skill-engine-bootstrap",
+      "domain": "Infrastructure",
+      "tier": "gate",
+      "criterion": "C01",
+      "target": "n-hour-dynamic-expansion-v2.1.2",
+      "failure_mode": "unregistered_cloud_skill_or_wrong_version",
+      "impact": 5,
+      "leverage": 5,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 5,
+      "est_minutes": 15,
+      "fes": 15
+    },
+    {
+      "id": "T02-purge-shopping-classifier",
+      "domain": "SEO / Growth",
+      "tier": "essential",
+      "criterion": "C02",
+      "target": "index.html+scripts/build-seo-geo.py",
+      "failure_mode": "peregrine_shopping_offer_misclassification",
+      "impact": 5,
+      "leverage": 5,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 5,
+      "est_minutes": 20,
+      "fes": 16
+    },
+    {
+      "id": "T03-bilingual-eval-guardrails-pages",
+      "domain": "Engineering",
+      "tier": "essential",
+      "criterion": "C04",
+      "target": "work/ai-eval-guardrails+th/work/ai-eval-guardrails",
+      "failure_mode": "missing_static_html_landing_for_pdpa_llm_eval",
+      "impact": 5,
+      "leverage": 5,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 5,
+      "est_minutes": 35,
+      "fes": 18
+    },
+    {
+      "id": "T04-internal-pagerank-bilingual-hub",
+      "domain": "Product / UX",
+      "tier": "essential",
+      "criterion": "C03",
+      "target": "index.html+work/holymind-portfolio+th/work/holymind-portfolio",
+      "failure_mode": "weak_thai_profile_and_case_study_anchor_equity",
+      "impact": 4,
+      "leverage": 5,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 5,
+      "est_minutes": 20,
+      "fes": 14
+    },
+    {
+      "id": "T05-ssot-sitemap-llms-rag-sync",
+      "domain": "Data / Operations",
+      "tier": "essential",
+      "criterion": "C04",
+      "target": "site_seo_ssot.json+sitemap.xml+llms-full.txt+publish-manifest.json",
+      "failure_mode": "manifest_omission_or_orphan_rag_chunk",
+      "impact": 5,
+      "leverage": 4,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 5,
+      "est_minutes": 18,
+      "fes": 15
+    },
+    {
+      "id": "T06-rank1-verifier-and-ci-gate",
+      "domain": "Verification",
+      "tier": "essential",
+      "criterion": "C05",
+      "target": "scripts/seo_rank1_verifier.py+package.json+publish-pages.yml",
+      "failure_mode": "regression_to_offer_schema_or_broken_hreflang",
+      "impact": 5,
+      "leverage": 5,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 5,
+      "est_minutes": 20,
+      "fes": 16
+    },
+    {
+      "id": "T07-offsite-playbook-and-live-deploy-audit",
+      "domain": "SEO / Growth",
+      "tier": "dependency",
+      "criterion": "C05",
+      "target": "docs/seo-geo/GOOGLE_RANK1_PLAYBOOK.md+live_github_pages",
+      "failure_mode": "stale_live_cache_or_unlinked_dr96_repos",
+      "impact": 5,
+      "leverage": 4,
+      "confidence": 5,
+      "alignment": 5,
+      "safety": 4,
+      "est_minutes": 22,
+      "fes": 14
+    }
+  ]
+}

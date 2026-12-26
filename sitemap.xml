@@ -25,5 +25,17 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/holymind-portfolio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/holymind-portfolio/"/>
   </url>
+  <url>
+    <loc>https://holyboom.github.io/work/ai-eval-guardrails/</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/ai-eval-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/ai-eval-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/ai-eval-guardrails/"/>
+  </url>
+  <url>
+    <loc>https://holyboom.github.io/th/work/ai-eval-guardrails/</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/ai-eval-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/ai-eval-guardrails/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/ai-eval-guardrails/"/>
+  </url>
   <url><loc>https://holyboom.github.io/audio-credits.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

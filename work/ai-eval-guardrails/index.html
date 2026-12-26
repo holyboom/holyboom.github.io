@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thai PDPA PII Redaction &amp; LLM Eval Gate in Python | Theerawee Rangram</title>
+  <meta name="description" content="Zero-dependency Python architecture by Theerawee Rangram (Boom) for deterministic LLM truthfulness checks, Thai PDPA PII redaction, and merge-blocking CI.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#100b1b">
+  <link rel="canonical" href="https://holyboom.github.io/work/ai-eval-guardrails/">
+  <link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/ai-eval-guardrails/">
+  <link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/ai-eval-guardrails/">
+  <link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/ai-eval-guardrails/">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms.txt" title="LLMs Summary">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms-full.txt" title="LLMs Full Corpus">
+  <link rel="stylesheet" href="/assets/profile/profile.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Holyboom">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:url" content="https://holyboom.github.io/work/ai-eval-guardrails/">
+  <meta property="og:title" content="Thai PDPA PII Redaction &amp; Deterministic LLM Eval Gate in Python — Theerawee Rangram">
+  <meta property="og:description" content="Open-source MIT Python reference architecture for TruthfulnessGuard, ThaiPDPARedactor (ASCII 0-9 &amp; Thai numerals ๐-๙), and merge-blocking GitHub Actions CI.">
+  <meta property="og:image" content="https://holyboom.github.io/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Eval &amp; Guardrails Starter architecture by Theerawee Rangram (Boom) in Bangkok.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thai PDPA PII Redaction &amp; Deterministic LLM Eval Gate in Python — Theerawee Rangram">
+  <meta name="twitter:description" content="Open-source MIT Python reference architecture for TruthfulnessGuard, ThaiPDPARedactor (ASCII 0-9 &amp; Thai numerals ๐-๙), and merge-blocking GitHub Actions CI.">
+  <meta name="twitter:image" content="https://holyboom.github.io/social-preview.png">
+  <meta name="twitter:image:alt" content="AI Eval &amp; Guardrails Starter architecture by Theerawee Rangram (Boom) in Bangkok.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://holyboom.github.io/#theerawee-rangram","name":"Theerawee Rangram","alternateName":["Boom","Boom Theerawee","holyboom","ธีรวีร์ รางแรม","บูม"],"givenName":"Theerawee","familyName":"Rangram","jobTitle":"AI Engineer and AI Solutions Architect","description":"Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.","url":"https://holyboom.github.io/profile/","mainEntityOfPage":"https://holyboom.github.io/profile/","sameAs":["https://www.linkedin.com/in/boom-theerawee","https://github.com/holyboom"],"workLocation":{"@type":"Place","name":"Bangkok, Thailand","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["AI Engineering","AI Solutions Architecture","Generative AI","Agentic AI","AI Transformation","Workflow Automation","LLM Evaluation","AI Governance","Human-in-the-loop Systems","API Integration","React","Angular","TypeScript","FastAPI","PostgreSQL Row-Level Security","HolyMind Framework","Guardrails","Agent Orchestration"],"hasOccupation":[{"@type":"Occupation","name":"AI Solutions Architect","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Translate business requirements into system boundaries, integrations, access controls and a delivery plan.","skills":"AI solutions architecture, GenAI integration, API integration, access controls, delivery planning"},{"@type":"Occupation","name":"AI Engineer","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.","skills":"Agentic workflows, agent orchestration, LLM evaluation, guardrails, human-in-the-loop review, workflow automation"}],"contactPoint":{"@type":"ContactPoint","contactType":"professional inquiries","url":"https://www.linkedin.com/in/boom-theerawee","availableLanguage":["en","th"]}},{"@type":"WebSite","@id":"https://holyboom.github.io/#website","url":"https://holyboom.github.io/","name":"Holyboom","alternateName":["holyboom","HolyMind AI Engineering Portfolio","Theerawee Rangram (Boom) — HolyMind Portfolio"],"description":"Interactive HolyMind portfolio and bilingual professional profile of Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.","inLanguage":["en","th"],"author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"WebPage","@id":"https://holyboom.github.io/work/ai-eval-guardrails/#page","url":"https://holyboom.github.io/work/ai-eval-guardrails/","name":"Thai PDPA PII Redaction & Deterministic LLM Eval Gate in Python","description":"Zero-dependency Python 3.9+ reference architecture by Theerawee Rangram (Boom) for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA PII redaction across ASCII and Thai numerals (ThaiPDPARedactor), and merge-blocking GitHub Actions CI (eval_gate.py).","inLanguage":"en","dateModified":"2026-12-26","isPartOf":{"@id":"https://holyboom.github.io/#website"},"breadcrumb":{"@id":"https://holyboom.github.io/work/ai-eval-guardrails/#breadcrumb"},"mainEntity":{"@id":"https://holyboom.github.io/work/ai-eval-guardrails/#article"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"},"hasPart":{"@id":"https://holyboom.github.io/work/ai-eval-guardrails/#faq-schema"}},{"@type":"TechArticle","@id":"https://holyboom.github.io/work/ai-eval-guardrails/#article","headline":"Thai PDPA PII Redaction & Deterministic LLM Eval Gate in Python","description":"Zero-dependency Python 3.9+ reference architecture by Theerawee Rangram (Boom) for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA PII redaction across ASCII and Thai numerals (ThaiPDPARedactor), and merge-blocking GitHub Actions CI (eval_gate.py).","url":"https://holyboom.github.io/work/ai-eval-guardrails/","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","proficiencyLevel":"Expert","dependencies":"Python 3.9+ standard library (zero third-party packages)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"}},{"@type":"BreadcrumbList","@id":"https://holyboom.github.io/work/ai-eval-guardrails/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Holyboom","item":"https://holyboom.github.io/"},{"@type":"ListItem","position":2,"name":"Theerawee Rangram","item":"https://holyboom.github.io/profile/"},{"@type":"ListItem","position":3,"name":"AI Eval & Thai PDPA Guardrails","item":"https://holyboom.github.io/work/ai-eval-guardrails/"}]},{"@type":"SoftwareSourceCode","@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software","name":"ai-eval-guardrails-starter","version":"0.1.0","description":"Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI.","codeRepository":"https://github.com/holyboom/ai-eval-guardrails-starter","url":"https://holyboom.github.io/work/ai-eval-guardrails/","downloadUrl":"https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","runtimePlatform":"Python 3.9+ (zero third-party dependencies)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"FAQPage","@id":"https://holyboom.github.io/work/ai-eval-guardrails/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why pair deterministic Python guardrails with LLM evaluation instead of using an LLM judge alone?","acceptedAnswer":{"@type":"Answer","text":"LLM judges are valuable for semantic quality, tone, and rubric grading, but they are non-deterministic and add network latency and token cost. Deterministic checks guarantee zero-latency enforcement for hard invariants—such as banned financial promises, Thai PDPA identifier masking, and schema validity—before or alongside model-graded evaluations."}},{"@type":"Question","name":"Why does ThaiPDPARedactor explicitly handle Thai numerals (๐–๙) and Unicode dashes?","acceptedAnswer":{"@type":"Answer","text":"Real Thai documents, government forms, and chat messages routinely mix Thai numerals and non-ASCII typographic dashes from Word, PDF, or mobile keyboards. Standard English PII regex libraries only scan ASCII 0–9 and hyphen-minus, leaving Thai-script national IDs and phone numbers unmasked."}},{"@type":"Question","name":"How does this starter relate to Boom’s enterprise AI Solutions Architecture work?","acceptedAnswer":{"@type":"Answer","text":"It isolates the verification pattern Boom applies when designing production GenAI and agentic workflows in Bangkok: define clear input/output boundaries, enforce deterministic safety and privacy checks in CI, and route ambiguous or unsupported claims to human review."}}]}]}</script>
+  <style>
+    .table-wrapper{margin-top:24px;overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);background:#171022}
+    .table-wrapper:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.65}
+    .spec-table caption{text-align:left;padding:16px 20px;font:600 15px/1.5 Sora,DM,sans-serif;color:var(--cyan);border-bottom:1px solid var(--line);background:#1d142b}
+    .spec-table th,.spec-table td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+    .spec-table thead{position:sticky;inset-block-start:0;z-index:1}
+    .spec-table thead th{background:#1d142b;color:var(--ink);font:600 13px/1.4 Sora,DM,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+    .spec-table tbody th{color:var(--accent);font-weight:600;background:#171022}
+    .spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#211730;color:#e7d6ff;padding:2px 6px;border-radius:4px}
+    pre.code-block{margin:22px 0 0;padding:18px 20px;background:#160f21;border:1px solid var(--line);overflow-x:auto;font-size:14px;line-height:1.65}
+    pre.code-block code{background:none;padding:0;color:var(--ink)}
+    @container (width < 600px){
+      .spec-table,.spec-table tbody,.spec-table tr,.spec-table th,.spec-table td{display:block}
+      .spec-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .spec-table tbody tr{border-bottom:1px solid var(--line);padding:12px 16px}
+      .spec-table tbody tr:last-child{border-bottom:0}
+      .spec-table tbody th,.spec-table tbody td{padding:6px 0;border-bottom:0}
+      .spec-table tbody td::before{content:attr(data-label) ": ";font-weight:600;color:var(--cyan)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#eval-project">Skip to engineering specification</a>
+  <header>
+    <a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a>
+    <nav aria-label="Profile and project language"><a href="/profile/">About Boom</a><span aria-current="page">English</span><a href="/th/work/ai-eval-guardrails/" lang="th" hreflang="th">ภาษาไทย</a></nav>
+  </header>
+  <main id="eval-project">
+    <section class="intro">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Holyboom</a><span aria-hidden="true">/</span><a href="/profile/">Theerawee Rangram</a><span aria-hidden="true">/</span><span aria-current="page">AI Eval &amp; Thai PDPA Guardrails</span></nav>
+        <p class="place">Open-source MIT Python architecture · Bangkok, Thailand</p>
+        <h1>Deterministic LLM evaluation and Thai PDPA PII redaction in Python.</h1>
+        <p class="alias">By <a href="/profile/">Theerawee Rangram (Boom · ธีรวีร์ รางแรม)</a> · AI Engineer &amp; AI Solutions Architect</p>
+        <p class="lead">Enforce verifiable output truthfulness, bilingual Thai/ASCII PII masking, and merge-blocking CI regression checks before any LLM response ships.</p>
+        <p>In regulated banking, insurance, and enterprise operations, probabilistic “LLM-as-a-judge” scoring alone cannot guarantee that banned promises stay blocked or that Thai personal identifiers stay masked. <code>ai-eval-guardrails-starter</code> demonstrates a zero-dependency Python 3.9+ baseline layer that runs deterministically offline and inside GitHub Actions.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0" rel="noopener">Inspect v0.1.0 on GitHub <span aria-hidden="true">↗</span></a>
+          <a href="/profile/">Read Boom’s architect profile</a>
+        </div>
+      </div>
+      <aside><img src="/assets/brain-480.webp" width="480" height="480" alt="HolyMind violet neural artwork representing verifiable AI governance"><p>Deterministic gates.<br>PDPA-aware redaction.<br>Merge-blocking CI.</p></aside>
+    </section>
+
+    <section id="truthfulness-guard" aria-labelledby="truthfulness-heading">
+      <h2 id="truthfulness-heading">1. TruthfulnessGuard: evidence-backed output gating</h2>
+      <p><code>TruthfulnessGuard</code> normalizes candidate model outputs and approved evidence statements with Unicode <code>NFC</code> and canonical whitespace rules before checking every non-empty claim line. Configured banned phrases take strict precedence even if similar wording appears in retrieved text.</p>
+      <div tabindex="0" role="region" aria-labelledby="truthfulness-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="truthfulness-caption">TruthfulnessGuard deterministic decision matrix</caption>
+          <thead>
+            <tr>
+              <th scope="col">Decision</th>
+              <th scope="col">Trigger Condition</th>
+              <th scope="col">Downstream Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>allow</code></th>
+              <td data-label="Trigger">Non-empty output, zero banned phrases, and 100% of non-empty lines match approved evidence after Unicode <code>NFC</code> normalization.</td>
+              <td data-label="Action">Pass candidate text to <code>ThaiPDPARedactor</code> before delivery.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>banned_claim</code></th>
+              <td data-label="Trigger">Any configured forbidden phrase (for example, <code>guaranteed return</code>) matches case-insensitively anywhere in the normalized output.</td>
+              <td data-label="Action">Block immediately and route to deterministic fallback or human review.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>unsupported_claim</code></th>
+              <td data-label="Trigger">One or more non-empty statement lines lack a matching approved evidence entry.</td>
+              <td data-label="Action">Hold response and surface missing-evidence trace for human inspection.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>empty_answer</code></th>
+              <td data-label="Trigger">Candidate output is empty or whitespace-only after normalization.</td>
+              <td data-label="Action">Return explicit safe empty-state fallback instead of silent blank output.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="thai-pdpa-redactor" aria-labelledby="pdpa-heading">
+      <h2 id="pdpa-heading">2. ThaiPDPARedactor: bilingual ASCII and Thai numeral PII masking</h2>
+      <p>Enterprise Thai workflows frequently mix ASCII digits (<code>0–9</code>), Thai numerals (<code>๐–๙</code>), and Unicode dash variants (<code>‐ ‑ ‒ – — −</code>) inside customer tickets, OCR transcripts, and chat logs. Regex filters written only for English ASCII digits miss Thai-numeral national IDs and phone numbers under Thailand’s Personal Data Protection Act (PDPA).</p>
+      <div tabindex="0" role="region" aria-labelledby="pdpa-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="pdpa-caption">ThaiPDPARedactor coverage and invariance specification</caption>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Supported Script &amp; Format Scope</th>
+              <th scope="col">Safety Invariant</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Numeral parity</th>
+              <td data-label="Scope">Both ASCII digits (<code>0–9</code>) and Thai digits (<code>๐–๙</code>) across contiguous and separator-grouped sequences.</td>
+              <td data-label="Invariant">Prevents Thai-script PII bypasses before prompt logging or user display.</td>
+            </tr>
+            <tr>
+              <th scope="row">Separator normalization</th>
+              <td data-label="Scope">ASCII hyphens, spaces, and Unicode dash codepoints (<code>U+2010</code>–<code>U+2015</code>, <code>U+2212</code>).</td>
+              <td data-label="Invariant">Catches copy-pasted identifiers from PDFs, banking portals, and mobile keyboards.</td>
+            </tr>
+            <tr>
+              <th scope="row">Idempotent masking</th>
+              <td data-label="Scope"> Thai national ID patterns, Thai phone numbers, email addresses, and sensitive identifier tokens.</td>
+              <td data-label="Invariant"><code>redact(redact(text)) == redact(text)</code> so multi-hop pipelines never corrupt tokens.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ci-eval-gate" aria-labelledby="ci-heading">
+      <h2 id="ci-heading">3. Merge-blocking CI gate (<code>eval_gate.py</code>)</h2>
+      <p>Guardrails degrade if prompt or code changes merge without regression verification. <code>eval_gate.py</code> executes 8 golden test fixtures from <code>golden_cases.json</code> using the Python 3.9+ standard library alone—requiring zero API keys, zero network egress, and zero third-party packages in GitHub Actions.</p>
+      <div tabindex="0" role="region" aria-labelledby="ci-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="ci-caption">Deterministic CLI exit codes for CI/CD enforcement</caption>
+          <thead>
+            <tr>
+              <th scope="col">Exit Code</th>
+              <th scope="col">Status</th>
+              <th scope="col">CI Behavior &amp; Log Privacy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>0</code></th>
+              <td data-label="Status"><strong>Pass</strong></td>
+              <td data-label="CI Behavior">All 8 golden cases match expected decisions, PDPA redactions, and idempotence checks; merge permitted.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>1</code></th>
+              <td data-label="Status"><strong>Regression</strong></td>
+              <td data-label="CI Behavior">Blocks pull request merge; outputs failing case IDs and check names in JSON without leaking fixture text into CI logs.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>2</code></th>
+              <td data-label="Status"><strong>Invalid Dataset</strong></td>
+              <td data-label="CI Behavior">Fails closed when <code>golden_cases.json</code> is missing, unreadable, or violates schema rules.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="code-block"><code>git clone https://github.com/holyboom/ai-eval-guardrails-starter.git
+cd ai-eval-guardrails-starter
+python3 eval_gate.py
+# {"status": "pass", "total": 8, "passed": 8, "failed": 0, "failures": []}</code></pre>
+    </section>
+
+    <section class="questions" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Architecture &amp; enterprise deployment questions</h2>
+      <details>
+        <summary>Why pair deterministic Python guardrails with LLM evaluation instead of using an LLM judge alone?</summary>
+        <p>LLM judges are valuable for semantic quality, tone, and rubric grading, but they are non-deterministic and add network latency and token cost. Deterministic checks guarantee zero-latency enforcement for hard invariants—such as banned financial promises, Thai PDPA identifier masking, and schema validity—before or alongside model-graded evaluations.</p>
+      </details>
+      <details>
+        <summary>Why does ThaiPDPARedactor explicitly handle Thai numerals (๐–๙) and Unicode dashes?</summary>
+        <p>Real Thai documents, government forms, and chat messages routinely mix Thai numerals and non-ASCII typographic dashes from Word, PDF, or mobile keyboards. Standard English PII regex libraries only scan ASCII 0–9 and hyphen-minus, leaving Thai-script national IDs and phone numbers unmasked.</p>
+      </details>
+      <details>
+        <summary>How does this starter relate to Boom’s enterprise AI Solutions Architecture work?</summary>
+        <p>It isolates the verification pattern Boom applies when designing production GenAI and agentic workflows in Bangkok: define clear input/output boundaries, enforce deterministic safety and privacy checks in CI, and route ambiguous or unsupported claims to human review. Read more in the <a href="/profile/">professional profile</a> and <a href="/work/holymind-portfolio/">HolyMind workflow case study</a>.</p>
+      </details>
+    </section>
+
+    <section class="closing">
+      <h2>Designing GenAI workflows for regulated teams in Bangkok?</h2>
+      <p>Bring your architecture constraints, Thai/English data boundaries, and human review requirements.</p>
+      <div class="actions">
+        <a class="primary" href="https://www.linkedin.com/in/boom-theerawee">Talk to Boom on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="/work/holymind-portfolio/">Explore HolyMind workflow notes</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Engineering specification updated 26 December 2026 · MIT License reference repository: <a href="https://github.com/holyboom/ai-eval-guardrails-starter" rel="noopener">holyboom/ai-eval-guardrails-starter</a>.</p>
+    <p>Reference code is an educational and architectural baseline, not legal advice or a standalone certification of PDPA compliance.</p>
+    <a href="/">HolyMind showcase</a><a href="/profile/">Theerawee Rangram profile</a><a href="/th/profile/" lang="th" hreflang="th">ธีรวีร์ รางแรม</a><a href="/work/holymind-portfolio/">HolyMind workflow</a><a href="/th/work/ai-eval-guardrails/" lang="th" hreflang="th">อ่านฉบับภาษาไทย</a><a href="/audio-credits.html">Audio credits</a>
+  </footer>
+</body>
+</html>

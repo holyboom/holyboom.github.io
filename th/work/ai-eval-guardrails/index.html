@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ระบบคัดกรอง PDPA ภาษาไทยและประเมิน LLM ด้วย Python | ธีรวีร์ รางแรม</title>
+  <meta name="description" content="สถาปัตยกรรม Python แบบไร้แพ็กเกจภายนอกโดย ธีรวีร์ รางแรม (Boom) สำหรับตรวจความถูกต้องของ LLM คัดกรองข้อมูลส่วนบุคคลตาม PDPA ไทย และบล็อก CI อัตโนมัติ">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#100b1b">
+  <link rel="canonical" href="https://holyboom.github.io/th/work/ai-eval-guardrails/">
+  <link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/ai-eval-guardrails/">
+  <link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/ai-eval-guardrails/">
+  <link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/ai-eval-guardrails/">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms.txt" title="LLMs Summary">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms-full.txt" title="LLMs Full Corpus">
+  <link rel="stylesheet" href="/assets/profile/profile.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Holyboom">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://holyboom.github.io/th/work/ai-eval-guardrails/">
+  <meta property="og:title" content="ระบบคัดกรอง PDPA ภาษาไทยและประเมินความถูกต้อง LLM ด้วย Python — ธีรวีร์ รางแรม">
+  <meta property="og:description" content="ต้นแบบ Open-source MIT Python สำหรับ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขไทย ๐–๙ และอารบิก 0–9) และ CI Gate บน GitHub Actions">
+  <meta property="og:image" content="https://holyboom.github.io/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="สถาปัตยกรรม AI Eval &amp; Guardrails Starter โดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ระบบคัดกรอง PDPA ภาษาไทยและประเมินความถูกต้อง LLM ด้วย Python — ธีรวีร์ รางแรม">
+  <meta name="twitter:description" content="ต้นแบบ Open-source MIT Python สำหรับ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขไทย ๐–๙ และอารบิก 0–9) และ CI Gate บน GitHub Actions">
+  <meta name="twitter:image" content="https://holyboom.github.io/social-preview.png">
+  <meta name="twitter:image:alt" content="สถาปัตยกรรม AI Eval &amp; Guardrails Starter โดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://holyboom.github.io/#theerawee-rangram","name":"Theerawee Rangram","alternateName":["Boom","Boom Theerawee","holyboom","ธีรวีร์ รางแรม","บูม"],"givenName":"Theerawee","familyName":"Rangram","jobTitle":"AI Engineer and AI Solutions Architect","description":"Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.","url":"https://holyboom.github.io/profile/","mainEntityOfPage":"https://holyboom.github.io/profile/","sameAs":["https://www.linkedin.com/in/boom-theerawee","https://github.com/holyboom"],"workLocation":{"@type":"Place","name":"Bangkok, Thailand","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["AI Engineering","AI Solutions Architecture","Generative AI","Agentic AI","AI Transformation","Workflow Automation","LLM Evaluation","AI Governance","Human-in-the-loop Systems","API Integration","React","Angular","TypeScript","FastAPI","PostgreSQL Row-Level Security","HolyMind Framework","Guardrails","Agent Orchestration"],"hasOccupation":[{"@type":"Occupation","name":"AI Solutions Architect","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Translate business requirements into system boundaries, integrations, access controls and a delivery plan.","skills":"AI solutions architecture, GenAI integration, API integration, access controls, delivery planning"},{"@type":"Occupation","name":"AI Engineer","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.","skills":"Agentic workflows, agent orchestration, LLM evaluation, guardrails, human-in-the-loop review, workflow automation"}],"contactPoint":{"@type":"ContactPoint","contactType":"professional inquiries","url":"https://www.linkedin.com/in/boom-theerawee","availableLanguage":["en","th"]}},{"@type":"WebSite","@id":"https://holyboom.github.io/#website","url":"https://holyboom.github.io/","name":"Holyboom","alternateName":["holyboom","HolyMind AI Engineering Portfolio","Theerawee Rangram (Boom) — HolyMind Portfolio"],"description":"Interactive HolyMind portfolio and bilingual professional profile of Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.","inLanguage":["en","th"],"author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"WebPage","@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#page","url":"https://holyboom.github.io/th/work/ai-eval-guardrails/","name":"ระบบคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยและการประเมินความถูกต้อง LLM ด้วย Python","description":"สถาปัตยกรรม Python 3.9+ แบบไร้แพ็กเกจภายนอกโดย ธีรวีร์ รางแรม (Boom) สำหรับตรวจความถูกต้องของคำตอบ LLM (TruthfulnessGuard) ปิดบังข้อมูลส่วนบุคคลทั้งเลขไทยและอารบิก (ThaiPDPARedactor) และบล็อกการ Merge บน GitHub Actions CI (eval_gate.py)","inLanguage":"th","dateModified":"2026-12-26","isPartOf":{"@id":"https://holyboom.github.io/#website"},"breadcrumb":{"@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#breadcrumb"},"mainEntity":{"@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#article"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"},"hasPart":{"@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#faq-schema"}},{"@type":"TechArticle","@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#article","headline":"ระบบคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยและการประเมินความถูกต้อง LLM ด้วย Python","description":"สถาปัตยกรรม Python 3.9+ แบบไร้แพ็กเกจภายนอกโดย ธีรวีร์ รางแรม (Boom) สำหรับตรวจความถูกต้องของคำตอบ LLM (TruthfulnessGuard) ปิดบังข้อมูลส่วนบุคคลทั้งเลขไทยและอารบิก (ThaiPDPARedactor) และบล็อกการ Merge บน GitHub Actions CI (eval_gate.py)","url":"https://holyboom.github.io/th/work/ai-eval-guardrails/","inLanguage":"th","datePublished":"2026-12-26","dateModified":"2026-12-26","proficiencyLevel":"Expert","dependencies":"Python 3.9+ standard library (zero third-party packages)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"}},{"@type":"BreadcrumbList","@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Holyboom","item":"https://holyboom.github.io/"},{"@type":"ListItem","position":2,"name":"ธีรวีร์ รางแรม","item":"https://holyboom.github.io/th/profile/"},{"@type":"ListItem","position":3,"name":"ระบบประเมิน LLM & คัดกรอง PDPA","item":"https://holyboom.github.io/th/work/ai-eval-guardrails/"}]},{"@type":"SoftwareSourceCode","@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software","name":"ai-eval-guardrails-starter","version":"0.1.0","description":"Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI.","codeRepository":"https://github.com/holyboom/ai-eval-guardrails-starter","url":"https://holyboom.github.io/work/ai-eval-guardrails/","downloadUrl":"https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","runtimePlatform":"Python 3.9+ (zero third-party dependencies)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"FAQPage","@id":"https://holyboom.github.io/th/work/ai-eval-guardrails/#faq-schema","inLanguage":"th","mainEntity":[{"@type":"Question","name":"ทำไมจึงต้องมีชั้นตรวจสอบแบบ Deterministic ด้วย Python ควบคู่กับการประเมินโมเดล LLM?","acceptedAnswer":{"@type":"Answer","text":"การใช้โมเดลช่วยประเมิน (LLM-as-a-judge) เหมาะกับการตรวจน้ำเสียงหรือคุณภาพเชิงความหมาย แต่ผลลัพธ์อาจแกว่งและมีค่าใช้จ่ายต่อรอบ ส่วนกฎแบบ Deterministic ใน Python ทำงานได้ทันทีโดยไม่มี Latency และรับประกันได้ว่าข้อห้ามสำคัญและการปิดบังข้อมูลส่วนบุคคลจะทำงานเหมือนเดิมทุกครั้ง"}},{"@type":"Question","name":"ทำไม ThaiPDPARedactor จึงต้องรองรับเลขไทย (๐–๙) และเครื่องหมายขีดหลายรูปแบบ?","acceptedAnswer":{"@type":"Answer","text":"ข้อมูลจริงจากแบบฟอร์มราชการ เอกสาร PDF และแชตของลูกค้าในไทยมักมีเลขไทยหรือขีดคั่นพิเศษปะปนอยู่เสมอ หากใช้ Regex ที่ตรวจเฉพาะเลขอารบิก 0–9 ข้อมูลระบุตัวตนสำคัญอาจหลุดรอดเข้าสู่ระบบ AI หรือ Log ได้"}},{"@type":"Question","name":"โครงการนี้เชื่อมโยงกับงานออกแบบ AI Solutions Architecture ของ ธีรวีร์ รางแรม อย่างไร?","acceptedAnswer":{"@type":"Answer","text":"โครงการนี้แสดงวิธีแยกขอบเขตความปลอดภัยที่ตรวจสอบได้ออกมาเป็นด่าน CI ที่ชัดเจน ซึ่งเป็นหลักการเดียวกับที่ใช้ออกแบบระบบ GenAI และ Agentic Workflows ให้ทีมองค์กรในกรุงเทพฯ"}}]}]}</script>
+  <style>
+    .table-wrapper{margin-top:24px;overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);background:#171022}
+    .table-wrapper:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.75}
+    .spec-table caption{text-align:left;padding:16px 20px;font:600 15px/1.5 Sora,DM,"Leelawadee UI",Tahoma,sans-serif;color:var(--cyan);border-bottom:1px solid var(--line);background:#1d142b}
+    .spec-table th,.spec-table td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+    .spec-table thead{position:sticky;inset-block-start:0;z-index:1}
+    .spec-table thead th{background:#1d142b;color:var(--ink);font:600 13px/1.5 Sora,DM,"Leelawadee UI",Tahoma,sans-serif}
+    .spec-table tbody th{color:var(--accent);font-weight:600;background:#171022}
+    .spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#211730;color:#e7d6ff;padding:2px 6px;border-radius:4px}
+    pre.code-block{margin:22px 0 0;padding:18px 20px;background:#160f21;border:1px solid var(--line);overflow-x:auto;font-size:14px;line-height:1.65}
+    pre.code-block code{background:none;padding:0;color:var(--ink)}
+    @container (width < 600px){
+      .spec-table,.spec-table tbody,.spec-table tr,.spec-table th,.spec-table td{display:block}
+      .spec-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .spec-table tbody tr{border-bottom:1px solid var(--line);padding:12px 16px}
+      .spec-table tbody tr:last-child{border-bottom:0}
+      .spec-table tbody th,.spec-table tbody td{padding:6px 0;border-bottom:0}
+      .spec-table tbody td::before{content:attr(data-label) ": ";font-weight:600;color:var(--cyan)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#eval-project">ข้ามไปยังรายละเอียดทางวิศวกรรม</a>
+  <header>
+    <a class="brand" href="/" aria-label="ชมเว็บไซต์ Holyboom"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a>
+    <nav aria-label="โปรไฟล์และภาษาของโครงการ"><a href="/th/profile/">รู้จัก Boom</a><span aria-current="page">ไทย</span><a href="/work/ai-eval-guardrails/" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main id="eval-project">
+    <section class="intro">
+      <div>
+        <nav class="breadcrumb" aria-label="เส้นทางหน้า"><a href="/">Holyboom</a><span aria-hidden="true">/</span><a href="/th/profile/">ธีรวีร์ รางแรม</a><span aria-hidden="true">/</span><span aria-current="page">ระบบประเมิน LLM &amp; คัดกรอง PDPA</span></nav>
+        <p class="place">ต้นแบบ Open-source MIT Python · กรุงเทพฯ ประเทศไทย</p>
+        <h1>การประเมินความถูกต้องของ LLM และการคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยด้วย Python</h1>
+        <p class="alias">โดย <a href="/th/profile/">ธีรวีร์ รางแรม (Theerawee Rangram · Boom)</a> · AI Engineer &amp; AI Solutions Architect</p>
+        <p class="lead">ตรวจว่าคำตอบของ AI ยึดตามหลักฐานที่อนุมัติ ปิดบังข้อมูลส่วนบุคคลทั้งเลขไทยและอารบิก และบล็อกการ Merge บน CI ทันทีเมื่อเกิด Regression</p>
+        <p>ในระบบธนาคาร ประกันภัย และงานปฏิบัติการองค์กร การใช้โมเดล AI อีกตัวมาให้คะแนนเพียงอย่างเดียว <span lang="en">(LLM-as-a-judge)</span> ไม่สามารถรับประกันได้ว่าข้อความต้องห้ามจะถูกสกัดกั้นทุกครั้ง หรือข้อมูลส่วนบุคคลภาษาไทยจะถูกปกปิดครบถ้วน โครงการ <code lang="en">ai-eval-guardrails-starter</code> จึงออกแบบชั้นตรวจสอบพื้นฐานด้วย Python 3.9+ มาตรฐานแบบไม่พึ่งพาไลบรารีภายนอก เพื่อให้รันซ้ำผลเดิมได้ 100% ทั้งแบบออฟไลน์และใน GitHub Actions</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0" rel="noopener">ดูโค้ดรุ่น v0.1.0 บน GitHub <span aria-hidden="true">↗</span></a>
+          <a href="/th/profile/">อ่านโปรไฟล์ของ ธีรวีร์ รางแรม</a>
+        </div>
+      </div>
+      <aside><img src="/assets/brain-480.webp" width="480" height="480" alt="ภาพสมองสีม่วงของ HolyMind แสดงแนวคิดการกำกับดูแลและตรวจสอบระบบ AI"><p>ตรวจสอบแบบ Deterministic<br>คัดกรองข้อมูลตามบริบท PDPA<br>บล็อก CI ก่อนโค้ดหลุดขึ้นระบบจริง</p></aside>
+    </section>
+
+    <section id="truthfulness-guard" aria-labelledby="truthfulness-heading">
+      <h2 id="truthfulness-heading">1. <span lang="en">TruthfulnessGuard</span>: ตรวจคำตอบกับหลักฐานที่อนุมัติ</h2>
+      <p><code lang="en">TruthfulnessGuard</code> จัดรูปแบบข้อความด้วยมาตรฐาน Unicode <code lang="en">NFC</code> และตัดช่องว่างส่วนเกินก่อนเทียบทุกบรรทัดของคำตอบกับรายการหลักฐานที่ได้รับอนุมัติ โดยให้ความสำคัญกับรายการคำต้องห้าม <span lang="en">(banned claims)</span> เป็นอันดับแรกเสมอ</p>
+      <div tabindex="0" role="region" aria-labelledby="truthfulness-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="truthfulness-caption">ตารางผลการตัดสินใจของ TruthfulnessGuard</caption>
+          <thead>
+            <tr>
+              <th scope="col">ผลการตรวจ</th>
+              <th scope="col">เงื่อนไขที่ตรวจพบ</th>
+              <th scope="col">การจัดการของระบบ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code lang="en">allow</code></th>
+              <td data-label="เงื่อนไข">คำตอบไม่ว่าง ไม่มีคำต้องห้าม และทุกบรรทัดตรงกับหลักฐานที่อนุมัติหลังแปลงเป็น Unicode <code lang="en">NFC</code></td>
+              <td data-label="การจัดการ">ส่งข้อความต่อไปยัง <code lang="en">ThaiPDPARedactor</code> ก่อนแสดงผลหรือบันทึก</td>
+            </tr>
+            <tr>
+              <th scope="row"><code lang="en">banned_claim</code></th>
+              <td data-label="เงื่อนไข">พบวลีต้องห้ามที่กำหนดไว้ (เช่น คำรับประกันผลตอบแทน) โดยไม่สนตัวพิมพ์เล็กหรือใหญ่</td>
+              <td data-label="การจัดการ">ระงับคำตอบทันที และส่งเข้าข้อความสำรองที่ปลอดภัยหรือให้คนตรวจทาน</td>
+            </tr>
+            <tr>
+              <th scope="row"><code lang="en">unsupported_claim</code></th>
+              <td data-label="เงื่อนไข">มีอย่างน้อยหนึ่งบรรทัดที่ไม่มีหลักฐานรองรับในชุดข้อมูลที่อนุมัติ</td>
+              <td data-label="การจัดการ">พักคำตอบไว้พร้อมระบุจุดที่ขาดหลักฐานเพื่อให้ผู้รับผิดชอบตรวจสอบ</td>
+            </tr>
+            <tr>
+              <th scope="row"><code lang="en">empty_answer</code></th>
+              <td data-label="เงื่อนไข">ข้อความว่างเปล่าหรือมีเฉพาะช่องว่างหลังจัดรูปแบบ</td>
+              <td data-label="การจัดการ">ส่งสถานะแจ้งเตือนที่ชัดเจนแทนการปล่อยหน้าจอว่าง</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="thai-pdpa-redactor" aria-labelledby="pdpa-heading">
+      <h2 id="pdpa-heading">2. <span lang="en">ThaiPDPARedactor</span>: ปิดบังข้อมูลส่วนบุคคลทั้งเลขไทยและอารบิก</h2>
+      <p>เอกสารงานบริการลูกค้า ใบคำขอ และข้อความแชตในไทยมักปะปนทั้งเลขอารบิก (<code>0–9</code>) เลขไทย (<code>๐–๙</code>) และเครื่องหมายขีดคั่นหลายรหัส Unicode (<code>‐ ‑ ‒ – — −</code>) ตัวกรองที่เขียนรองรับเฉพาะภาษาอังกฤษจึงมักปล่อยให้เลขบัตรประชาชนหรือเบอร์โทรศัพท์ที่เป็นเลขไทยหลุดรอดไปได้</p>
+      <div tabindex="0" role="region" aria-labelledby="pdpa-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="pdpa-caption">ขอบเขตการคัดกรองและความคงที่ของผลลัพธ์ใน ThaiPDPARedactor</caption>
+          <thead>
+            <tr>
+              <th scope="col">ความสามารถ</th>
+              <th scope="col">รูปแบบข้อความที่รองรับ</th>
+              <th scope="col">คุณสมบัติความปลอดภัย</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">รองรับตัวเลขสองระบบ</th>
+              <td data-label="รูปแบบ">ตรวจจับทั้งเลขอารบิก (<code>0–9</code>) และเลขไทย (<code>๐–๙</code>) ทั้งแบบพิมพ์ติดกันและแบบเว้นวรรคหรือคั่นขีด</td>
+              <td data-label="ความปลอดภัย">ป้องกันข้อมูลส่วนบุคคลภาษาไทยหลุดเข้า Log หรือหน้าจอผู้ใช้งาน</td>
+            </tr>
+            <tr>
+              <th scope="row">จัดการเครื่องหมายขีด Unicode</th>
+              <td data-label="รูปแบบ">รองรับขีดมาตรฐาน ช่องว่าง และขีดคั่นจากไฟล์ PDF หรือแป้นพิมพ์มือถือ (<code>U+2010</code>–<code>U+2015</code>, <code>U+2212</code>)</td>
+              <td data-label="ความปลอดภัย">ลดความผิดพลาดเมื่อคัดลอกข้อความมาจากเอกสารหลายแหล่ง</td>
+            </tr>
+            <tr>
+              <th scope="row">ความคงที่เมื่อรันซ้ำ <span lang="en">(Idempotence)</span></th>
+              <td data-label="รูปแบบ">รูปแบบเลขประจำตัว เบอร์โทรศัพท์ไทย อีเมล และรหัสระบุตัวตนที่ละเอียดอ่อน</td>
+              <td data-label="ความปลอดภัย"><code lang="en">redact(redact(text)) == redact(text)</code> รันซ้ำหลายขั้นตอนโดยป้ายกำกับไม่เสียหาย</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ci-eval-gate" aria-labelledby="ci-heading">
+      <h2 id="ci-heading">3. ด่านตรวจ Regression บน CI (<code lang="en">eval_gate.py</code>)</h2>
+      <p>ระบบ Guardrails จะเสื่อมสภาพทันทีหากแก้โค้ดหรือกฎแล้วไม่มีชุดทดสอบคอยกั้น <code lang="en">eval_gate.py</code> จึงรันชุดทดสอบมาตรฐาน 8 กรณีจาก <code lang="en">golden_cases.json</code> ด้วยไลบรารีมาตรฐานของ Python 3.9+ โดยไม่ต้องใช้ API Key และไม่ต้องต่ออินเทอร์เน็ตขณะรันบน GitHub Actions</p>
+      <div tabindex="0" role="region" aria-labelledby="ci-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="ci-caption">รหัสสถานะ Exit Code สำหรับควบคุมการ Merge ใน CI/CD</caption>
+          <thead>
+            <tr>
+              <th scope="col">Exit Code</th>
+              <th scope="col">ความหมาย</th>
+              <th scope="col">ผลต่อ Pipeline และการปกป้องข้อมูลใน Log</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>0</code></th>
+              <td data-label="ความหมาย"><strong>ผ่านครบทุกกรณี</strong></td>
+              <td data-label="ผลต่อ CI">ทั้ง 8 กรณีตรงตามผลการตัดสินใจ การปิดบังข้อมูล และความคงที่ที่กำหนด อนุญาตให้ Merge ได้</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>1</code></th>
+              <td data-label="ความหมาย"><strong>เกิด Regression</strong></td>
+              <td data-label="ผลต่อ CI">บล็อก Pull Request ทันที และแสดงเฉพาะรหัสเคสกับชื่อหัวข้อที่ไม่ผ่านโดยไม่พิมพ์ข้อความข้อมูลทดสอบลงใน CI Log</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>2</code></th>
+              <td data-label="ความหมาย"><strong>ชุดข้อมูลทดสอบผิดพลาด</strong></td>
+              <td data-label="ผลต่อ CI">หยุดทำงานแบบ Fail-closed เมื่อไฟล์ <code lang="en">golden_cases.json</code> หายไปหรือโครงสร้างไม่ถูกต้อง</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="code-block"><code lang="en">git clone https://github.com/holyboom/ai-eval-guardrails-starter.git
+cd ai-eval-guardrails-starter
+python3 eval_gate.py
+# {"status": "pass", "total": 8, "passed": 8, "failed": 0, "failures": []}</code></pre>
+    </section>
+
+    <section class="questions" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">คำถามด้านสถาปัตยกรรมและการนำไปใช้ในองค์กร</h2>
+      <details>
+        <summary>ทำไมจึงต้องมีชั้นตรวจสอบแบบ Deterministic ด้วย Python ควบคู่กับการประเมินโมเดล LLM?</summary>
+        <p>การใช้โมเดลช่วยประเมิน <span lang="en">(LLM-as-a-judge)</span> เหมาะกับการตรวจน้ำเสียงหรือคุณภาพเชิงความหมาย แต่ผลลัพธ์อาจแกว่งและมีค่าใช้จ่ายต่อรอบ ส่วนกฎแบบ Deterministic ใน Python ทำงานได้ทันทีโดยไม่มี Latency และรับประกันได้ว่าข้อห้ามสำคัญและการปิดบังข้อมูลส่วนบุคคลจะทำงานเหมือนเดิมทุกครั้ง</p>
+      </details>
+      <details>
+        <summary>ทำไม ThaiPDPARedactor จึงต้องรองรับเลขไทย (๐–๙) และเครื่องหมายขีดหลายรูปแบบ?</summary>
+        <p>ข้อมูลจริงจากแบบฟอร์มราชการ เอกสาร PDF และแชตของลูกค้าในไทยมักมีเลขไทยหรือขีดคั่นพิเศษปะปนอยู่เสมอ หากใช้ Regex ที่ตรวจเฉพาะเลขอารบิก 0–9 ข้อมูลระบุตัวตนสำคัญอาจหลุดรอดเข้าสู่ระบบ AI หรือ Log ได้</p>
+      </details>
+      <details>
+        <summary>โครงการนี้เชื่อมโยงกับงานออกแบบ AI Solutions Architecture ของ ธีรวีร์ รางแรม อย่างไร?</summary>
+        <p>โครงการนี้แสดงวิธีแยกขอบเขตความปลอดภัยที่ตรวจสอบได้ออกมาเป็นด่าน CI ที่ชัดเจน ซึ่งเป็นหลักการเดียวกับที่ผมใช้ออกแบบระบบ GenAI และ Agentic Workflows ให้ทีมองค์กรในกรุงเทพฯ อ่านประวัติและแนวคิดเพิ่มเติมได้ใน <a href="/th/profile/">โปรไฟล์ภาษาไทยของ ธีรวีร์ รางแรม</a> และ <a href="/th/work/holymind-portfolio/">คำอธิบายโครงการ HolyMind</a></p>
+      </details>
+    </section>
+
+    <section class="closing">
+      <h2>กำลังวางโครงสร้าง GenAI หรือ Agentic Workflow สำหรับองค์กร?</h2>
+      <p>พูดคุยโจทย์ ข้อจำกัดด้านข้อมูล และจุดที่ต้องให้คนร่วมตรวจทานได้โดยตรง</p>
+      <div class="actions">
+        <a class="primary" href="https://www.linkedin.com/in/boom-theerawee">ติดต่อ ธีรวีร์ รางแรม (Boom) ผ่าน LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="/th/work/holymind-portfolio/">อ่านแนวคิด Workflow ของ HolyMind</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>อัปเดตรายละเอียดทางวิศวกรรม 26 ธันวาคม 2026 · ซอร์สโค้ดต้นแบบสัญญาอนุญาต MIT: <a href="https://github.com/holyboom/ai-eval-guardrails-starter" rel="noopener" lang="en">holyboom/ai-eval-guardrails-starter</a></p>
+    <p>โค้ดชุดนี้เป็นตัวอย่างสถาปัตยกรรมทางวิศวกรรมเพื่อการศึกษาและการตั้งต้นระบบ ไม่ใช่คำปรึกษาทางกฎหมายหรือเอกสารรับรองความสอดคล้องตามกฎหมาย PDPA สำเร็จรูป</p>
+    <a href="/">เว็บไซต์ HolyMind</a><a href="/th/profile/">โปรไฟล์ ธีรวีร์ รางแรม</a><a href="/profile/" lang="en" hreflang="en">Theerawee Rangram</a><a href="/th/work/holymind-portfolio/">ตัวอย่างผลงาน HolyMind</a><a href="/work/ai-eval-guardrails/" lang="en" hreflang="en">Read in English</a><a href="/audio-credits.html">ที่มาของเสียง</a>
+  </footer>
+</body>
+</html>
