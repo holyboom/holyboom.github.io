@@ -1,0 +1,262 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-26",
+  "base_url": "https://holyboom.github.io",
+  "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
+  "entity": {
+    "@type": "Person",
+    "@id": "https://holyboom.github.io/#theerawee-rangram",
+    "name": "Theerawee Rangram",
+    "givenName": "Theerawee",
+    "familyName": "Rangram",
+    "alternateName": [
+      "Boom",
+      "Boom Theerawee",
+      "holyboom",
+      "ธีรวีร์ รางแรม",
+      "บูม"
+    ],
+    "jobTitle": "AI Engineer and AI Solutions Architect",
+    "description": "Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.",
+    "url": "https://holyboom.github.io/profile/",
+    "mainEntityOfPage": "https://holyboom.github.io/profile/",
+    "sameAs": [
+      "https://www.linkedin.com/in/boom-theerawee",
+      "https://github.com/holyboom"
+    ],
+    "workLocation": {
+      "@type": "Place",
+      "name": "Bangkok, Thailand",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bangkok",
+        "addressCountry": "TH"
+      }
+    },
+    "knowsAbout": [
+      "AI Engineering",
+      "AI Solutions Architecture",
+      "Generative AI",
+      "Agentic AI",
+      "AI Transformation",
+      "Workflow Automation",
+      "LLM Evaluation",
+      "AI Governance",
+      "Human-in-the-loop Systems",
+      "API Integration",
+      "React",
+      "Angular",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL Row-Level Security",
+      "HolyMind Framework",
+      "Guardrails",
+      "Agent Orchestration"
+    ],
+    "hasOccupation": [
+      {
+        "@type": "Occupation",
+        "name": "AI Solutions Architect",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Bangkok",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Thailand"
+          }
+        },
+        "description": "Translate business requirements into system boundaries, integrations, access controls and a delivery plan.",
+        "skills": "AI solutions architecture, GenAI integration, API integration, access controls, delivery planning"
+      },
+      {
+        "@type": "Occupation",
+        "name": "AI Engineer",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Bangkok",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Thailand"
+          }
+        },
+        "description": "Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.",
+        "skills": "Agentic workflows, agent orchestration, LLM evaluation, guardrails, human-in-the-loop review, workflow automation"
+      }
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "professional inquiries",
+      "url": "https://www.linkedin.com/in/boom-theerawee",
+      "availableLanguage": ["en", "th"]
+    }
+  },
+  "website": {
+    "@type": "WebSite",
+    "@id": "https://holyboom.github.io/#website",
+    "url": "https://holyboom.github.io/",
+    "name": "Holyboom",
+    "alternateName": [
+      "holyboom",
+      "HolyMind AI Engineering Portfolio",
+      "Theerawee Rangram (Boom) — HolyMind Portfolio"
+    ],
+    "description": "Interactive HolyMind portfolio and bilingual professional profile of Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
+    "inLanguage": ["en", "th"]
+  },
+  "projects": {
+    "holymind_framework": {
+      "@type": "CreativeWork",
+      "@id": "https://holyboom.github.io/#holymind-framework",
+      "name": "HolyMind Framework",
+      "alternateName": "HolyMind",
+      "url": "https://holyboom.github.io/#framework",
+      "status": "ACTIVE",
+      "description": "A 34-skill AI engineering framework created by Theerawee Rangram (Boom), organized into Reason (13 skills), Build (12 skills), and Verify (9 skills): understand the goal, connect the capabilities, and verify the result with inspectable evidence and human review. The public site presents the skill taxonomy for exploration; framework source code is proprietary and not published.",
+      "about": [
+        "Agentic AI",
+        "Workflow design",
+        "LLM evaluation",
+        "Human review",
+        "Source traceability"
+      ]
+    },
+    "holymind_portfolio": {
+      "@type": "CreativeWork",
+      "@id": "https://holyboom.github.io/work/holymind-portfolio/#project",
+      "name": "HolyMind interactive portfolio",
+      "url": "https://holyboom.github.io/",
+      "status": "ACTIVE",
+      "stack": "Static HTML5, Vanilla ES2022, WebGL/Canvas, Web Audio PCM synthesis, GSAP ScrollTrigger, Python 3 & Playwright deterministic CI gates",
+      "description": "Browser-based interactive AI engineering showcase demonstrating workflow boundaries, three fictional source-to-output workbench scenarios, 34 HolyMind skills, scroll-driven Mozart K.545 sonification, and bilingual EN/TH recruiter documentation with zero live LLM calls or fabricated client claims.",
+      "about": [
+        "Workflow design",
+        "Human review",
+        "Source traceability",
+        "Interactive software engineering"
+      ]
+    },
+    "ai_eval_guardrails_starter": {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/holyboom/ai-eval-guardrails-starter#software",
+      "name": "ai-eval-guardrails-starter",
+      "url": "https://github.com/holyboom/ai-eval-guardrails-starter",
+      "codeRepository": "https://github.com/holyboom/ai-eval-guardrails-starter",
+      "status": "ACTIVE",
+      "license": "https://opensource.org/licenses/MIT",
+      "license_spdx": "MIT",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+ (zero third-party dependencies)",
+      "description": "Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI."
+    },
+    "jarvis_smart_living": {
+      "@type": "WebApplication",
+      "@id": "https://jarvis-penthouse.holyboom18.workers.dev/#app",
+      "name": "J.A.R.V.I.S. Smart Living",
+      "url": "https://jarvis-penthouse.holyboom18.workers.dev/",
+      "status": "ACTIVE",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Cloudflare Workers, D1, KV, WebAuthn Passkeys (ES256)",
+      "description": "Edge-rendered 4K hospitality showcase and private Command Center OS engineered on Cloudflare Workers, D1, KV, WebAuthn Passkeys (ES256), and structured AEO/GEO (llms.txt, Schema.org JSON-LD) running within Cloudflare's $0/mo Free Tier constraints."
+    }
+  },
+  "routes": [
+    {
+      "file": "index.html",
+      "route": "/",
+      "canonical_url": "https://holyboom.github.io/",
+      "lang": "en",
+      "in_language": ["en", "th"],
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "schema_kind": "homepage_profile_graph",
+      "title": "Theerawee Rangram | HolyMind AI Engineering, Bangkok",
+      "summary_for_llms": "Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM | Interactive HolyMind showcase, 34-skill Reason/Build/Verify taxonomy, 3 fictional source-traceable workbench scenarios, and planning brief builder by Theerawee Rangram (Boom)."
+    },
+    {
+      "file": "profile/index.html",
+      "route": "/profile/",
+      "canonical_url": "https://holyboom.github.io/profile/",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/profile/",
+        "th": "https://holyboom.github.io/th/profile/",
+        "x-default": "https://holyboom.github.io/profile/"
+      },
+      "schema_kind": "bilingual_profile_page",
+      "title": "Theerawee Rangram (Boom) | AI Solutions Architect, Bangkok",
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs."
+    },
+    {
+      "file": "th/profile/index.html",
+      "route": "/th/profile/",
+      "canonical_url": "https://holyboom.github.io/th/profile/",
+      "lang": "th",
+      "in_language": "th",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/profile/",
+        "th": "https://holyboom.github.io/th/profile/",
+        "x-default": "https://holyboom.github.io/profile/"
+      },
+      "schema_kind": "bilingual_profile_page",
+      "title": "ธีรวีร์ รางแรม (Boom) | AI Engineer และ AI Solutions Architect กรุงเทพฯ",
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การพัฒนา GenAI และ Agentic Workflows ตั้งแต่ปี 2567 บทบาทที่เหมาะสม และคำถามสำหรับทีมสรรหาบุคลากร"
+    },
+    {
+      "file": "work/holymind-portfolio/index.html",
+      "route": "/work/holymind-portfolio/",
+      "canonical_url": "https://holyboom.github.io/work/holymind-portfolio/",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/holymind-portfolio/",
+        "th": "https://holyboom.github.io/th/work/holymind-portfolio/",
+        "x-default": "https://holyboom.github.io/work/holymind-portfolio/"
+      },
+      "schema_kind": "project_case_study_graph",
+      "page_name": "HolyMind Portfolio: Workflow, Motion and Evidence",
+      "page_description": "An interactive portfolio project explaining workflow boundaries, inspectable fictional examples, explicit visitor choices and connected motion.",
+      "breadcrumb_leaf": "HolyMind Portfolio",
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Technical architecture & case study for the HolyMind interactive portfolio: explains deterministic workflow boundaries, why workbench scenarios use inspectable fictional sources rather than unverified live LLM claims, visitor-driven brief generation, and motion/audio accessibility."
+    },
+    {
+      "file": "th/work/holymind-portfolio/index.html",
+      "route": "/th/work/holymind-portfolio/",
+      "canonical_url": "https://holyboom.github.io/th/work/holymind-portfolio/",
+      "lang": "th",
+      "in_language": "th",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/holymind-portfolio/",
+        "th": "https://holyboom.github.io/th/work/holymind-portfolio/",
+        "x-default": "https://holyboom.github.io/work/holymind-portfolio/"
+      },
+      "schema_kind": "project_case_study_graph",
+      "page_name": "HolyMind: ตัวอย่าง Workflow และหลักฐานที่ตรวจสอบได้",
+      "page_description": "ผลงานแบบโต้ตอบที่อธิบายขอบเขต workflow ตัวอย่างสมมติที่ย้อนดูแหล่งข้อมูลได้ การเลือกอย่างชัดเจนของผู้ชม และภาพเคลื่อนไหวที่เชื่อมกัน",
+      "breadcrumb_leaf": "ตัวอย่างผลงาน HolyMind",
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง"
+    },
+    {
+      "file": "audio-credits.html",
+      "route": "/audio-credits.html",
+      "canonical_url": "https://holyboom.github.io/audio-credits.html",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-26",
+      "schema_kind": "audio_provenance_graph",
+      "page_name": "HolyMind Audio Credits & Licensing",
+      "page_description": "Audio sample credits, Mozart K.545 score transcription notices, CC BY / CC BY-SA / CC0 licenses and source provenance for the HolyMind interactive portfolio.",
+      "breadcrumb_leaf": "Audio Credits & Licensing",
+      "summary_for_llms": "Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures."
+    }
+  ]
+}

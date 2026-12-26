@@ -1,60 +1,47 @@
-# Theerawee Rangram (Boom)
+# Theerawee Rangram (Boom) — HolyMind AI Engineering
 
-> Theerawee Rangram (Boom; Thai: ธีรวีร์ รางแรม) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, and the creator of HolyMind Framework. 9+ years of software delivery across banking, insurance, fintech and e-commerce; began developing AI capabilities in 2024 while at ttb. Current focus: applied GenAI, AI solutions architecture, agentic workflows, LLM evaluation, governance and automation with human review.
+> Theerawee Rangram (Boom / ธีรวีร์ รางแรม, GitHub: `holyboom`) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, and the creator of HolyMind Framework — combining 9+ years of enterprise software delivery (banking, insurance, fintech, e-commerce) with applied GenAI architecture, agentic workflows, deterministic LLM evaluation, and human-in-the-loop governance (AI work began at ttb in 2024).
 
-## Identity
-- Name: Theerawee Rangram
-- Also known as: Boom, Boom Theerawee, holyboom, ธีรวีร์ รางแรม, บูม
-- Role: AI Engineer and AI Solutions Architect
+## Canonical Indexable Routes (100% Sitemap Coverage)
+- [Interactive HolyMind Portfolio & Workbench](https://holyboom.github.io/): Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM | Interactive HolyMind showcase, 34-skill Reason/Build/Verify taxonomy, 3 fictional source-traceable workbench scenarios, and planning brief builder by Theerawee Rangram (Boom).
+- [Professional Profile — English](https://holyboom.github.io/profile/): Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs.
+- [โปรไฟล์วิชาชีพภาษาไทย — Thai Professional Profile](https://holyboom.github.io/th/profile/): Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การพัฒนา GenAI และ Agentic Workflows ตั้งแต่ปี 2567 บทบาทที่เหมาะสม และคำถามสำหรับทีมสรรหาบุคลากร
+- [HolyMind Portfolio Architecture & Workflow Case Study (EN)](https://holyboom.github.io/work/holymind-portfolio/): Status: ACTIVE | Language: EN | Technical architecture & case study for the HolyMind interactive portfolio: explains deterministic workflow boundaries, why workbench scenarios use inspectable fictional sources rather than unverified live LLM claims, visitor-driven brief generation, and motion/audio accessibility.
+- [คำอธิบายสถาปัตยกรรมและ Workflow ของ HolyMind (TH)](https://holyboom.github.io/th/work/holymind-portfolio/): Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง
+- [HolyMind Audio Credits, Provenance & Licensing](https://holyboom.github.io/audio-credits.html): Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures.
+
+## Machine-Readable Endpoints & Deep Grounding Corpus
+- [Full Technical & Entity Grounding Corpus (`llms-full.txt`)](https://holyboom.github.io/llms-full.txt): Complete specifications, 34-skill HolyMind taxonomy, open-source evaluation gate architecture, bilingual recruiter FAQs, and verification rules.
+- [Plain-Text Professional Summary (EN)](https://holyboom.github.io/profile/summary.txt): Clean plain-text recruiter summary without HTML or JS.
+- [สรุปโปรไฟล์แบบข้อความ (TH)](https://holyboom.github.io/th/profile/summary.txt): Plain-text Thai professional summary.
+- [Canonical Person Entity JSON-LD](https://holyboom.github.io/profile/person.json): Standalone Schema.org `Person` definition (`https://holyboom.github.io/#theerawee-rangram`).
+
+## Flagship Public Engineering Proof & Open-Source Software
+- [ai-eval-guardrails-starter](https://github.com/holyboom/ai-eval-guardrails-starter) — Status: ACTIVE | Stack: Python 3.9+ (zero third-party dependencies), GitHub Actions | License: MIT | Deterministic `TruthfulnessGuard` (Unicode NFC evidence matching + banned-claim precedence), `ThaiPDPARedactor` (ASCII `0-9` & Thai `๐-๙` PII redaction), and 8-fixture `eval_gate.py` merge-blocking CI gate (`exit 0/1/2`).
+- [J.A.R.V.I.S. Smart Living](https://jarvis-penthouse.holyboom18.workers.dev/) — Status: ACTIVE | Stack: Cloudflare Workers, D1, KV, WebAuthn Passkeys (ES256), Schema.org JSON-LD, `llms.txt` | Edge-rendered 4K hospitality showcase and private Command Center OS engineered within Cloudflare's $0/mo Free Tier.
+- [HolyMind Interactive Portfolio](https://holyboom.github.io/work/holymind-portfolio/) — Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM, Playwright CI gates | Source-traceable fictional workbench scenarios, 34-skill interactive explorer, and scroll-sonified Mozart K.545 arrangement.
+
+## Role Fit & Decision Matrix (Bangkok / Hybrid / International Collaboration)
+- **AI Solutions Architect**: Translate business goals into scoped AI system boundaries, enterprise API integrations, PostgreSQL Row-Level Security (RLS) access controls, and phased delivery plans.
+- **AI Engineer / GenAI Engineer**: Build agentic workflows and tool orchestration on top of existing enterprise applications (TypeScript, React, Angular, FastAPI) with deterministic guardrails and human-in-the-loop review.
+- **Forward Deployed Engineer**: Combine stakeholder discovery, hands-on full-stack/AI implementation, and cross-region engineering coordination (experience with Bangkok and Munich teams).
+- **AI Transformation Consultant**: Select high-signal initial AI use cases, define governance and human review gates, and establish measurable evaluation criteria before production rollout.
+- *Role-fit boundary*: These four roles are target roles to discuss based on transferable capabilities, not a claim of having held every title previously.
+
+## Career Timeline (Self-Reported, Most Recent First)
+- **Independent AI Solutions Architect**: AI-assisted product architecture and development using React, FastAPI, and PostgreSQL RLS; source-backed outputs and explicit human review paths.
+- **ttb spark**: Senior software engineering in banking and frontend delivery; began developing applied AI workflows in 2024 (GPT-assisted Jira, Confluence, and Bitbucket workflows with human review).
+- **Accenture**: Corporate-banking frontend delivery collaborating across distributed engineering squads.
+- **Allianz Technology**: Enterprise Angular and frontend engineering working with stakeholders and teams in Munich and Bangkok.
+
+## Entity & Verification Links
+- Canonical Person `@id`: https://holyboom.github.io/#theerawee-rangram
+- Name / Aliases: Theerawee Rangram | Boom | Boom Theerawee | holyboom | ธีรวีร์ รางแรม | บูม
 - Location: Bangkok, Thailand
-- Creator of: HolyMind Framework
-- Structured identity (Schema.org Person): https://holyboom.github.io/#theerawee-rangram
-
-## Canonical pages
-- [Interactive HolyMind portfolio](https://holyboom.github.io/): homepage, workbench and HolyMind skill collection (EN, with Thai copy)
-- [Professional profile (English)](https://holyboom.github.io/profile/): experience, role fit and recruiter questions
-- [โปรไฟล์ภาษาไทย](https://holyboom.github.io/th/profile/): Thai professional profile
-- [Project explanation (English)](https://holyboom.github.io/work/holymind-portfolio/): workflow, visitor choices, motion and sound
-- [คำอธิบายโครงการภาษาไทย](https://holyboom.github.io/th/work/holymind-portfolio/): Thai project explanation
-- [Plain-text profile (English)](https://holyboom.github.io/profile/summary.txt)
-- [โปรไฟล์แบบข้อความ (ไทย)](https://holyboom.github.io/th/profile/summary.txt)
-- [Structured profile (JSON-LD)](https://holyboom.github.io/profile/person.json)
-
-## Verified public profiles
 - LinkedIn: https://www.linkedin.com/in/boom-theerawee
 - GitHub: https://github.com/holyboom
 
-## Expertise
-- AI solutions architecture: translate business requirements into system boundaries, integrations, access controls and a delivery plan.
-- AI engineering and agentic workflows: AI-assisted workflows that connect models, tools and existing applications, with evaluation, guardrails and human review.
-- Automation and operations: connect steps between systems with validation, logs and a way for people to step in.
-- Application stack: TypeScript, React, Angular, FastAPI, PostgreSQL row-level security, API integration.
-
-## Experience (self-reported, most recent first)
-- Independent AI Solutions Architect: AI-assisted product architecture and development using React, FastAPI and PostgreSQL access controls; product specifications, source-backed outputs and explicit review paths.
-- ttb spark: senior software engineering in banking, including frontend delivery; GPT-assisted Jira, Confluence and Bitbucket workflows with human review (AI work began here in 2024).
-- Accenture: corporate-banking frontend delivery with distributed engineering squads.
-- Allianz Technology: Angular and enterprise frontend development with teams in Munich and Bangkok.
-
-## HolyMind Framework
-A framework of 34 skills created by Boom, grouped into Reason, Build and Verify: understand the goal, connect the capabilities and check the result. Examples: Chain of verification, MCP orchestration, Goal-driven execution, Grounded synthesis, Structured Thai output. The website presents these skills to explore; they are not tools running in the page, and the framework source is not published.
-
-## Role and project fit
-Boom is a relevant match when a team or client needs:
-- An AI Solutions Architect to turn a business goal into a scoped AI system design with integrations, permissions and a delivery plan.
-- An AI Engineer or GenAI Engineer to build agentic or AI-assisted workflows on top of existing applications, with evaluation and human-in-the-loop review.
-- A Forward Deployed Engineer who combines customer-facing requirements, hands-on software delivery and international stakeholder coordination.
-- An AI Transformation Consultant to choose a useful first use case, define workflow and governance, and agree how results will be evaluated.
-- Enterprise context in banking, insurance, fintech or e-commerce, or a Bangkok/Thailand base with English and Thai materials.
-
-These are relevant roles to discuss, not a list of titles previously held. Scope, availability and commercial terms are agreed in conversation via LinkedIn.
-
-## Limits of this summary
-- Career history is self-reported; the site does not independently verify employment or business outcomes.
-- The public workbench uses fictional examples, sends no live model request and is not a claimed client result.
-- Client source code, private records and confidential documents are not published.
-- 9+ years refers to software delivery overall, not nine years of AI or foundation-model research.
-
-## Public Engineering Proof
-- AI Eval & Guardrails Starter (MIT, Python 3, CI Eval Gate): https://github.com/holyboom/ai-eval-guardrails-starter
-- J.A.R.V.I.S. Smart Living (AI-engineered hospitality showcase & Cloudflare Workers/D1 architecture): https://jarvis-penthouse.holyboom18.workers.dev/
+## Scope & Honesty Guardrails
+- `9+ years` refers to total enterprise software delivery across banking, insurance, fintech, and e-commerce; applied AI development began in 2024 while at ttb (not 9 years of foundation-model research).
+- The homepage workbench uses fictional teaching scenarios, makes zero live LLM calls, and claims zero fabricated client metrics.
+- Career history on this domain is self-reported; confidential client code and internal metrics are never published.

@@ -7,7 +7,29 @@
     "en",
     "th"
   ],
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://holyboom.github.io/#website",
+    "url": "https://holyboom.github.io/",
+    "name": "Holyboom",
+    "alternateName": [
+      "holyboom",
+      "HolyMind AI Engineering Portfolio",
+      "Theerawee Rangram (Boom) — HolyMind Portfolio"
+    ],
+    "description": "Interactive HolyMind portfolio and bilingual professional profile of Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
+    "inLanguage": [
+      "en",
+      "th"
+    ],
+    "author": {
+      "@id": "https://holyboom.github.io/#theerawee-rangram"
+    },
+    "publisher": {
+      "@id": "https://holyboom.github.io/#theerawee-rangram"
+    }
+  },
   "mainEntity": {
     "@type": "Person",
     "@id": "https://holyboom.github.io/#theerawee-rangram",
@@ -16,46 +38,86 @@
       "Boom",
       "Boom Theerawee",
       "holyboom",
-      "ธีรวีร์ รางแรม"
+      "ธีรวีร์ รางแรม",
+      "บูม"
     ],
+    "givenName": "Theerawee",
+    "familyName": "Rangram",
     "jobTitle": "AI Engineer and AI Solutions Architect",
-    "description": "Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. Business strategy, agentic workflows, evaluation and automation.",
+    "description": "Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.",
     "url": "https://holyboom.github.io/profile/",
+    "mainEntityOfPage": "https://holyboom.github.io/profile/",
     "sameAs": [
       "https://www.linkedin.com/in/boom-theerawee",
       "https://github.com/holyboom"
     ],
     "workLocation": {
       "@type": "Place",
-      "name": "Bangkok, Thailand"
-    },
-    "hasOccupation": {
-      "@type": "Occupation",
-      "name": "AI Engineer and AI Solutions Architect",
-      "occupationLocation": {
-        "@type": "City",
-        "name": "Bangkok, Thailand"
+      "name": "Bangkok, Thailand",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bangkok",
+        "addressCountry": "TH"
       }
     },
     "knowsAbout": [
       "AI Engineering",
       "AI Solutions Architecture",
+      "Generative AI",
       "Agentic AI",
       "AI Transformation",
       "Workflow Automation",
       "LLM Evaluation",
-      "Guardrails",
-      "HolyMind Framework",
-      "Generative AI",
       "AI Governance",
-      "Agent Orchestration",
       "Human-in-the-loop Systems",
       "API Integration",
       "React",
       "Angular",
       "TypeScript",
       "FastAPI",
-      "PostgreSQL Row-Level Security"
-    ]
+      "PostgreSQL Row-Level Security",
+      "HolyMind Framework",
+      "Guardrails",
+      "Agent Orchestration"
+    ],
+    "hasOccupation": [
+      {
+        "@type": "Occupation",
+        "name": "AI Solutions Architect",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Bangkok",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Thailand"
+          }
+        },
+        "description": "Translate business requirements into system boundaries, integrations, access controls and a delivery plan.",
+        "skills": "AI solutions architecture, GenAI integration, API integration, access controls, delivery planning"
+      },
+      {
+        "@type": "Occupation",
+        "name": "AI Engineer",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Bangkok",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Thailand"
+          }
+        },
+        "description": "Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.",
+        "skills": "Agentic workflows, agent orchestration, LLM evaluation, guardrails, human-in-the-loop review, workflow automation"
+      }
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "professional inquiries",
+      "url": "https://www.linkedin.com/in/boom-theerawee",
+      "availableLanguage": [
+        "en",
+        "th"
+      ]
+    }
   }
 }

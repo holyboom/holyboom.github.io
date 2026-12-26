@@ -8,7 +8,7 @@ LI='https://www.linkedin.com/in/boom-theerawee'
 GITHUB='https://github.com/holyboom'
 PUBLIC_WORK=BASE+'/work/holymind-portfolio/'
 PUBLIC_WORK_TH=BASE+'/th/work/holymind-portfolio/'
-UPDATED='2026-12-25'
+UPDATED='2026-12-26'
 E=html.escape
 person={
  '@type':'Person','@id':BASE+'/#theerawee-rangram','name':'Theerawee Rangram',
@@ -107,18 +107,18 @@ data={
 }}
 for lang,d in data.items():
  url=BASE+'/'+d['path']+'/'
- schema={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile','url':url,'inLanguage':lang,'dateModified':UPDATED,'isPartOf':{'@type':'WebSite','@id':BASE+'/#website','name':'Theerawee Rangram (Boom) — HolyMind Portfolio','url':BASE+'/'},'mainEntity':person,'hasPart':{'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in d['questions']]}}
+ schema={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile','url':url,'name':d['title'],'inLanguage':lang,'dateModified':UPDATED,'isPartOf':{'@type':'WebSite','@id':BASE+'/#website','name':'Theerawee Rangram (Boom) — HolyMind Portfolio','url':BASE+'/'},'breadcrumb':{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Holyboom','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'โปรไฟล์วิชาชีพ' if lang=='th' else 'Professional Profile','item':url}]},'mainEntity':person,'about':[{'@type':'CreativeWork','@id':PUBLIC_WORK+'#project','name':'HolyMind interactive portfolio','url':BASE+'/','creator':{'@id':BASE+'/#theerawee-rangram'}},{'@type':'SoftwareSourceCode','@id':'https://github.com/holyboom/ai-eval-guardrails-starter#software','name':'ai-eval-guardrails-starter','codeRepository':'https://github.com/holyboom/ai-eval-guardrails-starter','url':'https://github.com/holyboom/ai-eval-guardrails-starter','license':'https://opensource.org/licenses/MIT','programmingLanguage':'Python','author':{'@id':BASE+'/#theerawee-rangram'}}],'hasPart':{'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in d['questions']]}}
  fits=''.join('<div class="fit-row"><h3>'+E(k)+'</h3><p>'+E(v)+'</p></div>' for k,v in d['fits'])
  jobs=''.join('<div class="career-row"><h3>'+E(k)+'</h3><p>'+E(v)+'</p></div>' for k,v in d['jobs'])
  links=''.join('<li><a href="'+E(u,quote=True)+'">'+E(t)+' <span aria-hidden="true">↗</span></a></li>' for t,u in d['proofs'])
  faqs=''.join('<details><summary>'+E(q)+'</summary><p>'+E(a)+'</p></details>' for q,a in d['questions'])
- schema_json=json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')
+ schema_json=json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',chr(92)+'u003c')
  page=f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(d['title'])}</title><meta name="description" content="{E(d['description'],quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#100b1b">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{BASE}/profile/"><link rel="alternate" hreflang="th" href="{BASE}/th/profile/"><link rel="alternate" hreflang="x-default" href="{BASE}/profile/">
 <meta property="og:type" content="profile"><meta property="og:site_name" content="Theerawee Rangram (Boom) — HolyMind Portfolio"><meta property="og:locale" content="{'th_TH' if lang=='th' else 'en_US'}"><meta property="og:locale:alternate" content="{'en_US' if lang=='th' else 'th_TH'}"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(d['title'],quote=True)}"><meta property="og:description" content="{E(d['description'],quote=True)}"><meta property="og:image" content="{BASE}/assets/readme/cover-desktop-dark.png"><meta property="og:image:width" content="1400"><meta property="og:image:height" content="700"><meta property="og:image:alt" content="Theerawee Rangram (Boom) — HolyMind AI Engineering Portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(d['title'],quote=True)}"><meta name="twitter:description" content="{E(d['description'],quote=True)}"><meta name="twitter:image" content="{BASE}/assets/readme/cover-desktop-dark.png"><meta name="twitter:image:alt" content="Theerawee Rangram (Boom) — HolyMind AI Engineering Portfolio">
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/profile/profile.css"><link rel="alternate" type="text/plain" href="/profile/summary.txt" title="Professional profile in plain text"><link rel="alternate" type="text/plain" href="/th/profile/summary.txt" title="โปรไฟล์แบบข้อความภาษาไทย"><link rel="alternate" type="text/plain" href="{BASE}/llms.txt" title="LLMs Summary">
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/profile/profile.css"><link rel="alternate" type="text/plain" href="/profile/summary.txt" title="Professional profile in plain text"><link rel="alternate" type="text/plain" href="/th/profile/summary.txt" title="โปรไฟล์แบบข้อความภาษาไทย"><link rel="alternate" type="text/plain" href="{BASE}/llms.txt" title="LLMs Summary"><link rel="alternate" type="text/plain" href="{BASE}/llms-full.txt" title="LLMs Full Corpus">
 <script type="application/ld+json">{schema_json}</script>
 </head><body><a class="skip" href="#profile">{'ข้ามไปที่โปรไฟล์' if lang=='th' else 'Skip to profile'}</a>
 <header><a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a><nav aria-label="{'เปลี่ยนภาษา' if lang=='th' else 'Language'}"><span aria-current="page">{'ไทย' if lang=='th' else 'English'}</span><a href="{d['other']}" lang="{'en' if lang=='th' else 'th'}">{d['languageLabel']}</a></nav></header>
