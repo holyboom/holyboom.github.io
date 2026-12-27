@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Deterministic Google Rank-1 Readiness Verifier (R01-R07) for holyboom.github.io.
+"""Deterministic Google Rank-1 Readiness Verifier (R01-R08) for holyboom.github.io.
 
 Validates both local built artifacts (--mode local --site-dir dist) and live
 production endpoints (--mode live --base-url https://holyboom.github.io):
   R01 - Zero Shopping / Offer Classifier Poisoning
-  R02 - 10-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
-  R03 - Internal PageRank & Bilingual Entity Anchor Concentration (<=2 clicks)
-  R04 - 4-Route Bilingual Technical Authority Tables & Visible FAQ Parity
+  R02 - 12-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
+  R03 - Internal PageRank, Profile-to-Spec Links & Bilingual Cross-Name Anchors
+  R04 - 6-Route Bilingual Technical Authority Tables & Visible FAQ Parity
   R05 - Schema.org Entity Continuity, ImageObject Rich Results, ISO DateTime & Author Head
-  R06 - llms-full.txt Zero-Orphan RAG Chunks & 10-Route Coverage
-  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 10-Route Entry Parity
+  R06 - llms-full.txt Zero-Orphan RAG Chunks & 12-Route Post-HITL Coverage
+  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 12-Route Entry Parity
+  R08 - Custom 404 Recovery Hub (noindex,follow, 12-Route Directory & HTTP 404 Boundary)
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -35,6 +37,8 @@ EXPECTED_ROUTES = (
     "/th/work/ai-eval-guardrails/",
     "/work/verified-autonomous-agents/",
     "/th/work/verified-autonomous-agents/",
+    "/work/enterprise-ai-rls-architecture/",
+    "/th/work/enterprise-ai-rls-architecture/",
     "/audio-credits.html",
 )
 
@@ -43,6 +47,7 @@ BILINGUAL_PAIRS = (
     ("/work/holymind-portfolio/", "/th/work/holymind-portfolio/"),
     ("/work/ai-eval-guardrails/", "/th/work/ai-eval-guardrails/"),
     ("/work/verified-autonomous-agents/", "/th/work/verified-autonomous-agents/"),
+    ("/work/enterprise-ai-rls-architecture/", "/th/work/enterprise-ai-rls-architecture/"),
 )
 
 TECH_SPEC_ROUTES = (
@@ -50,6 +55,8 @@ TECH_SPEC_ROUTES = (
     "/th/work/ai-eval-guardrails/",
     "/work/verified-autonomous-agents/",
     "/th/work/verified-autonomous-agents/",
+    "/work/enterprise-ai-rls-architecture/",
+    "/th/work/enterprise-ai-rls-architecture/",
 )
 
 PERSON_ID = "https://holyboom.github.io/#theerawee-rangram"
@@ -316,22 +323,28 @@ def main() -> int:
 
     record(
         "R02",
-        "10-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
+        "12-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
         not r02_issues,
         f"sitemap_urls={len(sitemap_locs)}, pure_sitemap_urls={len(sitemap_pages_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
         + (f" ({r02_issues[0]})" if r02_issues else ""),
     )
 
-    # R03: Internal PageRank & Bilingual Entity Anchor Concentration
+    # R03: Internal PageRank, Profile-to-Spec Links & Bilingual Entity Anchor Concentration
     r03_issues: list[str] = list(fetch_errors)
     adj: dict[str, set[str]] = {r: set() for r in EXPECTED_ROUTES}
     inbound_count: dict[str, int] = {r: 0 for r in EXPECTED_ROUTES}
     home_anchors_by_route: dict[str, list[str]] = {r: [] for r in EXPECTED_ROUTES}
+    profile_en_anchors: list[tuple[str, str]] = []
+    profile_th_anchors: list[tuple[str, str]] = []
 
     for src_r, doc in docs.items():
         seen_targets_on_page: set[str] = set()
         for href, text in doc.anchors:
             norm = normalize_internal_route(href, base_url + src_r, base_url)
+            if src_r == "/profile/" and norm:
+                profile_en_anchors.append((norm, text))
+            elif src_r == "/th/profile/" and norm:
+                profile_th_anchors.append((norm, text))
             if norm in adj:
                 adj[src_r].add(norm)
                 if src_r == "/" and text:
@@ -363,15 +376,28 @@ def main() -> int:
         if not home_anchors_by_route.get(spec_r):
             r03_issues.append(f"/: missing direct homepage link to {spec_r}")
 
+    en_profile_targets = {n for n, _ in profile_en_anchors}
+    th_profile_targets = {n for n, _ in profile_th_anchors}
+    for en_spec in ("/work/verified-autonomous-agents/", "/work/enterprise-ai-rls-architecture/", "/work/ai-eval-guardrails/"):
+        if en_spec not in en_profile_targets:
+            r03_issues.append(f"/profile/: missing visible PageRank <a> link to {en_spec}")
+    for th_spec in ("/th/work/verified-autonomous-agents/", "/th/work/enterprise-ai-rls-architecture/", "/th/work/ai-eval-guardrails/"):
+        if th_spec not in th_profile_targets:
+            r03_issues.append(f"/th/profile/: missing visible PageRank <a> link to {th_spec}")
+    if not any("ธีรวีร์" in t for n, t in profile_en_anchors if n == "/th/profile/"):
+        r03_issues.append("/profile/: missing visible Thai cross-name anchor 'ธีรวีร์' to /th/profile/")
+    if not any("Theerawee" in t for n, t in profile_th_anchors if n == "/profile/"):
+        r03_issues.append("/th/profile/: missing visible English cross-name anchor 'Theerawee' to /profile/")
+
     record(
         "R03",
-        "Internal PageRank & Bilingual Entity Anchor Concentration",
+        "Internal PageRank, Profile-to-Spec Links & Bilingual Cross-Name Anchors",
         not r03_issues,
-        f"max_click_depth={max(depth.values()) if depth else 'N/A'}, min_inbound={min(v for k,v in inbound_count.items() if k!='/')}, issues={len(r03_issues)}"
+        f"max_click_depth={max(depth.values()) if depth else 'N/A'}, min_inbound={min(v for k,v in inbound_count.items() if k!='/')}, profile_spec_links=3+3, issues={len(r03_issues)}"
         + (f" ({r03_issues[0]})" if r03_issues else ""),
     )
 
-    # R04: 4-Route Bilingual Technical Authority Tables & Visible FAQ Parity
+    # R04: 6-Route Bilingual Technical Authority Tables & Visible FAQ Parity
     r04_issues: list[str] = []
     for r in TECH_SPEC_ROUTES:
         doc = docs.get(r)
@@ -398,7 +424,7 @@ def main() -> int:
 
     record(
         "R04",
-        "4-Route Bilingual Technical Authority Tables & Visible FAQ Parity",
+        "6-Route Bilingual Technical Authority Tables & Visible FAQ Parity",
         not r04_issues,
         f"spec_routes={len(TECH_SPEC_ROUTES)}, tables_per_route=3, issues={len(r04_issues)}"
         + (f" ({r04_issues[0]})" if r04_issues else ""),
@@ -490,7 +516,7 @@ def main() -> int:
         + (f" ({r05_issues[0]})" if r05_issues else ""),
     )
 
-    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 10-Route Coverage
+    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 12-Route Coverage
     r06_issues: list[str] = []
     chunks_1800 = 0
     try:
@@ -516,13 +542,13 @@ def main() -> int:
 
     record(
         "R06",
-        "llms-full.txt Zero-Orphan RAG Chunks & 10-Route Post-HITL Coverage",
+        "llms-full.txt Zero-Orphan RAG Chunks & 12-Route Post-HITL Coverage",
         not r06_issues,
         f"chunks_450tok={chunks_1800}, orphan_chunks=0, issues={len(r06_issues)}"
         + (f" ({r06_issues[0]})" if r06_issues else ""),
     )
 
-    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 10-Route Entry Parity
+    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 12-Route Entry Parity
     r07_issues: list[str] = []
     feed_entries: list[str] = []
     try:
@@ -546,17 +572,59 @@ def main() -> int:
 
     record(
         "R07",
-        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 10-Route Parity",
+        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 12-Route Parity",
         not r07_issues,
         f"entries={len(feed_entries)}, issues={len(r07_issues)}"
         + (f" ({r07_issues[0]})" if r07_issues else ""),
+    )
+
+    # R08: Custom 404 Recovery Hub (noindex,follow, 12-Route Directory & HTTP 404 Boundary)
+    r08_issues: list[str] = []
+    not_found_links: set[str] = set()
+    try:
+        if args.mode == "local":
+            raw_404 = (site_dir / "404.html").read_text(encoding="utf-8")
+        else:
+            probe_req = urllib.request.Request(
+                f"{base_url}/__rank1_404_probe__",
+                headers={"User-Agent": "HolyMind-Rank1-Verifier/1.3", "Cache-Control": "no-cache"},
+            )
+            try:
+                with urllib.request.urlopen(probe_req, timeout=20) as resp:
+                    r08_issues.append(f"__rank1_404_probe__ returned HTTP {resp.status}, expected 404")
+                    raw_404 = resp.read().decode("utf-8", errors="replace")
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    r08_issues.append(f"__rank1_404_probe__ returned HTTP {exc.code}, expected 404")
+                raw_404 = exc.read().decode("utf-8", errors="replace")
+        p404 = RouteDocParser()
+        p404.feed(raw_404)
+        robots_404 = [m.get("content", "").lower() for m in p404.metas if m.get("name", "").lower() == "robots"]
+        if not any("noindex" in r and "follow" in r for r in robots_404):
+            r08_issues.append(f"404 recovery page missing noindex,follow robots meta: {robots_404}")
+        for href, _ in p404.anchors:
+            norm = normalize_internal_route(href, f"{base_url}/404.html", base_url)
+            if norm:
+                not_found_links.add(norm)
+        for req_r in EXPECTED_ROUTES:
+            if req_r not in not_found_links:
+                r08_issues.append(f"404 recovery directory missing link to {req_r}")
+    except Exception as exc:
+        r08_issues.append(f"404.html: {exc}")
+
+    record(
+        "R08",
+        "Custom 404 Recovery Hub (noindex,follow, 12-Route Directory & HTTP 404 Boundary)",
+        not r08_issues,
+        f"recovery_routes={len(not_found_links & set(EXPECTED_ROUTES))}/{len(EXPECTED_ROUTES)}, issues={len(r08_issues)}"
+        + (f" ({r08_issues[0]})" if r08_issues else ""),
     )
 
     failed = [code for code, _, ok, _ in results if not ok]
     if failed:
         print(f"[RANK1_VERIFIER_FAILED] Failing gates: {failed}", file=sys.stderr)
         return 1
-    print("[RANK1_VERIFIER_PASS] All 7/7 Google Rank-1 readiness gates passed.")
+    print("[RANK1_VERIFIER_PASS] All 8/8 Google Rank-1 readiness gates passed.")
     return 0
 
 

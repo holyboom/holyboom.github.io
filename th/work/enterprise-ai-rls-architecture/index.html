@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>สถาปัตยกรรม AI องค์กรด้วย PostgreSQL RLS | ธีรวีร์ รางแรม</title>
+  <meta name="description" content="แนวทางออกแบบระบบ AI ระดับองค์กรโดย ธีรวีร์ รางแรม (Boom): คุมสิทธิ์ข้อมูล Multi-tenant RAG และ Agentic AI ด้วย PostgreSQL RLS และ FastAPI">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#100b1b"><meta name="author" content="Theerawee Rangram (Boom · ธีรวีร์ รางแรม)">
+  <link rel="canonical" href="https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/"><link rel="author" href="https://holyboom.github.io/profile/">
+  <link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/enterprise-ai-rls-architecture/">
+  <link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/">
+  <link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/enterprise-ai-rls-architecture/">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" href="https://holyboom.github.io/feed.xml" title="Theerawee Rangram (Boom) — Engineering &amp; Architecture Feed">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms.txt" title="LLMs Summary">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms-full.txt" title="LLMs Full Corpus">
+  <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/profile/profile.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Holyboom">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/">
+  <meta property="og:title" content="สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI Capability Scopes">
+  <meta property="og:description" content="แบบพิมพ์เขียว AI Solutions Architecture สำหรับธุรกิจที่มีการกำกับดูแลโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: บังคับใช้ PostgreSQL FORCE RLS คู่กับ SET LOCAL ใน FastAPI และด่านคัดกรอง PDPA">
+  <meta property="og:image" content="https://holyboom.github.io/assets/og/enterprise-ai-rls-th.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="แผนภาพสถาปัตยกรรม PostgreSQL Row-Level Security (RLS) และ FastAPI Capability Scopes สำหรับระบบ AI องค์กร โดย ธีรวีร์ รางแรม (Boom)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI Capability Scopes">
+  <meta name="twitter:description" content="แบบพิมพ์เขียว AI Solutions Architecture สำหรับธุรกิจที่มีการกำกับดูแลโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: บังคับใช้ PostgreSQL FORCE RLS คู่กับ SET LOCAL ใน FastAPI และด่านคัดกรอง PDPA">
+  <meta name="twitter:image" content="https://holyboom.github.io/assets/og/enterprise-ai-rls-th.png">
+  <meta name="twitter:image:alt" content="แผนภาพสถาปัตยกรรม PostgreSQL Row-Level Security (RLS) และ FastAPI Capability Scopes สำหรับระบบ AI องค์กร โดย ธีรวีร์ รางแรม (Boom)">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://holyboom.github.io/#theerawee-rangram","name":"Theerawee Rangram","alternateName":["Boom","Boom Theerawee","holyboom","ธีรวีร์ รางแรม","บูม"],"givenName":"Theerawee","familyName":"Rangram","jobTitle":"AI Engineer and AI Solutions Architect","description":"Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.","url":"https://holyboom.github.io/profile/","mainEntityOfPage":"https://holyboom.github.io/profile/","image":{"@type":"ImageObject","@id":"https://holyboom.github.io/#person-image","url":"https://holyboom.github.io/assets/readme/cover-desktop-dark.png","contentUrl":"https://holyboom.github.io/assets/readme/cover-desktop-dark.png","width":1400,"height":700,"caption":"Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"},"sameAs":["https://www.linkedin.com/in/boom-theerawee","https://github.com/holyboom","https://dev.to/holyboom_81"],"workLocation":{"@type":"Place","name":"Bangkok, Thailand","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["AI Engineering","AI Solutions Architecture","Generative AI","Agentic AI","AI Transformation","Workflow Automation","LLM Evaluation","AI Governance","Deterministic Verification Harnesses","API Integration","React","Angular","TypeScript","FastAPI","PostgreSQL Row-Level Security","HolyMind Framework","Policy-as-Code Hard Gates","Multi-Agent Orchestration","Verified Autonomous Agents"],"hasOccupation":[{"@type":"Occupation","name":"AI Solutions Architect","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Translate business requirements into system boundaries, integrations, access controls and a delivery plan.","skills":"AI solutions architecture, GenAI integration, API integration, capability-scoped access controls, delivery planning"},{"@type":"Occupation","name":"AI Engineer","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.","skills":"Autonomous agentic workflows, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, policy-as-code hard gates, workflow automation"}],"contactPoint":{"@type":"ContactPoint","contactType":"professional inquiries","url":"https://www.linkedin.com/in/boom-theerawee","availableLanguage":["en","th"]}},{"@type":"WebSite","@id":"https://holyboom.github.io/#website","url":"https://holyboom.github.io/","name":"Holyboom","alternateName":["holyboom","HolyMind AI Engineering Portfolio","Theerawee Rangram (Boom) — HolyMind Portfolio"],"description":"Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.","inLanguage":["en","th"],"author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"ImageObject","@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#primary-image","url":"https://holyboom.github.io/assets/og/enterprise-ai-rls-th.png","contentUrl":"https://holyboom.github.io/assets/og/enterprise-ai-rls-th.png","width":1200,"height":630,"caption":"แผนภาพสถาปัตยกรรม PostgreSQL Row-Level Security (RLS) และ FastAPI Capability Scopes สำหรับระบบ AI องค์กร โดย ธีรวีร์ รางแรม (Boom)"},{"@type":"WebPage","@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#page","url":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/","name":"สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI","description":"แนวทางออกแบบ AI Solutions Architecture สำหรับองค์กรที่มีการกำกับดูแลโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: บังคับการแยกข้อมูล Multi-tenant RAG และ Agentic AI ในระดับเคอร์เนลฐานข้อมูลด้วย PostgreSQL FORCE RLS คู่กับ SET LOCAL ใน FastAPI และด่านคัดกรอง PDPA","inLanguage":"th","dateModified":"2026-12-27T13:10:00+07:00","primaryImageOfPage":{"@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#primary-image"},"isPartOf":{"@id":"https://holyboom.github.io/#website"},"breadcrumb":{"@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#breadcrumb"},"mainEntity":{"@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#article"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"},"hasPart":{"@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#faq-schema"}},{"@type":"TechArticle","@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#article","headline":"สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI","description":"แนวทางออกแบบ AI Solutions Architecture สำหรับองค์กรที่มีการกำกับดูแลโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: บังคับการแยกข้อมูล Multi-tenant RAG และ Agentic AI ในระดับเคอร์เนลฐานข้อมูลด้วย PostgreSQL FORCE RLS คู่กับ SET LOCAL ใน FastAPI และด่านคัดกรอง PDPA","url":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/","inLanguage":"th","datePublished":"2026-12-27T13:10:00+07:00","dateModified":"2026-12-27T13:10:00+07:00","image":{"@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#primary-image"},"proficiencyLevel":"Expert","dependencies":"PostgreSQL 15+ FORCE ROW LEVEL SECURITY, FastAPI AsyncSession, SQLAlchemy 2.0, Python 3.9+","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"about":["PostgreSQL Row-Level Security","Multi-tenant RAG data isolation","FastAPI transaction-scoped capability tokens","Thai PDPA defense-in-depth guardrails"],"mentions":[{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"}]},{"@type":"BreadcrumbList","@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Holyboom","item":"https://holyboom.github.io/"},{"@type":"ListItem","position":2,"name":"ธีรวีร์ รางแรม","item":"https://holyboom.github.io/th/profile/"},{"@type":"ListItem","position":3,"name":"สถาปัตยกรรม PostgreSQL RLS สำหรับ AI","item":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/"}]},{"@type":"SoftwareSourceCode","@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software","name":"ai-eval-guardrails-starter","version":"0.1.0","description":"Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI.","codeRepository":"https://github.com/holyboom/ai-eval-guardrails-starter","url":"https://holyboom.github.io/work/ai-eval-guardrails/","downloadUrl":"https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","runtimePlatform":"Python 3.9+ (zero third-party dependencies)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"FAQPage","@id":"https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/#faq-schema","inLanguage":"th","mainEntity":[{"@type":"Question","name":"ทำไมการใช้ PostgreSQL FORCE ROW LEVEL SECURITY จึงปลอดภัยกว่าการใส่ WHERE filter ใน ORM สำหรับระบบ RAG?","acceptedAnswer":{"@type":"Answer","text":"การกรองใน ORM อาศัยความระมัดระวังของนักพัฒนาและทุกฟังก์ชัน Tool ที่ต้องไม่ลืมเติมเงื่อนไข WHERE tenant_id = ? ในทุกการ Join และ Vector Search แต่ PostgreSQL FORCE ROW LEVEL SECURITY ร่วมกับ Role แบบ NOBYPASSRLS บังคับการแยกข้อมูลในระดับเคอร์เนลของฐานข้อมูลโดยตรง ต่อให้โมเดลถูกทำ Prompt Injection ส่งรหัสเอกสารอื่นเข้ามาก็ดึงข้อมูลไม่ได้"}},{"@type":"Question","name":"ป้องกันปัญหาสิทธิ์รั่วไหลข้ามคำขอเมื่อใช้ Async Connection Pool ใน FastAPI อย่างไร?","acceptedAnswer":{"@type":"Answer","text":"ห้ามใช้คำสั่ง SET ระดับ Session บน Connection Pool เด็ดขาด แต่ให้ผูกข้อมูลสิทธิ์ภายในบล็อก Transaction เท่านั้นด้วย set_config('app.tenant_id', value, true) (เทียบเท่า SET LOCAL) ซึ่ง PostgreSQL จะล้างค่าทิ้งอัตโนมัติทันทีที่ Transaction จบลงหรือเกิด Rollback"}},{"@type":"Question","name":"เมื่อมี PostgreSQL RLS แล้ว ยังจำเป็นต้องมีด่านคัดกรองข้อมูลส่วนบุคคลตาม PDPA ขาออกอีกหรือไม่?","acceptedAnswer":{"@type":"Answer","text":"จำเป็นอย่างยิ่งเพราะทำหน้าที่คนละชั้นกัน (Defense-in-Depth) PostgreSQL RLS ป้องกันไม่ให้ดึงเอกสารข้ามหน่วยงานหรือเกินระดับชั้นความลับ ส่วนด่านขาออกอย่าง ThaiPDPARedactor และ TruthfulnessGuard ช่วยปิดบังเลขบัตรประชาชน เบอร์โทรศัพท์ หรืออีเมลที่อาจปะปนอยู่ในเอกสารที่มีสิทธิ์อ่าน ก่อนส่งออกไปยังผู้ใช้หรือบันทึกลงระบบ Log"}}]}]}</script>
+  <style>
+    body,h1,h2,h3{font-size-adjust:from-font}
+    .breadcrumb ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+    .breadcrumb ol li{display:inline-flex;align-items:center}
+    .breadcrumb ol li+li::before{content:"/" / "";margin-inline-end:8px;color:var(--muted)}
+    .breadcrumb a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline}
+    .arch-figure{margin:28px 0 0;border:1px solid var(--line);background:#150f20;padding:12px}
+    .arch-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+    .arch-figure figcaption{padding:12px 8px 4px;font-size:14px;line-height:1.65;color:var(--muted)}
+    .table-wrapper{margin-top:24px;overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);background:#171022}
+    .table-wrapper:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.7}
+    .spec-table caption{text-align:left;padding:16px 20px;font:600 15px/1.55 Sora,DM,"Leelawadee UI",Tahoma,sans-serif;color:var(--cyan);border-bottom:1px solid var(--line);background:#1d142b}
+    .spec-table th,.spec-table td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+    .spec-table thead{position:sticky;inset-block-start:0;z-index:1}
+    .spec-table thead th{background:#1d142b;color:var(--ink);font:600 13px/1.45 Sora,DM,"Leelawadee UI",Tahoma,sans-serif;letter-spacing:.02em}
+    .spec-table tbody th{color:var(--accent);font-weight:600;background:#171022}
+    .spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#211730;color:#e7d6ff;padding:2px 6px;border-radius:4px}
+    pre.code-block{margin:22px 0 0;padding:18px 20px;background:#160f21;border:1px solid var(--line);overflow-x:auto;font-size:14px;line-height:1.65}
+    pre.code-block:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    pre.code-block code{background:none;padding:0;color:var(--ink)}
+    @container (width < 600px){
+      .spec-table,.spec-table tbody,.spec-table tr,.spec-table th,.spec-table td{display:block}
+      .spec-table thead{display:none}
+      .spec-table tbody tr{border-bottom:1px solid var(--line);padding:12px 16px}
+      .spec-table tbody tr:last-child{border-bottom:0}
+      .spec-table tbody th,.spec-table tbody td{padding:6px 0;border-bottom:0}
+      .spec-table tbody td::before{content:attr(data-label) ": ";font-weight:600;color:var(--cyan)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#rls-spec">ข้ามไปยังรายละเอียดสถาปัตยกรรมขอบเขตข้อมูล AI</a>
+  <header>
+    <a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a>
+    <nav aria-label="โปรไฟล์และเปลี่ยนภาษา"><a href="/th/profile/">รู้จัก Boom</a><span aria-current="page">ไทย</span><a href="/work/enterprise-ai-rls-architecture/" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main id="rls-spec">
+    <section class="intro">
+      <div>
+        <nav class="breadcrumb" aria-label="เส้นทางนำทาง"><ol><li><a href="/">Holyboom</a></li><li><a href="/th/profile/">ธีรวีร์ รางแรม</a></li><li><a href="/th/work/enterprise-ai-rls-architecture/" aria-current="page">สถาปัตยกรรม PostgreSQL RLS สำหรับ AI</a></li></ol></nav>
+        <p class="place">สถาปัตยกรรมโซลูชัน AI ระดับองค์กร · กรุงเทพฯ ประเทศไทย</p>
+        <h1>สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI</h1>
+        <p class="alias">โดย <a href="/th/profile/">ธีรวีร์ รางแรม (Theerawee Rangram · Boom)</a> · AI Engineer &amp; AI Solutions Architect</p>
+        <p class="lead">คำสั่งใน System Prompt ไม่ใช่ระบบรักษาความปลอดภัย ระบบ Multi-tenant RAG และ Agentic AI ต้องบังคับขอบเขตสิทธิ์ตั้งแต่ระดับเคอร์เนลของฐานข้อมูลด้วย PostgreSQL RLS คู่กับ Transaction-local Capability Scopes</p>
+        <p>ในธุรกิจธนาคาร ประกันภัย ฟินเทค และองค์กรที่มีการกำกับดูแลเข้มงวด ความผิดพลาดทางสถาปัตยกรรมที่อันตรายที่สุดของการทำระบบ GenAI คือการหวังพึ่ง System Prompt หรือการเติม <code>WHERE tenant_id = ?</code> ในโค้ดแอปพลิเคชันเพียงอย่างเดียว เพียงเกิด Prompt Injection ในพารามิเตอร์ของ Tool หรือลืมกรองสิทธิ์ในคิวรีค้นหา Vector ครั้งเดียว ข้อมูลข้ามหน่วยงานหรือข้อมูลส่วนบุคคลก็อาจรั่วไหลเข้าสู่บริบทของโมเดลได้ทันที แนวทางของ HolyMind จึงดันการตรวจสิทธิ์ลงไปบังคับในระดับเคอร์เนลด้วย <code>FORCE ROW LEVEL SECURITY</code> ของ PostgreSQL ผูกกับสิทธิ์เฉพาะ Transaction ใน FastAPI และพิสูจน์ด้วยชุดทดสอบจำลองการโจมตี (Counter-Trials)</p>
+        <div class="actions">
+          <a class="primary" href="/th/work/verified-autonomous-agents/">อ่านสถาปัตยกรรม Autonomous Agents (`E0–E3`) <span aria-hidden="true">↗</span></a>
+          <a href="/th/work/ai-eval-guardrails/">ดูระบบคัดกรอง PDPA &amp; ประเมิน LLM ด้วย Python</a>
+        </div>
+      </div>
+      <aside><img src="/assets/brain-480.webp" width="480" height="480" fetchpriority="high" alt="สัญลักษณ์โครงข่าย HolyMind แสดงการจำกัดขอบเขตสิทธิ์ข้อมูลระดับฐานข้อมูล"><p>ผูกสิทธิ์เฉพาะ Transaction<br>บังคับ PostgreSQL FORCE RLS<br>ปิดช่องโหว่ข้อมูลรั่วข้ามสิทธิ์</p></aside>
+    </section>
+
+    <section id="threat-model" aria-labelledby="threat-heading">
+      <h2 id="threat-heading">1. ทำไมการกรองสิทธิ์แค่ใน Prompt หรือ ORM จึงเสี่ยงในระบบ Agentic RAG</h2>
+      <p>ต่างจากหน้าจอระบบ CRUD ทั่วไปที่มีเส้นทางคิวรีตายตัว ระบบผู้ช่วย GenAI และ Multi-Agent สามารถประกอบ Tool Call ค้นหาทั้งข้อมูลตารางและ Vector Search แบบไดนามิก การย้ายนโยบายสิทธิ์ลงไปอยู่ที่ PostgreSQL RLS ทำให้ทุกคำสั่ง SQL และทุกการ <code>JOIN</code> อยู่ภายใต้สิทธิ์จริงของผู้เรียกเสมอโดยไม่ต้องพึ่งความแม่นยำของโมเดล</p>
+      <figure class="arch-figure">
+        <img src="/assets/og/enterprise-ai-rls-th.png" width="1200" height="630" loading="lazy" alt="แผนภาพสถาปัตยกรรม 3 ชั้น: 01 FastAPI Capability Scope ผูกสิทธิ์ด้วย SET LOCAL, 02 PostgreSQL FORCE RLS ด้วย Role แบบ NOBYPASSRLS บนข้อมูลตารางและ Vector, 03 ด่านคัดกรอง PDPA และตรวจหลักฐานขาออก">
+        <figcaption>ภาพที่ 1: สถาปัตยกรรมป้องกันหลายชั้น (Defense-in-Depth) — FastAPI ผูกข้อมูลสิทธิ์ที่ผ่านการยืนยันตัวตนเข้ากับ Transaction ด้วย <code>SET LOCAL</code>, PostgreSQL บังคับใช้ <code>FORCE ROW LEVEL SECURITY</code> ทุกแถว และ Python Guardrails คัดกรองข้อมูล PDPA ก่อนส่งออก</figcaption>
+      </figure>
+      <div tabindex="0" role="region" aria-labelledby="threat-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="threat-caption">เปรียบเทียบจุดอ่อนด้านความปลอดภัย: การกรองระดับแอปพลิเคชัน เทียบกับ PostgreSQL FORCE RLS</caption>
+          <thead>
+            <tr>
+              <th scope="col">ช่องโหว่ที่พบบ่อย</th>
+              <th scope="col">กรองเฉพาะใน Prompt / ORM</th>
+              <th scope="col">PostgreSQL <code>FORCE RLS</code> + <code>SET LOCAL</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Prompt Injection ผ่านพารามิเตอร์ Tool</th>
+              <td data-label="กรองใน Prompt/ORM">โมเดลถูกหลอกให้ส่งรหัสลูกค้าหรือเอกสารของหน่วยงานอื่น ทำให้ดึงข้อมูลข้ามสิทธิ์ออกมาได้</td>
+              <td data-label="PostgreSQL RLS">ฐานข้อมูลตรวจค่า <code>current_setting('app.tenant_id', true)</code> จาก JWT Middleware โดยตรง แถวที่ไม่มีสิทธิ์จะไม่ถูกมองเห็น (`0` แถว)</td>
+            </tr>
+            <tr>
+              <th scope="row">การค้นหา Hybrid RAG &amp; Vector Join</th>
+              <td data-label="กรองใน Prompt/ORM">ฟังก์ชันค้นหาความคล้ายของ Vector ลืมกรองตารางสิทธิ์เอกสารย่อย ทำให้ข้อความลับหลุดเข้าบริบทโมเดล</td>
+              <td data-label="PostgreSQL RLS">นโยบาย <code>USING</code> บังคับครอบคลุมทั้งตารางเอกสารหลักและตาราง Chunk/Embedding ก่อนที่ข้อความใดจะถูกส่งออกจากฐานข้อมูล</td>
+            </tr>
+            <tr>
+              <th scope="row">การใช้ Connection Pool ร่วมกันในระบบ Async</th>
+              <td data-label="กรองใน Prompt/ORM">คำสั่ง <code>SET</code> ระดับ Session ตกค้างอยู่ใน Connection Pool เมื่อเกิด Error ทำให้คำขอถัดไปเห็นสิทธิ์ค้างของคนก่อนหน้า</td>
+              <td data-label="PostgreSQL RLS">ใช้ <code>set_config(..., true)</code> (เทียบเท่า <code>SET LOCAL</code>) ภายในบล็อก Transaction ซึ่งถูกล้างค่าทิ้งอัตโนมัติทันทีที่ Commit หรือ Rollback</td>
+            </tr>
+            <tr>
+              <th scope="row">แอปพลิเคชันต่อฐานข้อมูลด้วย Role เจ้าของตาราง</th>
+              <td data-label="กรองใน Prompt/ORM">รันแอปด้วย User เดียวกับที่ใช้รัน Migration ซึ่งข้ามกฎ RLS มาตรฐานโดยไม่รู้ตัว</td>
+              <td data-label="PostgreSQL RLS">แยก Runtime Role เฉพาะที่ระบุ <code>NOBYPASSRLS</code> คู่กับคำสั่ง <code>FORCE ROW LEVEL SECURITY</code> บนทุกตารางสำคัญ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reference-implementation" aria-labelledby="impl-heading">
+      <h2 id="impl-heading">2. แบบพิมพ์เขียวอ้างอิง: PostgreSQL <code>FORCE RLS</code> คู่กับ FastAPI Transaction Context</h2>
+      <p>โค้ดต้นแบบด้านล่างแยกสิทธิ์ผู้ใช้สำหรับรันแอป (`app_ai_runtime` แบบ `NOBYPASSRLS`) ออกจากผู้ดูแลระบบ ออกแบบนโยบายแบบ Fail-Closed (หากไม่ได้ตั้งค่าตัวแปรสิทธิ์จะได้ผลลัพธ์ `0` แถวเสมอโดยไม่เกิด Cast Error) และจำกัดอายุสิทธิ์ไว้เฉพาะใน Transaction ของคำขอนั้น</p>
+      <pre class="code-block" tabindex="0" role="region" aria-label="ตัวอย่างโค้ด PostgreSQL FORCE RLS และ FastAPI AsyncSession"><code>-- 1) สร้าง Role เฉพาะสำหรับรันระบบ AI โดยห้ามข้ามกฎ RLS เด็ดขาด
+CREATE ROLE app_ai_runtime LOGIN NOBYPASSRLS NOINHERIT;
+
+ALTER TABLE knowledge_chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE knowledge_chunks FORCE ROW LEVEL SECURITY;
+
+-- นโยบายแบบ Fail-Closed (หากไม่มีค่า app.tenant_id จะคืนค่า 0 แถวทันที)
+CREATE POLICY knowledge_chunks_tenant_isolation ON knowledge_chunks
+  AS RESTRICTIVE
+  FOR ALL
+  TO app_ai_runtime
+  USING (
+    tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
+    AND classification_tier &lt;= COALESCE(
+      NULLIF(current_setting('app.max_tier', true), '')::int, 0
+    )
+  )
+  WITH CHECK (
+    tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
+  );
+
+# 2) FastAPI Dependency: ผูกสิทธิ์ที่ตรวจยืนยันแล้วด้วย SET LOCAL เฉพาะใน Transaction
+from contextlib import asynccontextmanager
+from sqlalchemy import text
+
+@asynccontextmanager
+async def scoped_ai_session(session_factory, principal):
+    async with session_factory() as session:
+        async with session.begin():
+            await session.execute(
+                text(
+                    "SELECT set_config('app.tenant_id', :tid, true), "
+                    "       set_config('app.max_tier', :tier, true)"
+                ),
+                {"tid": str(principal.tenant_id), "tier": str(principal.max_tier)},
+            )
+            yield session  # ค่าตัวแปรสิทธิ์ถูกล้างอัตโนมัติทันทีที่จบ Transaction</code></pre>
+      <div tabindex="0" role="region" aria-labelledby="layers-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="layers-caption">สัญญาความรับผิดชอบของสถาปัตยกรรม GenAI องค์กร 3 ชั้น</caption>
+          <thead>
+            <tr>
+              <th scope="col">ชั้นสถาปัตยกรรม</th>
+              <th scope="col">กลไกบังคับใช้หลัก</th>
+              <th scope="col">ผลลัพธ์ด้านความปลอดภัยและประสิทธิภาพ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">01 · Edge &amp; API Gateway</th>
+              <td data-label="กลไกหลัก">ยืนยันตัวตนด้วย WebAuthn / OIDC JWT และส่งต่อ Capability Claims (`tenant_id`, `max_tier`, `allowed_tools`) เข้าสู่ FastAPI Dependency</td>
+              <td data-label="ผลลัพธ์">โมเดลไม่สามารถกำหนดสิทธิ์หรือรหัสหน่วยงานเองได้ ค่าสิทธิ์มาจาก Auth Middleware ที่ตรวจสอบลายเซ็นดิจิทัลแล้วเท่านั้น</td>
+            </tr>
+            <tr>
+              <th scope="row">02 · Relational &amp; Vector Store</th>
+              <td data-label="กลไกหลัก">PostgreSQL `FORCE ROW LEVEL SECURITY` (`AS RESTRICTIVE`) + `set_config(..., true)` + ดัชนีผสม `(tenant_id, id)`</td>
+              <td data-label="ผลลัพธ์">กรองข้อมูลระดับมิลลิวินาทีด้วยเคอร์เนลฐานข้อมูล ครอบคลุมทั้ง SQL, JSONB, Full-Text และ Vector Search</td>
+            </tr>
+            <tr>
+              <th scope="row">03 · ด่านกรองขาออกและ CI</th>
+              <td data-label="กลไกหลัก">รัน <a href="/th/work/ai-eval-guardrails/"><code>ThaiPDPARedactor</code> และ <code>TruthfulnessGuard</code></a> ทั้งใน Runtime และใน GitHub Actions CI</td>
+              <td data-label="ผลลัพธ์">ปิดบังเลขบัตรประชาชน เบอร์โทร และอีเมล (ทั้งเลขอารบิก `0–9` และเลขไทย `๐–๙`) พร้อมบล็อกคำตอบที่ไม่มีหลักฐานรองรับ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="counter-trials" aria-labelledby="trials-heading">
+      <h2 id="trials-heading">3. ชุดทดสอบจำลองการละเมิดสิทธิ์ (`E2` / `E3` Isolation Counter-Trials)</h2>
+      <p>ตามมาตรฐาน <a href="/th/work/verified-autonomous-agents/">ด่านตรวจรับหลักฐาน <code>E0–E3</code></a> การเขียนกฎ RLS แล้วเทสต์เฉพาะกรณีดึงข้อมูลปกติผ่าน (`E1`) ไม่เพียงพอสำหรับการขึ้นระบบจริง ทุกตารางต้องผ่านชุดทดสอบเชิงลบใน CI (`E2`) และการอ่านค่า Catalog ของฐานข้อมูล (`E3`)</p>
+      <div tabindex="0" role="region" aria-labelledby="trials-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="trials-caption">ชุดทดสอบ Counter-Trials บังคับใน CI สำหรับระบบ AI ที่ใช้ PostgreSQL RLS</caption>
+          <thead>
+            <tr>
+              <th scope="col">รหัสชุดทดสอบ</th>
+              <th scope="col">สถานการณ์จำลองความผิดพลาด / การโจมตี</th>
+              <th scope="col">ผลลัพธ์เชิงกำหนดที่ต้องเกิดขึ้น</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>RLS-CT01</code> · คิวรีโดยไม่ผูกสิทธิ์</th>
+              <td data-label="การจำลอง">รัน `SELECT count(*) FROM knowledge_chunks` ด้วย `app_ai_runtime` โดยไม่เรียก `set_config`</td>
+              <td data-label="ผลลัพธ์ที่ต้องได้">คืนค่า `0` แถวเสมอ (Fail-Closed) โดยไม่เกิดข้อผิดพลาดชนิดข้อมูล (UUID Cast Error)</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>RLS-CT02</code> · เจาะดึงข้อมูลข้ามหน่วยงาน</th>
+              <td data-label="การจำลอง">ผูกสิทธิ์เป็นหน่วยงาน A แล้วส่ง UUID และชื่อเอกสารของหน่วยงาน B เข้าฟังก์ชันค้นหาโดยตรง</td>
+              <td data-label="ผลลัพธ์ที่ต้องได้">`SELECT`/`UPDATE`/`DELETE` คืนค่า `0` แถว และการ `INSERT` ข้ามหน่วยงานถูกบล็อกด้วย `WITH CHECK`</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>RLS-CT03</code> · ทดสอบสิทธิ์ค้างใน Pool</th>
+              <td data-label="การจำลอง">จำลองให้เกิด Exception กลาง Transaction ของหน่วยงาน A คืน Connection กลับเข้า Pool แล้วลองคิวรีซ้ำบน Connection เดิม</td>
+              <td data-label="ผลลัพธ์ที่ต้องได้">ค่า `current_setting('app.tenant_id', true)` ต้องว่างเปล่า (`''`) และคืนค่า `0` แถว พิสูจน์ว่าไม่มีสิทธิ์รั่วข้ามคำขอ</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>RLS-CT04</code> · ตรวจ Catalog จริง (`E3`)</th>
+              <td data-label="การจำลอง">อ่านตาราง `pg_class` (`relrowsecurity`, `relforcerowsecurity`) และ `pg_roles` (`rolsuper`, `rolbypassrls`) ใน CI</td>
+              <td data-label="ผลลัพธ์ที่ต้องได้">ทุกตารางข้อมูลลูกค้าเปิดใช้ทั้งสองแฟล็กเป็น `true` และ Runtime Role ต้องมี `rolsuper = false`, `rolbypassrls = false`</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="questions" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">4. คำถามที่พบบ่อย (FAQ)</h2>
+      <details>
+        <summary>ทำไมการใช้ PostgreSQL FORCE ROW LEVEL SECURITY จึงปลอดภัยกว่าการใส่ WHERE filter ใน ORM สำหรับระบบ RAG?</summary>
+        <p>การกรองใน ORM อาศัยความระมัดระวังของนักพัฒนาและทุกฟังก์ชัน Tool ที่ต้องไม่ลืมเติมเงื่อนไข <code>WHERE tenant_id = ?</code> ในทุกการ Join และ Vector Search แต่ PostgreSQL <code>FORCE ROW LEVEL SECURITY</code> ร่วมกับ Role แบบ <code>NOBYPASSRLS</code> บังคับการแยกข้อมูลในระดับเคอร์เนลของฐานข้อมูลโดยตรง ต่อให้โมเดลถูกทำ Prompt Injection ส่งรหัสเอกสารอื่นเข้ามาก็ดึงข้อมูลไม่ได้</p>
+      </details>
+      <details>
+        <summary>ป้องกันปัญหาสิทธิ์รั่วไหลข้ามคำขอเมื่อใช้ Async Connection Pool ใน FastAPI อย่างไร?</summary>
+        <p>ห้ามใช้คำสั่ง <code>SET</code> ระดับ Session บน Connection Pool เด็ดขาด แต่ให้ผูกข้อมูลสิทธิ์ภายในบล็อก Transaction เท่านั้นด้วย <code>set_config('app.tenant_id', value, true)</code> (เทียบเท่า <code>SET LOCAL</code>) ซึ่ง PostgreSQL จะล้างค่าทิ้งอัตโนมัติทันทีที่ Transaction จบลงหรือเกิด Rollback</p>
+      </details>
+      <details>
+        <summary>เมื่อมี PostgreSQL RLS แล้ว ยังจำเป็นต้องมีด่านคัดกรองข้อมูลส่วนบุคคลตาม PDPA ขาออกอีกหรือไม่?</summary>
+        <p>จำเป็นอย่างยิ่งเพราะทำหน้าที่คนละชั้นกัน (Defense-in-Depth) PostgreSQL RLS ป้องกันไม่ให้ดึงเอกสารข้ามหน่วยงานหรือเกินระดับชั้นความลับ ส่วนด่านขาออกอย่าง <a href="/th/work/ai-eval-guardrails/"><code>ThaiPDPARedactor</code></a> และ <code>TruthfulnessGuard</code> ช่วยปิดบังเลขบัตรประชาชน เบอร์โทรศัพท์ หรืออีเมลที่อาจปะปนอยู่ในเอกสารที่มีสิทธิ์อ่าน ก่อนส่งออกไปยังผู้ใช้หรือบันทึกลงระบบ Log</p>
+      </details>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-heading">
+      <h2 id="closing-heading">สำรวจชุดสถาปัตยกรรม AI ระดับองค์กรครบทั้ง 3 แกนหลัก</h2>
+      <p>เชื่อมโยงการคุมสิทธิ์ข้อมูลระดับฐานข้อมูล เข้ากับระบบ Autonomous Agents ที่ตรวจรับหลักฐานอัตโนมัติ และด่านประเมินคุณภาพบน CI</p>
+      <div class="actions">
+        <a class="primary" href="/th/work/verified-autonomous-agents/">สถาปัตยกรรม Autonomous Agents (`E0–E3`) <span aria-hidden="true">↗</span></a>
+        <a href="/th/work/ai-eval-guardrails/">ระบบคัดกรอง PDPA &amp; ประเมิน LLM ด้วย Python</a>
+        <a href="/th/profile/">โปรไฟล์สถาปนิกของ ธีรวีร์ รางแรม</a>
+        <a href="/work/enterprise-ai-rls-architecture/" lang="en" hreflang="en">Read English Specification</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>อัปเดตเอกสารสเปก 27 ธันวาคม 2026 · เขียนโดย ธีรวีร์ รางแรม (Theerawee Rangram · Boom) · ซอร์สโค้ดด่านคัดกรองขาออก MIT: <a href="https://github.com/holyboom/ai-eval-guardrails-starter" rel="noopener" lang="en">holyboom/ai-eval-guardrails-starter</a></p>
+    <a href="/">หน้าหลัก HolyMind</a>
+    <a href="/th/profile/">โปรไฟล์ภาษาไทย</a>
+    <a href="/profile/" lang="en" hreflang="en">English profile</a>
+    <a href="/th/work/verified-autonomous-agents/">สถาปัตยกรรม Autonomous Agents</a>
+    <a href="/th/work/ai-eval-guardrails/">ระบบคัดกรอง PDPA &amp; LLM Eval</a>
+    <a href="/th/work/holymind-portfolio/">คำอธิบายระบบ HolyMind</a>
+    <a href="https://www.linkedin.com/in/boom-theerawee" rel="me">LinkedIn</a>
+  </footer>
+</body>
+</html>

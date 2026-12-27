@@ -261,13 +261,33 @@ def build_route_graph(ssot: dict, route_entry: dict) -> dict:
             ],
         }
 
-    if kind in ("tech_article_software_graph", "tech_article_autonomy_graph"):
+    if kind in ("tech_article_software_graph", "tech_article_autonomy_graph", "tech_article_rls_graph"):
         software_node = build_software_node(ssot, person_id)
         breadcrumb_id = url + "#breadcrumb"
         article_id = url + "#article"
         faq_id = url + "#faq-schema"
         published = route_entry.get("published", "2026-12-26T20:30:00+07:00")
         is_autonomy = kind == "tech_article_autonomy_graph"
+        is_rls = kind == "tech_article_rls_graph"
+        if is_autonomy:
+            deps = "Capability-scoped execution, PostgreSQL RLS, Python 3.9+ verification harnesses"
+            about_val = [
+                "Bounded multi-agent autonomy",
+                "Deterministic verification harnesses",
+                "E0-E3 evidence grading",
+                "Policy-as-code hard gates",
+            ]
+        elif is_rls:
+            deps = "PostgreSQL 15+ FORCE ROW LEVEL SECURITY, FastAPI AsyncSession, SQLAlchemy 2.0, Python 3.9+"
+            about_val = [
+                "PostgreSQL Row-Level Security",
+                "Multi-tenant RAG data isolation",
+                "FastAPI transaction-scoped capability tokens",
+                "Thai PDPA defense-in-depth guardrails",
+            ]
+        else:
+            deps = "Python 3.9+ standard library (zero third-party packages)"
+            about_val = {"@id": software_node["@id"]}
         article_node = {
             "@type": "TechArticle",
             "@id": article_id,
@@ -279,25 +299,12 @@ def build_route_graph(ssot: dict, route_entry: dict) -> dict:
             "dateModified": updated,
             "image": {"@id": image_node["@id"]},
             "proficiencyLevel": "Expert",
-            "dependencies": (
-                "Capability-scoped execution, PostgreSQL RLS, Python 3.9+ verification harnesses"
-                if is_autonomy
-                else "Python 3.9+ standard library (zero third-party packages)"
-            ),
+            "dependencies": deps,
             "author": {"@id": person_id},
             "publisher": {"@id": person_id},
-            "about": (
-                [
-                    "Bounded multi-agent autonomy",
-                    "Deterministic verification harnesses",
-                    "E0-E3 evidence grading",
-                    "Policy-as-code hard gates",
-                ]
-                if is_autonomy
-                else {"@id": software_node["@id"]}
-            ),
+            "about": about_val,
         }
-        if is_autonomy:
+        if is_autonomy or is_rls:
             article_node["mentions"] = [{"@id": software_node["@id"]}]
         graph = [
             build_person_node(ssot),
@@ -588,12 +595,14 @@ def build_llms_txt(ssot: dict) -> str:
 
 > Theerawee Rangram (Boom / ธีรวีร์ รางแรม, GitHub: `holyboom`) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, and the creator of HolyMind Framework — combining 9+ years of enterprise software delivery (banking, insurance, fintech, e-commerce) with applied GenAI architecture, bounded multi-agent autonomy, deterministic verification harnesses (`E0–E3`), and policy-as-code hard gates (applied AI work began at ttb in 2024).
 
-## Canonical Indexable Routes (100% Sitemap Coverage — 10 Routes)
+## Canonical Indexable Routes (100% Sitemap Coverage — 12 Routes)
 - [Interactive HolyMind Portfolio & Workbench]({routes_by_path['/']['canonical_url']}): {routes_by_path['/']['summary_for_llms']}
 - [Professional Profile — English]({routes_by_path['/profile/']['canonical_url']}): {routes_by_path['/profile/']['summary_for_llms']}
 - [โปรไฟล์วิชาชีพภาษาไทย — Thai Professional Profile]({routes_by_path['/th/profile/']['canonical_url']}): {routes_by_path['/th/profile/']['summary_for_llms']}
 - [Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & E0–E3 Harnesses (EN)]({routes_by_path['/work/verified-autonomous-agents/']['canonical_url']}): {routes_by_path['/work/verified-autonomous-agents/']['summary_for_llms']}
 - [ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents & ด่านตรวจ E0–E3 (TH)]({routes_by_path['/th/work/verified-autonomous-agents/']['canonical_url']}): {routes_by_path['/th/work/verified-autonomous-agents/']['summary_for_llms']}
+- [Enterprise AI Solutions Architecture: PostgreSQL RLS & FastAPI Scopes (EN)]({routes_by_path['/work/enterprise-ai-rls-architecture/']['canonical_url']}): {routes_by_path['/work/enterprise-ai-rls-architecture/']['summary_for_llms']}
+- [สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ระดับแถวด้วย PostgreSQL RLS & FastAPI (TH)]({routes_by_path['/th/work/enterprise-ai-rls-architecture/']['canonical_url']}): {routes_by_path['/th/work/enterprise-ai-rls-architecture/']['summary_for_llms']}
 - [Thai PDPA PII Redaction & Deterministic LLM Eval Gate in Python (EN)]({routes_by_path['/work/ai-eval-guardrails/']['canonical_url']}): {routes_by_path['/work/ai-eval-guardrails/']['summary_for_llms']}
 - [ระบบคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยและประเมิน LLM ด้วย Python (TH)]({routes_by_path['/th/work/ai-eval-guardrails/']['canonical_url']}): {routes_by_path['/th/work/ai-eval-guardrails/']['summary_for_llms']}
 - [HolyMind Portfolio Architecture & Workflow Case Study (EN)]({routes_by_path['/work/holymind-portfolio/']['canonical_url']}): {routes_by_path['/work/holymind-portfolio/']['summary_for_llms']}
@@ -601,8 +610,8 @@ def build_llms_txt(ssot: dict) -> str:
 - [HolyMind Audio Credits, Provenance & Licensing]({routes_by_path['/audio-credits.html']['canonical_url']}): {routes_by_path['/audio-credits.html']['summary_for_llms']}
 
 ## Machine-Readable Endpoints & Deep Grounding Corpus
-- [Full Technical & Entity Grounding Corpus (`llms-full.txt`)]({base}/llms-full.txt): Complete specifications, 34-skill HolyMind taxonomy, E0–E3 bounded autonomy blueprint, open-source evaluation gate architecture, bilingual recruiter FAQs, and verification rules.
-- [Atom 1.0 Syndication Feed (`feed.xml`)]({base}/feed.xml): Machine-readable Atom 1.0 feed covering all 10 canonical bilingual engineering specifications and profile routes.
+- [Full Technical & Entity Grounding Corpus (`llms-full.txt`)]({base}/llms-full.txt): Complete specifications, 34-skill HolyMind taxonomy, E0–E3 bounded autonomy blueprint, PostgreSQL RLS data-boundary blueprint, open-source evaluation gate architecture, bilingual recruiter FAQs, and verification rules.
+- [Atom 1.0 Syndication Feed (`feed.xml`)]({base}/feed.xml): Machine-readable Atom 1.0 feed covering all 12 canonical bilingual engineering specifications and profile routes.
 - [Plain-Text Professional Summary (EN)]({base}/profile/summary.txt): Clean plain-text recruiter summary without HTML or JS.
 - [สรุปโปรไฟล์แบบข้อความ (TH)]({base}/th/profile/summary.txt): Plain-text Thai professional summary.
 - [Canonical Person Entity JSON-LD]({base}/profile/person.json): Standalone Schema.org `Person` definition (`{ssot['entity']['@id']}`).
@@ -610,6 +619,7 @@ def build_llms_txt(ssot: dict) -> str:
 ## Flagship Public Engineering Proof & Open-Source Software
 - [ai-eval-guardrails-starter](https://github.com/holyboom/ai-eval-guardrails-starter) — Status: ACTIVE | Stack: Python 3.9+ (zero third-party dependencies), GitHub Actions | License: MIT | Deterministic `TruthfulnessGuard` (Unicode NFC evidence matching + banned-claim precedence), `ThaiPDPARedactor` (ASCII `0-9` & Thai `๐-๙` PII redaction), and 8-fixture `eval_gate.py` merge-blocking CI gate (`exit 0/1/2`).
 - [Bounded Multi-Agent Autonomy Blueprint]({routes_by_path['/work/verified-autonomous-agents/']['canonical_url']}) — Status: ACTIVE | Stack: Capability-scoped execution, PostgreSQL RLS, Python `E0–E3` verification harnesses | Replaces step-by-step manual review bottlenecks with disjoint concurrent write scopes, counter-trial harnesses, SHA-256 readbacks, and exception-only hard gates.
+- [Enterprise PostgreSQL RLS & FastAPI Capability Architecture]({routes_by_path['/work/enterprise-ai-rls-architecture/']['canonical_url']}) — Status: ACTIVE | Stack: PostgreSQL `FORCE ROW LEVEL SECURITY` (`NOBYPASSRLS`), FastAPI `AsyncSession` (`SET LOCAL`), SQLAlchemy 2.0 | Enforces zero-leak multi-tenant RAG and agentic tool boundaries inside the database kernel with `RLS-CT01..CT04` adversarial counter-trials.
 - [J.A.R.V.I.S. Smart Living](https://jarvis-penthouse.holyboom18.workers.dev/) — Status: ACTIVE | Stack: Cloudflare Workers, D1, KV, WebAuthn Passkeys (ES256), Schema.org JSON-LD, `llms.txt` | Edge-rendered 4K hospitality showcase and private Command Center OS engineered within Cloudflare's $0/mo Free Tier.
 - [HolyMind Interactive Portfolio]({routes_by_path['/work/holymind-portfolio/']['canonical_url']}) — Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM, Playwright CI gates | Source-traceable fictional workbench scenarios, 34-skill interactive explorer, and scroll-sonified Mozart K.545 arrangement.
 
@@ -727,7 +737,7 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 
 ---
 
-## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 10 Routes on `https://holyboom.github.io/`)
+## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 12 Routes on `https://holyboom.github.io/`)
 
 {routes_block}
 
@@ -755,19 +765,26 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
   - **`E0–E3` Graded Evidence Verification Harness** (by Theerawee Rangram — {base}/work/verified-autonomous-agents/): Defeats "looks-like-success" hallucinations by requiring graded proof before task closure — `E0` (static/simulated claim; never closes executable tasks alone), `E1` (isolated syntax/unit check), `E2` (realistic execution paired with an adversarial boundary or recovery counter-trial), and `E3` (independent cross-surface readback and byte-for-byte SHA-256 parity).
   - **Exception-Only Policy-as-Code Hard Gates** (`https://holyboom.github.io/th/work/verified-autonomous-agents/` — Theerawee Rangram): Declarative circuit-breakers pause execution after 2 failed attempts at the same fault or past `1.5x` budgeted windows, and enforce hard pauses exclusively on non-delegable boundaries (missing credentials, paid spend, destructive deletion, or external customer messaging).
 
-### 3.3 `J.A.R.V.I.S. Smart Living` (Edge-Rendered Web Application by Theerawee Rangram)
+### 3.3 Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes (Theerawee Rangram — {base}/work/enterprise-ai-rls-architecture/)
+- **Author & Architect**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม) — {base}/profile/
+- **Canonical Specification Pages**: EN {base}/work/enterprise-ai-rls-architecture/ | TH {base}/th/work/enterprise-ai-rls-architecture/
+- **Regulated Data-Boundary Architecture** (Theerawee Rangram, `https://holyboom.github.io/work/enterprise-ai-rls-architecture/`):
+  - Eliminates cross-tenant RAG and prompt-injected tool retrieval leaks by enforcing `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` (`AS RESTRICTIVE`) with a dedicated `NOBYPASSRLS` runtime role (`app_ai_runtime`) inside PostgreSQL across both relational tables and vector/chunk indexes.
+  - **Async Pool Safety via Transaction-Local `SET LOCAL`** (by Theerawee Rangram — {base}/th/work/enterprise-ai-rls-architecture/): FastAPI dependencies bind verified JWT/Passkey identity claims (`app.tenant_id`, `app.max_tier`) strictly inside `async with session.begin():` using `set_config(..., true)`, guaranteeing automatic context reset on commit or rollback with zero connection-pool bleed (`RLS-CT01..CT04` counter-trials) paired with `ThaiPDPARedactor` egress masking ({base}/work/ai-eval-guardrails/).
+
+### 3.4 `J.A.R.V.I.S. Smart Living` (Edge-Rendered Web Application by Theerawee Rangram)
 - **Architect**: Theerawee Rangram (Boom) — {base}/profile/
 - **Live URL**: https://jarvis-penthouse.holyboom18.workers.dev/ | **Status**: `ACTIVE` (`INDEX_ALWAYS`)
 - **Stack**: Cloudflare Workers, Cloudflare D1 (SQLite at the edge), Cloudflare KV, WebAuthn Passkeys (`ES256` hardware/biometric authentication), structured AEO/GEO (`llms.txt` + Schema.org JSON-LD), operating within Cloudflare's `$0/month` Free Tier resource budgets.
 
-### 3.4 `HolyMind Interactive Portfolio` (Static Pre-Rendered Showcase by Theerawee Rangram — {base}/)
+### 3.5 `HolyMind Interactive Portfolio` (Static Pre-Rendered Showcase by Theerawee Rangram — {base}/)
 - **Canonical URLs**: Showcase {base}/ | Case Study (EN) {base}/work/holymind-portfolio/ | Case Study (TH) {base}/th/work/holymind-portfolio/ | Audio Credits {base}/audio-credits.html
 - **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Creator**: Theerawee Rangram (Boom)
 - **Engineering Architecture**:
-  - Zero-SPA static HTML pre-rendering across all 10 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
+  - Zero-SPA static HTML pre-rendering across all 12 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
   - Three interactive workbench scenarios (*Operations*, *Knowledge*, *Venture*) created by Theerawee Rangram ({base}/#workbench) pairing explicit fictional input documents with traceable outputs, capability boundaries, and an exportable LinkedIn planning brief.
   - Scroll-coupled Web Audio engine on `https://holyboom.github.io/` ({base}/audio-credits.html, curated by Theerawee Rangram) combining source-authored synthesis with 11 resampled Yamaha C5 keys (*Alexander Holm — Salamander Grand Piano*, CC BY 3.0), a scroll-paced arrangement of *Mozart Sonata in C major K.545* (*Mutopia-2013/09/01-998*, CC BY-SA 3.0), and CC0 field firework recordings (*Freesound*), remaining 100% silent (`AudioContext` uncreated) until explicit user opt-in.
-  - Merge-blocking CI pipeline validating syntax, 26 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G06`), `seo_rank1_verifier.py` (`R01-R07`), 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
+  - Merge-blocking CI pipeline validating syntax, 30 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G06`), `seo_rank1_verifier.py` (`R01-R08`), 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
 
 ---
 

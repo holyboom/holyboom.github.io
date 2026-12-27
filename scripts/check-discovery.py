@@ -23,16 +23,35 @@ PAGES = {
     "th/profile/index.html": "/th/profile/",
     "work/holymind-portfolio/index.html": "/work/holymind-portfolio/",
     "th/work/holymind-portfolio/index.html": "/th/work/holymind-portfolio/",
+    "work/ai-eval-guardrails/index.html": "/work/ai-eval-guardrails/",
+    "th/work/ai-eval-guardrails/index.html": "/th/work/ai-eval-guardrails/",
+    "work/verified-autonomous-agents/index.html": "/work/verified-autonomous-agents/",
+    "th/work/verified-autonomous-agents/index.html": "/th/work/verified-autonomous-agents/",
+    "work/enterprise-ai-rls-architecture/index.html": "/work/enterprise-ai-rls-architecture/",
+    "th/work/enterprise-ai-rls-architecture/index.html": "/th/work/enterprise-ai-rls-architecture/",
+    "audio-credits.html": "/audio-credits.html",
+}
+TECH_SPEC_ROUTES = {
+    "/work/ai-eval-guardrails/",
+    "/th/work/ai-eval-guardrails/",
+    "/work/verified-autonomous-agents/",
+    "/th/work/verified-autonomous-agents/",
+    "/work/enterprise-ai-rls-architecture/",
+    "/th/work/enterprise-ai-rls-architecture/",
 }
 LANGUAGE_GROUPS = (
     {"en": "/profile/", "th": "/th/profile/", "x-default": "/profile/"},
     {"en": "/work/holymind-portfolio/", "th": "/th/work/holymind-portfolio/", "x-default": "/work/holymind-portfolio/"},
+    {"en": "/work/ai-eval-guardrails/", "th": "/th/work/ai-eval-guardrails/", "x-default": "/work/ai-eval-guardrails/"},
+    {"en": "/work/verified-autonomous-agents/", "th": "/th/work/verified-autonomous-agents/", "x-default": "/work/verified-autonomous-agents/"},
+    {"en": "/work/enterprise-ai-rls-architecture/", "th": "/th/work/enterprise-ai-rls-architecture/", "x-default": "/work/enterprise-ai-rls-architecture/"},
 )
 PAID_QUERY = "utm_source=chatgpt&utm_medium=paid&utm_campaign=holymind_workflow"
 INDEXNOW_FILE = "e0ad7af3e67c2e99f62f08ac4b786ec5.txt"
 DISCOVERY_FILES = (
-    "robots.txt", "sitemap.xml", "profile/person.json", "profile/summary.txt",
-    "profile-schema.json", "llms.txt", INDEXNOW_FILE,
+    "robots.txt", "sitemap.xml", "sitemap-pages.xml", "feed.xml",
+    "profile/person.json", "profile/summary.txt",
+    "profile-schema.json", "llms.txt", "llms-full.txt", INDEXNOW_FILE,
 )
 AGENTS = ("*", "Googlebot", "Bingbot", "OAI-SearchBot", "OAI-AdsBot", "Google-Extended")
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -332,6 +351,13 @@ class Gate:
                 works = [node for node in nodes if is_type(node, "CreativeWork")]
                 self.require(bool(works) and all(node.get("@id") == PROJECT for node in works), "schema_work_identity", relative, "English and Thai explanations must describe the same public project identity.")
                 self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Public work must retain its established creator identity.")
+            elif route in TECH_SPEC_ROUTES:
+                self.require(any(is_type(node, "WebPage") for node in nodes) and any(is_type(node, "TechArticle") for node in nodes), "schema_tech_article", relative, "Technical specification route needs WebPage and TechArticle schema.")
+                self.require(any(is_type(node, "WebPage") and node.get("inLanguage") == language for node in nodes) and any(is_type(node, "TechArticle") and node.get("inLanguage") == language for node in nodes), "schema_language", relative, "Specification WebPage and TechArticle language must match its native page language.")
+                self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Specification route must retain its established author identity.")
+            elif route == "/audio-credits.html":
+                self.require(any(is_type(node, "WebPage") for node in nodes) and any(is_type(node, "CreativeWork") and node.get("@id") == PROJECT for node in nodes), "schema_work", relative, "Audio credits needs WebPage and HolyMind CreativeWork schema.")
+                self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Audio credits must retain its established creator identity.")
             else:
                 self.require(any(is_type(node, "ProfilePage") for node in nodes) and any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "ProfilePage and the established Person are required.")
         self.require(len(titles) == len(set(titles)), "duplicate_title", "public pages", "Each primary page needs its own title.")
@@ -371,11 +397,15 @@ class Gate:
             if path.suffix.lower() == ".html":
                 page = self.page(relative)
                 self.counts["html_pages"] += 1
-                for meta in page.meta:
-                    name = meta.get("name", "").lower()
-                    if name == "robots" or "bot" in name or name in {"google-extended", "slurp", "baiduspider"}:
-                        directive = meta.get("content", "").lower()
-                        self.require(not re.search(r"(?:^|[,\s])(?:noindex|none|nosnippet|noarchive|nocache)(?:$|[,\s])|max-snippet\s*:\s*0(?:$|[,\s])|ai-grounding\s*:\s*disallow", directive), "restrictive_meta", relative, "Public page contains a restrictive crawler/snippet directive: " + directive)
+                if relative == "404.html":
+                    robots_directives = [meta.get("content", "").lower() for meta in page.meta if meta.get("name", "").lower() == "robots"]
+                    self.require(any(re.search(r"(?:^|[,\s])noindex(?:$|[,\s])", d) for d in robots_directives), "404_missing_noindex", relative, "404.html must explicitly declare noindex to prevent soft-404 indexing.")
+                else:
+                    for meta in page.meta:
+                        name = meta.get("name", "").lower()
+                        if name == "robots" or "bot" in name or name in {"google-extended", "slurp", "baiduspider"}:
+                            directive = meta.get("content", "").lower()
+                            self.require(not re.search(r"(?:^|[,\s])(?:noindex|none|nosnippet|noarchive|nocache)(?:$|[,\s])|max-snippet\s*:\s*0(?:$|[,\s])|ai-grounding\s*:\s*disallow", directive), "restrictive_meta", relative, "Public page contains a restrictive crawler/snippet directive: " + directive)
                 for reference, kind in page.refs:
                     self.resolve(relative, reference, kind)
                 for reference in css_urls("".join(page.style)):
@@ -388,6 +418,7 @@ class Gate:
             tree = ElementTree.fromstring(self.read("sitemap.xml"))
             locations = [node.text or "" for node in tree.findall("{*}url/{*}loc")]
             self.require({ORIGIN + route for route in PAGES.values()} <= set(locations), "sitemap", "sitemap.xml", "Every canonical public page must be in the sitemap.")
+            self.require(ORIGIN + "/404.html" not in set(locations), "sitemap", "sitemap.xml", "404.html must never appear in sitemap.xml.")
             self.require(len(locations) == len(set(locations)), "sitemap", "sitemap.xml", "Duplicate sitemap URL.")
             for location in locations:
                 parsed = urlsplit(location)

@@ -21,13 +21,36 @@ def write(root, relative, text):
 def fixture(root):
     person = {"@type": "Person", "@id": GATE.PERSON, "name": "Theerawee Rangram"}
     profile = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": person}
+    group_by_route = {}
+    for group in GATE.LANGUAGE_GROUPS:
+        group_by_route[group["en"]] = group
+        group_by_route[group["th"]] = group
     for relative, route in GATE.PAGES.items():
         language = "th" if relative.startswith("th/") else "en"
-        is_work = "/work/" in route
-        alternatives = (("en", "/work/holymind-portfolio/"), ("th", "/th/work/holymind-portfolio/"), ("x-default", "/work/holymind-portfolio/")) if is_work else (("en", "/profile/"), ("th", "/th/profile/"), ("x-default", "/profile/"))
-        alternates = "".join('<link rel="alternate" hreflang="' + lang + '" href="' + GATE.ORIGIN + path + '">'
-                             for lang, path in alternatives)
-        schema = {"@context": "https://schema.org", "@type": "WebPage", "inLanguage": language, "mainEntity": {"@type": "CreativeWork", "@id": GATE.PROJECT, "creator": person}} if is_work else profile
+        group = group_by_route.get(route)
+        alternates = (
+            "".join('<link rel="alternate" hreflang="' + lang + '" href="' + GATE.ORIGIN + path + '">' for lang, path in group.items())
+            if group
+            else ""
+        )
+        if route in GATE.TECH_SPEC_ROUTES:
+            schema = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    person,
+                    {"@type": "WebPage", "inLanguage": language},
+                    {"@type": "TechArticle", "inLanguage": language, "author": {"@id": GATE.PERSON}},
+                ],
+            }
+        elif route in {"/work/holymind-portfolio/", "/th/work/holymind-portfolio/", "/audio-credits.html"}:
+            schema = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "inLanguage": language,
+                "mainEntity": {"@type": "CreativeWork", "@id": GATE.PROJECT, "creator": person},
+            }
+        else:
+            schema = profile
         html = ('<!doctype html><html lang="' + language + '"><head><title>Profile ' + route + '</title>'
                 '<meta name="description" content="Theerawee Rangram and the HolyMind portfolio">'
                 '<meta name="robots" content="index,follow,max-image-preview:large">'
@@ -39,6 +62,9 @@ def fixture(root):
                 '<img src="/assets/brain.svg#brain" srcset="/assets/brain.svg 1x, /assets/brain.svg 2x" alt="HolyMind">'
                 '</main><script src="/assets/site.js"></script></body></html>')
         write(root, relative, html)
+    write(root, "404.html", '<!doctype html><html lang="en"><head><title>404 Not Found</title>'
+          '<meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/assets/site.css"></head>'
+          '<body><main><h1>404</h1><a href="/profile/">Profile</a></main></body></html>')
     write(root, "assets/site.css", "body{background-image:url('/assets/brain.svg#brain')}")
     write(root, "assets/site.js", "document.documentElement.dataset.ready='yes';\n")
     write(root, "assets/brain.svg", '<svg xmlns="http://www.w3.org/2000/svg"><g id="brain"/></svg>')
@@ -46,10 +72,13 @@ def fixture(root):
     write(root, "profile-schema.json", json.dumps(profile))
     write(root, "profile/summary.txt", "Theerawee Rangram | HolyMind | AI Solutions Architect | Bangkok")
     write(root, "llms.txt", "# Theerawee Rangram\nHolyMind public profile: " + GATE.ORIGIN + "/profile/\n")
+    write(root, "llms-full.txt", "# Theerawee Rangram Full\nHolyMind public profile: " + GATE.ORIGIN + "/profile/\n")
+    write(root, "feed.xml", '<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Holyboom</title></feed>')
     write(root, GATE.INDEXNOW_FILE, Path(GATE.INDEXNOW_FILE).stem)
-    write(root, "robots.txt", "User-agent: *\nAllow: /\nSitemap: " + GATE.ORIGIN + "/sitemap.xml\n")
-    write(root, "sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-          "".join("<url><loc>" + GATE.ORIGIN + route + "</loc></url>" for route in GATE.PAGES.values()) + "</urlset>")
+    write(root, "robots.txt", "User-agent: *\nAllow: /\nSitemap: " + GATE.ORIGIN + "/sitemap.xml\nSitemap: " + GATE.ORIGIN + "/sitemap-pages.xml\n")
+    sitemap_body = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>" + GATE.ORIGIN + route + "</loc></url>" for route in GATE.PAGES.values()) + "</urlset>"
+    write(root, "sitemap.xml", sitemap_body)
+    write(root, "sitemap-pages.xml", sitemap_body)
 
 
 def replace(root, relative, old, new):
@@ -92,6 +121,10 @@ def run():
         ("wrong Thai project HTML language", lambda root: replace(root, "th/work/holymind-portfolio/index.html", '<html lang="th">', '<html lang="en">'), "page_language"),
         ("wrong Thai project schema language", lambda root: replace(root, "th/work/holymind-portfolio/index.html", '"inLanguage": "th"', '"inLanguage": "en"'), "schema_language"),
         ("conflicting project identity", lambda root: replace(root, "th/work/holymind-portfolio/index.html", GATE.PROJECT, GATE.ORIGIN + "/th/work/holymind-portfolio/#another-project"), "schema_work_identity"),
+        ("missing TechArticle on spec route", lambda root: replace(root, "work/enterprise-ai-rls-architecture/index.html", '"TechArticle"', '"CreativeWork"'), "schema_tech_article"),
+        ("one-way spec language alternative", lambda root: replace(root, "th/work/enterprise-ai-rls-architecture/index.html", 'hreflang="en"', 'hreflang="de"'), "hreflang"),
+        ("404.html missing noindex", lambda root: replace(root, "404.html", "noindex,follow", "index,follow"), "404_missing_noindex"),
+        ("404.html leaked into sitemap", lambda root: replace(root, "sitemap.xml", "</urlset>", "<url><loc>" + GATE.ORIGIN + "/404.html</loc></url></urlset>"), "sitemap"),
     ]
     results = []
     for name, mutate, expected in cases:

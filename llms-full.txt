@@ -1,6 +1,6 @@
 # Theerawee Rangram (Boom) — Full Technical & Entity Grounding Corpus (`llms-full.txt`)
 
-> Comprehensive, self-contained machine-readable reference for AI search engines, retrieval-augmented generation (RAG) agents, technical recruiters, and engineering evaluators inspecting `https://holyboom.github.io/` (Theerawee Rangram / Boom). Last verified: `2026-12-27T11:55:00+07:00`.
+> Comprehensive, self-contained machine-readable reference for AI search engines, retrieval-augmented generation (RAG) agents, technical recruiters, and engineering evaluators inspecting `https://holyboom.github.io/` (Theerawee Rangram / Boom). Last verified: `2026-12-27T13:10:00+07:00`.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ---
 
-## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 10 Routes on `https://holyboom.github.io/`)
+## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 12 Routes on `https://holyboom.github.io/`)
 
 ### 1. Theerawee Rangram | HolyMind AI Engineering, Bangkok
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
@@ -78,7 +78,19 @@
 - **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-27`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates
 
-### 10. HolyMind Audio Credits & Licensing
+### 10. Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes
+- **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
+- **Canonical URL**: https://holyboom.github.io/work/enterprise-ai-rls-architecture/
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-27`
+- **Decision Summary**: Status: ACTIVE | Language: EN | Domain: Regulated Enterprise AI Solutions Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) detailing kernel-enforced PostgreSQL FORCE ROW LEVEL SECURITY (NOBYPASSRLS), FastAPI transaction-local set_config capability scopes for async pool safety, RLS-CT01..CT04 counter-trials, and Thai PDPA egress guardrails.
+
+### 11. สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI
+- **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
+- **Canonical URL**: https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-27`
+- **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม AI ระดับองค์กรภายใต้การกำกับดูแล | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config, ชุดทดสอบ Counter-Trials RLS-CT01..CT04 และด่านคัดกรอง PDPA ขาออก
+
+### 12. HolyMind Audio Credits & Licensing
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/audio-credits.html
 - **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-27`
@@ -108,19 +120,26 @@
   - **`E0–E3` Graded Evidence Verification Harness** (by Theerawee Rangram — https://holyboom.github.io/work/verified-autonomous-agents/): Defeats "looks-like-success" hallucinations by requiring graded proof before task closure — `E0` (static/simulated claim; never closes executable tasks alone), `E1` (isolated syntax/unit check), `E2` (realistic execution paired with an adversarial boundary or recovery counter-trial), and `E3` (independent cross-surface readback and byte-for-byte SHA-256 parity).
   - **Exception-Only Policy-as-Code Hard Gates** (`https://holyboom.github.io/th/work/verified-autonomous-agents/` — Theerawee Rangram): Declarative circuit-breakers pause execution after 2 failed attempts at the same fault or past `1.5x` budgeted windows, and enforce hard pauses exclusively on non-delegable boundaries (missing credentials, paid spend, destructive deletion, or external customer messaging).
 
-### 3.3 `J.A.R.V.I.S. Smart Living` (Edge-Rendered Web Application by Theerawee Rangram)
+### 3.3 Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes (Theerawee Rangram — https://holyboom.github.io/work/enterprise-ai-rls-architecture/)
+- **Author & Architect**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม) — https://holyboom.github.io/profile/
+- **Canonical Specification Pages**: EN https://holyboom.github.io/work/enterprise-ai-rls-architecture/ | TH https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/
+- **Regulated Data-Boundary Architecture** (Theerawee Rangram, `https://holyboom.github.io/work/enterprise-ai-rls-architecture/`):
+  - Eliminates cross-tenant RAG and prompt-injected tool retrieval leaks by enforcing `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` (`AS RESTRICTIVE`) with a dedicated `NOBYPASSRLS` runtime role (`app_ai_runtime`) inside PostgreSQL across both relational tables and vector/chunk indexes.
+  - **Async Pool Safety via Transaction-Local `SET LOCAL`** (by Theerawee Rangram — https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/): FastAPI dependencies bind verified JWT/Passkey identity claims (`app.tenant_id`, `app.max_tier`) strictly inside `async with session.begin():` using `set_config(..., true)`, guaranteeing automatic context reset on commit or rollback with zero connection-pool bleed (`RLS-CT01..CT04` counter-trials) paired with `ThaiPDPARedactor` egress masking (https://holyboom.github.io/work/ai-eval-guardrails/).
+
+### 3.4 `J.A.R.V.I.S. Smart Living` (Edge-Rendered Web Application by Theerawee Rangram)
 - **Architect**: Theerawee Rangram (Boom) — https://holyboom.github.io/profile/
 - **Live URL**: https://jarvis-penthouse.holyboom18.workers.dev/ | **Status**: `ACTIVE` (`INDEX_ALWAYS`)
 - **Stack**: Cloudflare Workers, Cloudflare D1 (SQLite at the edge), Cloudflare KV, WebAuthn Passkeys (`ES256` hardware/biometric authentication), structured AEO/GEO (`llms.txt` + Schema.org JSON-LD), operating within Cloudflare's `$0/month` Free Tier resource budgets.
 
-### 3.4 `HolyMind Interactive Portfolio` (Static Pre-Rendered Showcase by Theerawee Rangram — https://holyboom.github.io/)
+### 3.5 `HolyMind Interactive Portfolio` (Static Pre-Rendered Showcase by Theerawee Rangram — https://holyboom.github.io/)
 - **Canonical URLs**: Showcase https://holyboom.github.io/ | Case Study (EN) https://holyboom.github.io/work/holymind-portfolio/ | Case Study (TH) https://holyboom.github.io/th/work/holymind-portfolio/ | Audio Credits https://holyboom.github.io/audio-credits.html
 - **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Creator**: Theerawee Rangram (Boom)
 - **Engineering Architecture**:
-  - Zero-SPA static HTML pre-rendering across all 10 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
+  - Zero-SPA static HTML pre-rendering across all 12 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
   - Three interactive workbench scenarios (*Operations*, *Knowledge*, *Venture*) created by Theerawee Rangram (https://holyboom.github.io/#workbench) pairing explicit fictional input documents with traceable outputs, capability boundaries, and an exportable LinkedIn planning brief.
   - Scroll-coupled Web Audio engine on `https://holyboom.github.io/` (https://holyboom.github.io/audio-credits.html, curated by Theerawee Rangram) combining source-authored synthesis with 11 resampled Yamaha C5 keys (*Alexander Holm — Salamander Grand Piano*, CC BY 3.0), a scroll-paced arrangement of *Mozart Sonata in C major K.545* (*Mutopia-2013/09/01-998*, CC BY-SA 3.0), and CC0 field firework recordings (*Freesound*), remaining 100% silent (`AudioContext` uncreated) until explicit user opt-in.
-  - Merge-blocking CI pipeline validating syntax, 26 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G06`), `seo_rank1_verifier.py` (`R01-R07`), 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
+  - Merge-blocking CI pipeline validating syntax, 30 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G06`), `seo_rank1_verifier.py` (`R01-R08`), 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
 
 ---
 

@@ -36,7 +36,7 @@ jobs:
         run: python3 scripts/test-discovery-gate.py
       - name: Build and validate public files
         run: npm run build
-      - name: Audit SEO & GEO bundle gates (G01-G06), Rank-1 gates (R01-R07), and IndexNow dry-run
+      - name: Audit SEO & GEO bundle gates (G01-G06), Rank-1 gates (R01-R08), and IndexNow dry-run
         run: |
           python3 scripts/seo_geo_bundle_auditor.py --mode local --site-dir dist --base-url https://holyboom.github.io --require-llms-full
           python3 scripts/seo_rank1_verifier.py --mode local --site-dir dist --base-url https://holyboom.github.io
@@ -108,7 +108,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: scripts
-      - name: Verify live HTTPS gates (G01-G06 + R01-R07) & notify IndexNow
+      - name: Verify live HTTPS gates (G01-G06 + R01-R08) & notify IndexNow
         run: |
           for attempt in $(seq 1 6); do
             if python3 scripts/seo_geo_bundle_auditor.py --mode live --base-url https://holyboom.github.io --require-llms-full && \

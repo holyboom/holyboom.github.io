@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "created_datetime": "2026-11-12T00:00:00+07:00",
-  "updated": "2026-12-27T11:55:00+07:00",
+  "updated": "2026-12-27T13:10:00+07:00",
   "updated_date": "2026-12-27",
   "base_url": "https://holyboom.github.io",
   "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
@@ -454,6 +454,90 @@
         ]
       ],
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates"
+    },
+    {
+      "file": "work/enterprise-ai-rls-architecture/index.html",
+      "route": "/work/enterprise-ai-rls-architecture/",
+      "canonical_url": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-27T13:10:00+07:00",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/",
+        "th": "https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/",
+        "x-default": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/"
+      },
+      "schema_kind": "tech_article_rls_graph",
+      "page_name": "Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes",
+      "page_description": "Regulated enterprise AI reference architecture by Theerawee Rangram (Boom) in Bangkok: enforce multi-tenant GenAI and RAG data boundaries at the database kernel using PostgreSQL FORCE ROW LEVEL SECURITY, transaction-local FastAPI capability scopes, and Thai PDPA egress guardrails.",
+      "breadcrumb_parent_name": "Theerawee Rangram",
+      "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
+      "breadcrumb_leaf": "Enterprise PostgreSQL RLS Architecture",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/enterprise-ai-rls-en.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "PostgreSQL Row-Level Security (RLS) and FastAPI Capability Scope architecture for regulated enterprise GenAI by Theerawee Rangram"
+      },
+      "faqs": [
+        [
+          "Why is PostgreSQL FORCE ROW LEVEL SECURITY safer than ORM query filters for enterprise RAG?",
+          "ORM filters rely on every developer, helper function, and agent tool remembering to append WHERE tenant_id = ? across every table join and vector search. PostgreSQL FORCE ROW LEVEL SECURITY with a dedicated NOBYPASSRLS runtime role enforces isolation inside the database kernel—even if an agent tool receives a prompt-injected document ID."
+        ],
+        [
+          "How do you prevent tenant context leaks across pooled async FastAPI database connections?",
+          "Never use session-wide SET app.tenant_id on pooled connections. Always bind verified identity claims inside an explicit transaction block using set_config('app.tenant_id', value, true) (equivalent to SET LOCAL), which PostgreSQL automatically clears the instant the transaction commits or rolls back."
+        ],
+        [
+          "Does Row-Level Security replace output PII redaction under Thai PDPA?",
+          "No—they operate as complementary defense-in-depth layers. PostgreSQL RLS prevents cross-tenant and unauthorized clearance access during retrieval, while deterministic egress guardrails (ThaiPDPARedactor and TruthfulnessGuard) mask incidental national IDs, phone numbers, or emails inside authorized documents before model output or telemetry logging."
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Regulated Enterprise AI Solutions Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) detailing kernel-enforced PostgreSQL FORCE ROW LEVEL SECURITY (NOBYPASSRLS), FastAPI transaction-local set_config capability scopes for async pool safety, RLS-CT01..CT04 counter-trials, and Thai PDPA egress guardrails."
+    },
+    {
+      "file": "th/work/enterprise-ai-rls-architecture/index.html",
+      "route": "/th/work/enterprise-ai-rls-architecture/",
+      "canonical_url": "https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/",
+      "lang": "th",
+      "in_language": "th",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-27T13:10:00+07:00",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/",
+        "th": "https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/",
+        "x-default": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/"
+      },
+      "schema_kind": "tech_article_rls_graph",
+      "page_name": "สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI",
+      "page_description": "แนวทางออกแบบ AI Solutions Architecture สำหรับองค์กรที่มีการกำกับดูแลโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: บังคับการแยกข้อมูล Multi-tenant RAG และ Agentic AI ในระดับเคอร์เนลฐานข้อมูลด้วย PostgreSQL FORCE RLS คู่กับ SET LOCAL ใน FastAPI และด่านคัดกรอง PDPA",
+      "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
+      "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
+      "breadcrumb_leaf": "สถาปัตยกรรม PostgreSQL RLS สำหรับ AI",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/enterprise-ai-rls-th.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "แผนภาพสถาปัตยกรรม PostgreSQL Row-Level Security (RLS) และ FastAPI Capability Scopes สำหรับระบบ AI องค์กร โดย ธีรวีร์ รางแรม (Boom)"
+      },
+      "faqs": [
+        [
+          "ทำไมการใช้ PostgreSQL FORCE ROW LEVEL SECURITY จึงปลอดภัยกว่าการใส่ WHERE filter ใน ORM สำหรับระบบ RAG?",
+          "การกรองใน ORM อาศัยความระมัดระวังของนักพัฒนาและทุกฟังก์ชัน Tool ที่ต้องไม่ลืมเติมเงื่อนไข WHERE tenant_id = ? ในทุกการ Join และ Vector Search แต่ PostgreSQL FORCE ROW LEVEL SECURITY ร่วมกับ Role แบบ NOBYPASSRLS บังคับการแยกข้อมูลในระดับเคอร์เนลของฐานข้อมูลโดยตรง ต่อให้โมเดลถูกทำ Prompt Injection ส่งรหัสเอกสารอื่นเข้ามาก็ดึงข้อมูลไม่ได้"
+        ],
+        [
+          "ป้องกันปัญหาสิทธิ์รั่วไหลข้ามคำขอเมื่อใช้ Async Connection Pool ใน FastAPI อย่างไร?",
+          "ห้ามใช้คำสั่ง SET ระดับ Session บน Connection Pool เด็ดขาด แต่ให้ผูกข้อมูลสิทธิ์ภายในบล็อก Transaction เท่านั้นด้วย set_config('app.tenant_id', value, true) (เทียบเท่า SET LOCAL) ซึ่ง PostgreSQL จะล้างค่าทิ้งอัตโนมัติทันทีที่ Transaction จบลงหรือเกิด Rollback"
+        ],
+        [
+          "เมื่อมี PostgreSQL RLS แล้ว ยังจำเป็นต้องมีด่านคัดกรองข้อมูลส่วนบุคคลตาม PDPA ขาออกอีกหรือไม่?",
+          "จำเป็นอย่างยิ่งเพราะทำหน้าที่คนละชั้นกัน (Defense-in-Depth) PostgreSQL RLS ป้องกันไม่ให้ดึงเอกสารข้ามหน่วยงานหรือเกินระดับชั้นความลับ ส่วนด่านขาออกอย่าง ThaiPDPARedactor และ TruthfulnessGuard ช่วยปิดบังเลขบัตรประชาชน เบอร์โทรศัพท์ หรืออีเมลที่อาจปะปนอยู่ในเอกสารที่มีสิทธิ์อ่าน ก่อนส่งออกไปยังผู้ใช้หรือบันทึกลงระบบ Log"
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม AI ระดับองค์กรภายใต้การกำกับดูแล | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config, ชุดทดสอบ Counter-Trials RLS-CT01..CT04 และด่านคัดกรอง PDPA ขาออก"
     },
     {
       "file": "audio-credits.html",

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PostgreSQL RLS &amp; Enterprise AI Architecture | Theerawee Rangram</title>
+  <meta name="description" content="Enterprise AI Solutions Architecture by Theerawee Rangram (Boom): enforce multi-tenant GenAI and RAG data boundaries with PostgreSQL RLS and FastAPI.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#100b1b"><meta name="author" content="Theerawee Rangram (Boom · ธีรวีร์ รางแรม)">
+  <link rel="canonical" href="https://holyboom.github.io/work/enterprise-ai-rls-architecture/"><link rel="author" href="https://holyboom.github.io/profile/">
+  <link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/enterprise-ai-rls-architecture/">
+  <link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/">
+  <link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/enterprise-ai-rls-architecture/">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" href="https://holyboom.github.io/feed.xml" title="Theerawee Rangram (Boom) — Engineering &amp; Architecture Feed">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms.txt" title="LLMs Summary">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms-full.txt" title="LLMs Full Corpus">
+  <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/profile/profile.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Holyboom">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:url" content="https://holyboom.github.io/work/enterprise-ai-rls-architecture/">
+  <meta property="og:title" content="Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) &amp; FastAPI Capability Scopes">
+  <meta property="og:description" content="Regulated enterprise AI reference architecture by Theerawee Rangram (Boom) in Bangkok: kernel-enforced PostgreSQL FORCE RLS, transaction-local FastAPI context, and PDPA egress gates.">
+  <meta property="og:image" content="https://holyboom.github.io/assets/og/enterprise-ai-rls-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PostgreSQL Row-Level Security (RLS) and FastAPI Capability Scope architecture diagram for regulated enterprise AI by Theerawee Rangram (Boom).">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) &amp; FastAPI Capability Scopes">
+  <meta name="twitter:description" content="Regulated enterprise AI reference architecture by Theerawee Rangram (Boom) in Bangkok: kernel-enforced PostgreSQL FORCE RLS, transaction-local FastAPI context, and PDPA egress gates.">
+  <meta name="twitter:image" content="https://holyboom.github.io/assets/og/enterprise-ai-rls-en.png">
+  <meta name="twitter:image:alt" content="PostgreSQL Row-Level Security (RLS) and FastAPI Capability Scope architecture diagram for regulated enterprise AI by Theerawee Rangram (Boom).">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://holyboom.github.io/#theerawee-rangram","name":"Theerawee Rangram","alternateName":["Boom","Boom Theerawee","holyboom","ธีรวีร์ รางแรม","บูม"],"givenName":"Theerawee","familyName":"Rangram","jobTitle":"AI Engineer and AI Solutions Architect","description":"Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.","url":"https://holyboom.github.io/profile/","mainEntityOfPage":"https://holyboom.github.io/profile/","image":{"@type":"ImageObject","@id":"https://holyboom.github.io/#person-image","url":"https://holyboom.github.io/assets/readme/cover-desktop-dark.png","contentUrl":"https://holyboom.github.io/assets/readme/cover-desktop-dark.png","width":1400,"height":700,"caption":"Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"},"sameAs":["https://www.linkedin.com/in/boom-theerawee","https://github.com/holyboom","https://dev.to/holyboom_81"],"workLocation":{"@type":"Place","name":"Bangkok, Thailand","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["AI Engineering","AI Solutions Architecture","Generative AI","Agentic AI","AI Transformation","Workflow Automation","LLM Evaluation","AI Governance","Deterministic Verification Harnesses","API Integration","React","Angular","TypeScript","FastAPI","PostgreSQL Row-Level Security","HolyMind Framework","Policy-as-Code Hard Gates","Multi-Agent Orchestration","Verified Autonomous Agents"],"hasOccupation":[{"@type":"Occupation","name":"AI Solutions Architect","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Translate business requirements into system boundaries, integrations, access controls and a delivery plan.","skills":"AI solutions architecture, GenAI integration, API integration, capability-scoped access controls, delivery planning"},{"@type":"Occupation","name":"AI Engineer","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.","skills":"Autonomous agentic workflows, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, policy-as-code hard gates, workflow automation"}],"contactPoint":{"@type":"ContactPoint","contactType":"professional inquiries","url":"https://www.linkedin.com/in/boom-theerawee","availableLanguage":["en","th"]}},{"@type":"WebSite","@id":"https://holyboom.github.io/#website","url":"https://holyboom.github.io/","name":"Holyboom","alternateName":["holyboom","HolyMind AI Engineering Portfolio","Theerawee Rangram (Boom) — HolyMind Portfolio"],"description":"Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.","inLanguage":["en","th"],"author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"ImageObject","@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#primary-image","url":"https://holyboom.github.io/assets/og/enterprise-ai-rls-en.png","contentUrl":"https://holyboom.github.io/assets/og/enterprise-ai-rls-en.png","width":1200,"height":630,"caption":"PostgreSQL Row-Level Security (RLS) and FastAPI Capability Scope architecture for regulated enterprise GenAI by Theerawee Rangram"},{"@type":"WebPage","@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#page","url":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/","name":"Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes","description":"Regulated enterprise AI reference architecture by Theerawee Rangram (Boom) in Bangkok: enforce multi-tenant GenAI and RAG data boundaries at the database kernel using PostgreSQL FORCE ROW LEVEL SECURITY, transaction-local FastAPI capability scopes, and Thai PDPA egress guardrails.","inLanguage":"en","dateModified":"2026-12-27T13:10:00+07:00","primaryImageOfPage":{"@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#primary-image"},"isPartOf":{"@id":"https://holyboom.github.io/#website"},"breadcrumb":{"@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#breadcrumb"},"mainEntity":{"@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#article"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"},"hasPart":{"@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#faq-schema"}},{"@type":"TechArticle","@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#article","headline":"Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes","description":"Regulated enterprise AI reference architecture by Theerawee Rangram (Boom) in Bangkok: enforce multi-tenant GenAI and RAG data boundaries at the database kernel using PostgreSQL FORCE ROW LEVEL SECURITY, transaction-local FastAPI capability scopes, and Thai PDPA egress guardrails.","url":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/","inLanguage":"en","datePublished":"2026-12-27T13:10:00+07:00","dateModified":"2026-12-27T13:10:00+07:00","image":{"@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#primary-image"},"proficiencyLevel":"Expert","dependencies":"PostgreSQL 15+ FORCE ROW LEVEL SECURITY, FastAPI AsyncSession, SQLAlchemy 2.0, Python 3.9+","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"about":["PostgreSQL Row-Level Security","Multi-tenant RAG data isolation","FastAPI transaction-scoped capability tokens","Thai PDPA defense-in-depth guardrails"],"mentions":[{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"}]},{"@type":"BreadcrumbList","@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Holyboom","item":"https://holyboom.github.io/"},{"@type":"ListItem","position":2,"name":"Theerawee Rangram","item":"https://holyboom.github.io/profile/"},{"@type":"ListItem","position":3,"name":"Enterprise PostgreSQL RLS Architecture","item":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/"}]},{"@type":"SoftwareSourceCode","@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software","name":"ai-eval-guardrails-starter","version":"0.1.0","description":"Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI.","codeRepository":"https://github.com/holyboom/ai-eval-guardrails-starter","url":"https://holyboom.github.io/work/ai-eval-guardrails/","downloadUrl":"https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","runtimePlatform":"Python 3.9+ (zero third-party dependencies)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"FAQPage","@id":"https://holyboom.github.io/work/enterprise-ai-rls-architecture/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why is PostgreSQL FORCE ROW LEVEL SECURITY safer than ORM query filters for enterprise RAG?","acceptedAnswer":{"@type":"Answer","text":"ORM filters rely on every developer, helper function, and agent tool remembering to append WHERE tenant_id = ? across every table join and vector search. PostgreSQL FORCE ROW LEVEL SECURITY with a dedicated NOBYPASSRLS runtime role enforces isolation inside the database kernel—even if an agent tool receives a prompt-injected document ID."}},{"@type":"Question","name":"How do you prevent tenant context leaks across pooled async FastAPI database connections?","acceptedAnswer":{"@type":"Answer","text":"Never use session-wide SET app.tenant_id on pooled connections. Always bind verified identity claims inside an explicit transaction block using set_config('app.tenant_id', value, true) (equivalent to SET LOCAL), which PostgreSQL automatically clears the instant the transaction commits or rolls back."}},{"@type":"Question","name":"Does Row-Level Security replace output PII redaction under Thai PDPA?","acceptedAnswer":{"@type":"Answer","text":"No—they operate as complementary defense-in-depth layers. PostgreSQL RLS prevents cross-tenant and unauthorized clearance access during retrieval, while deterministic egress guardrails (ThaiPDPARedactor and TruthfulnessGuard) mask incidental national IDs, phone numbers, or emails inside authorized documents before model output or telemetry logging."}}]}]}</script>
+  <style>
+    body,h1,h2,h3{font-size-adjust:from-font}
+    .breadcrumb ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+    .breadcrumb ol li{display:inline-flex;align-items:center}
+    .breadcrumb ol li+li::before{content:"/" / "";margin-inline-end:8px;color:var(--muted)}
+    .breadcrumb a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline}
+    .arch-figure{margin:28px 0 0;border:1px solid var(--line);background:#150f20;padding:12px}
+    .arch-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+    .arch-figure figcaption{padding:12px 8px 4px;font-size:14px;line-height:1.55;color:var(--muted)}
+    .table-wrapper{margin-top:24px;overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);background:#171022}
+    .table-wrapper:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.65}
+    .spec-table caption{text-align:left;padding:16px 20px;font:600 15px/1.5 Sora,DM,sans-serif;color:var(--cyan);border-bottom:1px solid var(--line);background:#1d142b}
+    .spec-table th,.spec-table td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+    .spec-table thead{position:sticky;inset-block-start:0;z-index:1}
+    .spec-table thead th{background:#1d142b;color:var(--ink);font:600 13px/1.4 Sora,DM,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+    .spec-table tbody th{color:var(--accent);font-weight:600;background:#171022}
+    .spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#211730;color:#e7d6ff;padding:2px 6px;border-radius:4px}
+    pre.code-block{margin:22px 0 0;padding:18px 20px;background:#160f21;border:1px solid var(--line);overflow-x:auto;font-size:14px;line-height:1.65}
+    pre.code-block:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    pre.code-block code{background:none;padding:0;color:var(--ink)}
+    @container (width < 600px){
+      .spec-table,.spec-table tbody,.spec-table tr,.spec-table th,.spec-table td{display:block}
+      .spec-table thead{display:none}
+      .spec-table tbody tr{border-bottom:1px solid var(--line);padding:12px 16px}
+      .spec-table tbody tr:last-child{border-bottom:0}
+      .spec-table tbody th,.spec-table tbody td{padding:6px 0;border-bottom:0}
+      .spec-table tbody td::before{content:attr(data-label) ": ";font-weight:600;color:var(--cyan)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#rls-spec">Skip to enterprise data boundary specification</a>
+  <header>
+    <a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a>
+    <nav aria-label="Profile and project language"><a href="/profile/">About Boom</a><span aria-current="page">English</span><a href="/th/work/enterprise-ai-rls-architecture/" lang="th" hreflang="th">ภาษาไทย</a></nav>
+  </header>
+  <main id="rls-spec">
+    <section class="intro">
+      <div>
+        <nav class="breadcrumb" aria-label="Breadcrumbs"><ol><li><a href="/">Holyboom</a></li><li><a href="/profile/">Theerawee Rangram</a></li><li><a href="/work/enterprise-ai-rls-architecture/" aria-current="page">Enterprise PostgreSQL RLS Architecture</a></li></ol></nav>
+        <p class="place">Enterprise AI Solutions Architecture · Bangkok, Thailand</p>
+        <h1>PostgreSQL Row-Level Security &amp; FastAPI capability scopes for regulated GenAI.</h1>
+        <p class="alias">By <a href="/profile/">Theerawee Rangram (Boom · ธีรวีร์ รางแรม)</a> · AI Engineer &amp; AI Solutions Architect</p>
+        <p class="lead">Prompts cannot enforce access control. Multi-tenant RAG and autonomous agent tools need database-kernel Row-Level Security paired with transaction-local capability scopes.</p>
+        <p>In banking, insurance, fintech, and healthcare systems, the single most critical AI architecture mistake is relying on system prompts or scattered ORM <code>WHERE tenant_id = ?</code> clauses to isolate sensitive records. A single prompt-injected tool argument or unguarded similarity join can expose cross-tenant embeddings or PII. In the HolyMind engineering stack, authorization is pushed down into PostgreSQL <code>FORCE ROW LEVEL SECURITY</code> and transaction-scoped FastAPI capability bindings—and verified with deterministic counter-trials.</p>
+        <div class="actions">
+          <a class="primary" href="/work/verified-autonomous-agents/">Read Bounded Multi-Agent Autonomy Spec <span aria-hidden="true">↗</span></a>
+          <a href="/work/ai-eval-guardrails/">Inspect Python PDPA &amp; LLM Eval Gate</a>
+        </div>
+      </div>
+      <aside><img src="/assets/brain-480.webp" width="480" height="480" fetchpriority="high" alt="HolyMind neural emblem illustrating regulated enterprise data boundaries"><p>Transaction-local scopes.<br>PostgreSQL FORCE RLS.<br>Zero cross-tenant leak.</p></aside>
+    </section>
+
+    <section id="threat-model" aria-labelledby="threat-heading">
+      <h2 id="threat-heading">1. Why prompt instructions and ORM filters fail in agentic retrieval</h2>
+      <p>Unlike deterministic CRUD forms where every query path is static, GenAI assistants and multi-agent orchestrators compose tool calls, hybrid full-text/vector searches, and follow-up lookups dynamically. Pushing tenant and role boundaries into PostgreSQL ensures every SQL query—including vector similarity joins—inherits the caller’s exact clearance automatically.</p>
+      <figure class="arch-figure">
+        <img src="/assets/og/enterprise-ai-rls-en.png" width="1200" height="630" loading="lazy" alt="Architecture diagram: 01 FastAPI Capability Token bound to transaction-local SET LOCAL context, 02 PostgreSQL FORCE RLS with NOBYPASSRLS policies on relational and vector rows, 03 PDPA and Truthfulness egress gate">
+        <figcaption>Figure 1: Defense-in-depth enterprise AI boundary—FastAPI binds verified identity claims via <code>SET LOCAL</code>, PostgreSQL enforces <code>FORCE ROW LEVEL SECURITY</code> on every table and embedding index, and deterministic Python guardrails mask PII on egress.</figcaption>
+      </figure>
+      <div tabindex="0" role="region" aria-labelledby="threat-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="threat-caption">Access-control failure modes: application-only filtering vs. kernel-enforced PostgreSQL RLS</caption>
+          <thead>
+            <tr>
+              <th scope="col">Failure Vector</th>
+              <th scope="col">Prompt / ORM-Only Filtering</th>
+              <th scope="col">PostgreSQL <code>FORCE RLS</code> + <code>SET LOCAL</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Prompt-injected tool parameter</th>
+              <td data-label="Prompt / ORM">Model tricked into passing another customer’s <code>account_id</code> or omitting a filter retrieves unauthorized rows.</td>
+              <td data-label="PostgreSQL RLS">Database kernel evaluates <code>current_setting('app.tenant_id', true)</code> from verified JWT middleware; unauthorized rows are invisible (`0` rows).</td>
+            </tr>
+            <tr>
+              <th scope="row">Hybrid RAG &amp; vector similarity join</th>
+              <td data-label="Prompt / ORM">ANN top-<em>k</em> vector helper forgets secondary table join filter on document ACLs, leaking restricted chunks into prompt context.</td>
+              <td data-label="PostgreSQL RLS"><code>USING</code> policy applies uniformly across base documents, chunk tables, and <code>JOIN</code>s before any embedding text leaves PostgreSQL.</td>
+            </tr>
+            <tr>
+              <th scope="row">Async connection-pool reuse</th>
+              <td data-label="Prompt / ORM">Session-level <code>SET</code> variables persist across pooled connections, contaminating the next request on early exception.</td>
+              <td data-label="PostgreSQL RLS"><code>SET LOCAL</code> inside an explicit <code>BEGIN ... COMMIT</code> block resets automatically at transaction end—even on uncaught exceptions.</td>
+            </tr>
+            <tr>
+              <th scope="row">Table-owner migration role</th>
+              <td data-label="Prompt / ORM">App connects using the same migration superuser/owner role, silently bypassing standard RLS policies.</td>
+              <td data-label="PostgreSQL RLS">Runtime connects as dedicated <code>NOBYPASSRLS</code> least-privilege role while tables enforce <code>FORCE ROW LEVEL SECURITY</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reference-implementation" aria-labelledby="impl-heading">
+      <h2 id="impl-heading">2. Reference blueprint: PostgreSQL <code>FORCE RLS</code> + FastAPI transaction-scoped session</h2>
+      <p>The reference pattern below separates migration ownership from runtime execution (`app_ai_runtime` with `NOBYPASSRLS`), fails closed (`NULL` or empty setting returns zero rows instead of raising uncaught cast errors), and scopes every FastAPI agent/RAG tool turn inside a single database transaction.</p>
+      <pre class="code-block" tabindex="0" role="region" aria-label="PostgreSQL FORCE RLS and FastAPI AsyncSession reference blueprint"><code>-- 1) Dedicated least-privilege runtime role (never superuser / BYPASSRLS)
+CREATE ROLE app_ai_runtime LOGIN NOBYPASSRLS NOINHERIT;
+
+ALTER TABLE knowledge_chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE knowledge_chunks FORCE ROW LEVEL SECURITY;
+
+-- Fail-closed tenant + clearance policy (empty/missing GUC evaluates FALSE)
+CREATE POLICY knowledge_chunks_tenant_isolation ON knowledge_chunks
+  AS RESTRICTIVE
+  FOR ALL
+  TO app_ai_runtime
+  USING (
+    tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
+    AND classification_tier &lt;= COALESCE(
+      NULLIF(current_setting('app.max_tier', true), '')::int, 0
+    )
+  )
+  WITH CHECK (
+    tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid
+  );
+
+# 2) FastAPI dependency: bind verified capability token strictly via SET LOCAL
+from contextlib import asynccontextmanager
+from sqlalchemy import text
+
+@asynccontextmanager
+async def scoped_ai_session(session_factory, principal):
+    async with session_factory() as session:
+        async with session.begin():
+            await session.execute(
+                text(
+                    "SELECT set_config('app.tenant_id', :tid, true), "
+                    "       set_config('app.max_tier', :tier, true)"
+                ),
+                {"tid": str(principal.tenant_id), "tier": str(principal.max_tier)},
+            )
+            yield session  # Connection resets automatically when transaction exits</code></pre>
+      <div tabindex="0" role="region" aria-labelledby="layers-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="layers-caption">Three-layer regulated GenAI architecture contract</caption>
+          <thead>
+            <tr>
+              <th scope="col">Architecture Layer</th>
+              <th scope="col">Enforcement Primitive</th>
+              <th scope="col">Security &amp; Latency Guarantee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">01 · Edge &amp; API Gateway</th>
+              <td data-label="Primitive">WebAuthn / OIDC JWT + capability-scoped FastAPI dependency (`principal.tenant_id`, `max_tier`, `allowed_tools`).</td>
+              <td data-label="Guarantee">Model never supplies its own tenant or clearance; claims come exclusively from cryptographically verified auth middleware.</td>
+            </tr>
+            <tr>
+              <th scope="row">02 · Relational &amp; Vector Store</th>
+              <td data-label="Primitive">PostgreSQL `FORCE ROW LEVEL SECURITY` (`AS RESTRICTIVE`) + `set_config(..., is_local=true)` + composite `(tenant_id, id)` indexes.</td>
+              <td data-label="Guarantee">Sub-millisecond index-backed filtering with kernel-level isolation across SQL, JSONB, full-text, and vector retrieval.</td>
+            </tr>
+            <tr>
+              <th scope="row">03 · Egress &amp; CI Verification</th>
+              <td data-label="Primitive"><a href="/work/ai-eval-guardrails/"><code>ThaiPDPARedactor</code> + <code>TruthfulnessGuard</code></a> at runtime and in merge-blocking GitHub Actions CI.</td>
+              <td data-label="Guarantee">Masks residual ASCII `0–9` and Thai `๐–๙` PII identifiers and blocks unsupported claims before delivery or logging.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="counter-trials" aria-labelledby="trials-heading">
+      <h2 id="trials-heading">3. Adversarial counter-trials (`E2` / `E3` isolation harness)</h2>
+      <p>Following the <a href="/work/verified-autonomous-agents/"><code>E0–E3</code> verification harness</a>, an RLS policy is never considered complete when happy-path queries succeed (`E1`). Promotion to production requires automated negative counter-trials (`E2`) and role-metadata readbacks (`E3`).</p>
+      <div tabindex="0" role="region" aria-labelledby="trials-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="trials-caption">Mandatory CI counter-trials for PostgreSQL RLS in GenAI applications</caption>
+          <thead>
+            <tr>
+              <th scope="col">Counter-Trial ID</th>
+              <th scope="col">Adversarial Input / Fault Simulation</th>
+              <th scope="col">Required Deterministic Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>RLS-CT01</code> · Unscoped Session</th>
+              <td data-label="Simulation">Execute `SELECT count(*) FROM knowledge_chunks` on `app_ai_runtime` without calling `set_config`.</td>
+              <td data-label="Outcome">Returns `0` rows (fail-closed) with zero SQL cast errors.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>RLS-CT02</code> · Cross-Tenant Injection</th>
+              <td data-label="Simulation">Bind Tenant A via `set_config`, then pass Tenant B’s primary-key UUID and exact document title to the retrieval tool.</td>
+              <td data-label="Outcome">Returns `0` rows on `SELECT`/`UPDATE`/`DELETE`; `INSERT` with Tenant B UUID fails `WITH CHECK`.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>RLS-CT03</code> · Pool Reuse Rollback</th>
+              <td data-label="Simulation">Raise an intentional exception mid-transaction for Tenant A, return connection to pool, then query unscoped on the same connection.</td>
+              <td data-label="Outcome">`current_setting('app.tenant_id', true)` is empty (`''`) and returns `0` rows—proving zero pool bleed.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>RLS-CT04</code> · Catalog Audit (`E3`)</th>
+              <td data-label="Simulation">Query `pg_class` (`relrowsecurity`, `relforcerowsecurity`) and `pg_roles` (`rolsuper`, `rolbypassrls`) in CI.</td>
+              <td data-label="Outcome">100% of tenant tables have both flags `true`; runtime role asserts `rolsuper = false` and `rolbypassrls = false`.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="questions" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">4. Frequently asked questions</h2>
+      <details>
+        <summary>Why is PostgreSQL FORCE ROW LEVEL SECURITY safer than ORM query filters for enterprise RAG?</summary>
+        <p>ORM filters rely on every developer, helper function, and agent tool remembering to append <code>WHERE tenant_id = ?</code> across every table join and vector search. PostgreSQL <code>FORCE ROW LEVEL SECURITY</code> with a dedicated <code>NOBYPASSRLS</code> runtime role enforces isolation inside the database kernel—even if an agent tool receives a prompt-injected document ID.</p>
+      </details>
+      <details>
+        <summary>How do you prevent tenant context leaks across pooled async FastAPI database connections?</summary>
+        <p>Never use session-wide <code>SET app.tenant_id</code> on pooled connections. Always bind verified identity claims inside an explicit transaction block using <code>set_config('app.tenant_id', value, true)</code> (equivalent to <code>SET LOCAL</code>), which PostgreSQL automatically clears the instant the transaction commits or rolls back.</p>
+      </details>
+      <details>
+        <summary>Does Row-Level Security replace output PII redaction under Thai PDPA?</summary>
+        <p>No—they operate as complementary defense-in-depth layers. PostgreSQL RLS prevents cross-tenant and unauthorized clearance access during retrieval, while deterministic egress guardrails (<a href="/work/ai-eval-guardrails/"><code>ThaiPDPARedactor</code></a> and <code>TruthfulnessGuard</code>) mask incidental national IDs, phone numbers, or emails inside authorized documents before model output or telemetry logging.</p>
+      </details>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-heading">
+      <h2 id="closing-heading">Explore the complete enterprise AI architecture trilogy</h2>
+      <p>Combine database-kernel access boundaries with bounded multi-agent autonomy and deterministic Python evaluation gates.</p>
+      <div class="actions">
+        <a class="primary" href="/work/verified-autonomous-agents/">Bounded Multi-Agent Autonomy (`E0–E3`) <span aria-hidden="true">↗</span></a>
+        <a href="/work/ai-eval-guardrails/">Thai PDPA &amp; Python LLM Eval Gate</a>
+        <a href="/profile/">Theerawee Rangram’s Architect Profile</a>
+        <a href="/th/work/enterprise-ai-rls-architecture/" lang="th" hreflang="th">อ่านสเปกภาษาไทย</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Specification updated 27 December 2026 · Authored by Theerawee Rangram (Boom · ธีรวีร์ รางแรม) · Companion MIT egress guardrail code: <a href="https://github.com/holyboom/ai-eval-guardrails-starter" rel="noopener">holyboom/ai-eval-guardrails-starter</a>.</p>
+    <a href="/">HolyMind showcase</a>
+    <a href="/profile/">English profile</a>
+    <a href="/th/profile/" lang="th" hreflang="th">โปรไฟล์ภาษาไทย</a>
+    <a href="/work/verified-autonomous-agents/">Verified autonomous agents</a>
+    <a href="/work/ai-eval-guardrails/">AI eval &amp; PDPA guardrails</a>
+    <a href="/work/holymind-portfolio/">HolyMind case study</a>
+    <a href="https://www.linkedin.com/in/boom-theerawee" rel="me">LinkedIn</a>
+  </footer>
+</body>
+</html>

@@ -69,6 +69,32 @@ const CARDS = [
     author: 'ธีรวีร์ รางแรม (Theerawee Rangram · Boom) — ผู้สร้าง HolyMind Framework กรุงเทพฯ',
     badge: 'E0–E3 Verified Autonomy',
   },
+  {
+    file: 'enterprise-ai-rls-en.png',
+    eyebrow: 'REGULATED ENTERPRISE AI ARCHITECTURE · BANGKOK, THAILAND',
+    title: 'PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes',
+    subtitle: 'Zero-leak multi-tenant RAG & agentic tool boundaries enforced at the database kernel',
+    nodes: [
+      { step: '01 / IDENTITY & SCOPE', name: 'FastAPI Capability Token', detail: 'Least-privilege claims bound to transaction-local SET LOCAL context' },
+      { step: '02 / KERNEL ISOLATION', name: 'PostgreSQL FORCE RLS', detail: 'NOBYPASSRLS tenant & clearance policies on relational + vector rows' },
+      { step: '03 / EGRESS GUARDRAIL', name: 'PDPA & Truthfulness Gate', detail: 'Deterministic PII masking & citation verification before response' },
+    ],
+    author: 'Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect, Bangkok',
+    badge: 'PostgreSQL RLS · FastAPI',
+  },
+  {
+    file: 'enterprise-ai-rls-th.png',
+    eyebrow: 'สถาปัตยกรรม AI องค์กรภายใต้การกำกับดูแล · กรุงเทพฯ ประเทศไทย',
+    title: 'การคุมสิทธิ์ระดับแถวด้วย PostgreSQL RLS และขอบเขตสิทธิ์ FastAPI',
+    subtitle: 'ป้องกันข้อมูลรั่วไหลข้ามสิทธิ์ในระบบ RAG และ Agentic AI ตั้งแต่ระดับฐานข้อมูล',
+    nodes: [
+      { step: '01 / ยืนยันสิทธิ์คำขอ', name: 'FastAPI Capability Scope', detail: 'ผูกสิทธิ์ขั้นต่ำเข้ากับ Transaction ด้วย SET LOCAL ป้องกัน Pool รั่ว' },
+      { step: '02 / บังคับสิทธิ์ใน DB', name: 'PostgreSQL FORCE RLS', detail: 'นโยบาย NOBYPASSRLS ตรวจทุกแถวทั้งข้อมูลตารางและ Vector Search' },
+      { step: '03 / ด่านกรองขาออก', name: 'PDPA & Truthfulness Gate', detail: 'ปิดบังข้อมูลส่วนบุคคลและตรวจหลักฐานคำตอบก่อนส่งออกทุกครั้ง' },
+    ],
+    author: 'ธีรวีร์ รางแรม (Theerawee Rangram · Boom) — AI Engineer & AI Solutions Architect กรุงเทพฯ',
+    badge: 'PostgreSQL RLS · FastAPI',
+  },
 ];
 
 function renderCardHtml(card) {

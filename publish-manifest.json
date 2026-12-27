@@ -4,6 +4,7 @@
   "files": [
     ".nojekyll",
     "index.html",
+    "404.html",
     "audio-credits.html",
     "profile/index.html",
     "profile/person.json",
@@ -16,6 +17,8 @@
     "th/work/ai-eval-guardrails/index.html",
     "work/verified-autonomous-agents/index.html",
     "th/work/verified-autonomous-agents/index.html",
+    "work/enterprise-ai-rls-architecture/index.html",
+    "th/work/enterprise-ai-rls-architecture/index.html",
     "robots.txt",
     "sitemap.xml",
     "sitemap-pages.xml",

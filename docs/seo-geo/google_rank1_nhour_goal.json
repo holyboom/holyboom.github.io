@@ -1,9 +1,10 @@
 {
   "goal_metadata": {
-    "title": "Google #1 Website Authority & Bilingual Technical Landing Architecture for holyboom.github.io",
+    "title": "Google #1 Website Authority & 12-Route Bilingual Enterprise AI Architecture Trilogy for holyboom.github.io",
     "prompt_director_source": "local_guidance",
     "target_domain": "https://holyboom.github.io",
     "baseline_observed_utc": "2026-12-26T20:10:15Z",
+    "latest_wave_utc": "2026-12-27T06:16:00Z",
     "baseline_serp_e3": {
       "HolyMind Framework": {
         "rank_1_url": "https://holyboom.github.io/",
@@ -18,44 +19,47 @@
         "rank_1_url": "https://th.jobsdb.com/th/profiles/%E0%B8%98%E0%B8%B5%E0%B8%A3%E0%B8%A7%E0%B8%B5%E0%B8%A3%E0%B9%8C-%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1-YZkjwyQbMV",
         "holyboom_home_rank": 6,
         "holyboom_th_profile_rank": "indexed_below_home",
-        "google_classifier_anomaly": "DtcAugmentedPeregrine shopping/price warning observed on https://holyboom.github.io/"
+        "google_classifier_anomaly": "DtcAugmentedPeregrine shopping/price warning observed on https://holyboom.github.io/ prior to commit ed9333c"
       },
       "Thai PDPA PII redaction Python LLM evaluation": {
         "rank_1_url": "https://www.mdpi.com/2076-3417/15/9/4923",
         "recent_competitor_page1": "https://apify.com/thai-data-tools/thai-pii-redactor/output-schema",
-        "holyboom_best_rank": "not_in_top_10_missing_dedicated_html_route"
+        "holyboom_best_rank": "shipped_dedicated_bilingual_html_routes_pending_recrawl"
+      },
+      "PostgreSQL RLS FastAPI AI architecture": {
+        "holyboom_best_rank": "shipped_dedicated_bilingual_html_routes_pending_recrawl"
       }
     },
     "essential_criteria": [
       {
         "id": "C01",
         "name": "n-hour-dynamic-expansion v2.1.2 Cloud Skill & Deterministic Engine Operational",
-        "expected": "SKILL.md v2.1.2 + nhour_engine.py + 3 reference guides registered in Cloud Personal Skills and passing init/plan-check.",
-        "looks_like_success_failure": "Skill copied to .agents/skills without save_skill registration or accidentally overwritten with v1/v2.0."
+        "expected": "SKILL.md v2.1.2 + nhour_engine.py + 3 reference guides registered in Cloud Personal Skills and passing init/plan-check/scan/close-check.",
+        "looks_like_success_failure": "Skill copied to .agents/skills without save_skill registration or assuming fresh N on continuation."
       },
       {
         "id": "C02",
-        "name": "Purge Google Shopping Classifier Signals on index.html",
-        "expected": "Zero data-type=service, meta page-type=service, or price-less Schema.org Offer nodes in dist/index.html while keeping ProfilePage + Person #theerawee-rangram intact.",
-        "looks_like_success_failure": "Removing makesOffer accidentally removes Person or ProfilePage node required by check-discovery.py line 336."
+        "name": "Purge Google Shopping Classifier Signals & Legacy Current-Capability HITL Labels",
+        "expected": "Zero data-type=service, meta page-type=service, price-less Schema.org Offer nodes, or legacy current-capability Human-in-the-loop labels across all 12 routes while preserving Person #theerawee-rangram and historical 2024 ttb career facts.",
+        "looks_like_success_failure": "Removing makesOffer removes Person/ProfilePage node or alters historical 2024 career truthfulness."
       },
       {
         "id": "C03",
-        "name": "Consolidate Bilingual EN/TH Internal Link Equity Without Breaking Copy/Height Budgets",
-        "expected": "Homepage and work case-study routes link prominently with descriptive EN/TH anchor text to /profile/, /th/profile/, /work/holymind-portfolio/, and /work/ai-eval-guardrails/ while keeping 533/533 profile copy checks and <9000px mobile homepage height.",
+        "name": "Consolidate Bilingual EN/TH Internal PageRank & 404 Recovery Hub Without Breaking Copy/Height Budgets",
+        "expected": "Homepage, #2-ranked /profile/ & /th/profile/ (#profile-tech-directory), and work specs pass internal PageRank across all 12 canonical routes + bilingual cross-name anchors + custom 404.html (noindex,follow) while keeping 533/533 profile copy checks and <9000px mobile homepage height.",
         "looks_like_success_failure": "Adding visible links shifts an XPath in profile-copy-locations.json or pushes 390x844 homepage scrollHeight >= 9000."
       },
       {
         "id": "C04",
-        "name": "Pre-Rendered Bilingual Static HTML Authority Pages (/work/ai-eval-guardrails/ EN & TH)",
-        "expected": "Static HTML routes /work/ai-eval-guardrails/ and /th/work/ai-eval-guardrails/ ship in dist/ with single H1, reciprocal hreflang, self-contained TechArticle + SoftwareSourceCode @graph (<10k chars, 0 dangling # @id), verifiable architecture/exit-code tables, sitemap.xml (8 HTML URLs), llms.txt, and llms-full.txt (0 orphan RAG chunks).",
-        "looks_like_success_failure": "Pages exist in source repo and pass local HTML checks, but are omitted from publish-manifest.json and 404 on live GitHub Pages."
+        "name": "Pre-Rendered 12-Route Bilingual Enterprise AI Architecture Trilogy & Rich Results",
+        "expected": "12 canonical HTML routes (5 bilingual EN/TH pairs + / + /audio-credits.html) ship in dist/ with single H1, reciprocal hreflang, self-contained @graph (<10k chars, 0 dangling # @id, ImageObject 1200x630 PNG diagrams, ISO 8601 DateTime +07:00), dual sitemaps (sitemap.xml + sitemap-pages.xml), Atom 1.0 feed (/feed.xml), llms.txt, and llms-full.txt (0 orphan RAG chunks).",
+        "looks_like_success_failure": "Pages exist in source repo and pass local HTML checks, but are omitted from publish-manifest.json or fail mobile font-swap CLS."
       },
       {
         "id": "C05",
-        "name": "Deterministic Rank-1 Readiness Verifier & Off-Site Authority Consolidation Kit",
-        "expected": "scripts/seo_rank1_verifier.py passes 100% locally and against live https://holyboom.github.io, IndexNow returns HTTP 200 for all 8 HTML routes + llms endpoints, and GOOGLE_RANK1_PLAYBOOK.md provides exact Cody/operator execution steps.",
-        "looks_like_success_failure": "Verifier passes local dist/ while live CDN still serves old sitemap or private docs leak as HTTP 200."
+        "name": "Deterministic 12-Route Rank-1 Verifier (R01-R08), Post-Deploy Live CI Gate & Cody Drive Sync",
+        "expected": "check-discovery.py (4,173 assertions, 30/30 mutation tests), seo_geo_bundle_auditor.py (G01-G06), and seo_rank1_verifier.py (R01-R08) pass locally and on live https://holyboom.github.io; IndexNow returns HTTP 200; Cody Drive brief passes SHA-256 readback.",
+        "looks_like_success_failure": "Verifier passes local dist/ while live CDN serves stale files, unknown paths return HTTP 200 instead of HTTP 404, or private docs leak."
       }
     ]
   },
@@ -98,12 +102,6 @@
       "tier": "gate",
       "criterion": "C01",
       "target": "n-hour-dynamic-expansion-v2.1.2",
-      "failure_mode": "unregistered_cloud_skill_or_wrong_version",
-      "impact": 5,
-      "leverage": 5,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 5,
       "est_minutes": 15,
       "fes": 15
     },
@@ -113,12 +111,6 @@
       "tier": "essential",
       "criterion": "C02",
       "target": "index.html+scripts/build-seo-geo.py",
-      "failure_mode": "peregrine_shopping_offer_misclassification",
-      "impact": 5,
-      "leverage": 5,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 5,
       "est_minutes": 20,
       "fes": 16
     },
@@ -128,12 +120,6 @@
       "tier": "essential",
       "criterion": "C04",
       "target": "work/ai-eval-guardrails+th/work/ai-eval-guardrails",
-      "failure_mode": "missing_static_html_landing_for_pdpa_llm_eval",
-      "impact": 5,
-      "leverage": 5,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 5,
       "est_minutes": 35,
       "fes": 18
     },
@@ -143,12 +129,6 @@
       "tier": "essential",
       "criterion": "C03",
       "target": "index.html+work/holymind-portfolio+th/work/holymind-portfolio",
-      "failure_mode": "weak_thai_profile_and_case_study_anchor_equity",
-      "impact": 4,
-      "leverage": 5,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 5,
       "est_minutes": 20,
       "fes": 14
     },
@@ -158,12 +138,6 @@
       "tier": "essential",
       "criterion": "C04",
       "target": "site_seo_ssot.json+sitemap.xml+llms-full.txt+publish-manifest.json",
-      "failure_mode": "manifest_omission_or_orphan_rag_chunk",
-      "impact": 5,
-      "leverage": 4,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 5,
       "est_minutes": 18,
       "fes": 15
     },
@@ -173,12 +147,6 @@
       "tier": "essential",
       "criterion": "C05",
       "target": "scripts/seo_rank1_verifier.py+package.json+publish-pages.yml",
-      "failure_mode": "regression_to_offer_schema_or_broken_hreflang",
-      "impact": 5,
-      "leverage": 5,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 5,
       "est_minutes": 20,
       "fes": 16
     },
@@ -188,14 +156,107 @@
       "tier": "dependency",
       "criterion": "C05",
       "target": "docs/seo-geo/GOOGLE_RANK1_PLAYBOOK.md+live_github_pages",
-      "failure_mode": "stale_live_cache_or_unlinked_dr96_repos",
-      "impact": 5,
-      "leverage": 4,
-      "confidence": 5,
-      "alignment": 5,
-      "safety": 4,
       "est_minutes": 22,
       "fes": 14
+    },
+    {
+      "id": "T08-k1-pure-sitemap09-and-iso-datetime-fix",
+      "domain": "SEO / Growth",
+      "tier": "essential",
+      "criterion": "C04",
+      "target": "sitemap-pages.xml+ISO8601_DateTime",
+      "est_minutes": 12,
+      "fes": 17
+    },
+    {
+      "id": "T09-k3-sameas-devto-author-ogprofile-breadcrumb",
+      "domain": "SEO / Growth",
+      "tier": "essential",
+      "criterion": "C03",
+      "target": "Person.sameAs+author_meta+og_profile",
+      "est_minutes": 12,
+      "fes": 16
+    },
+    {
+      "id": "T10-cody-bridge-k1-k3-atomic-dispatch",
+      "domain": "Data / Operations",
+      "tier": "dependency",
+      "criterion": "C05",
+      "target": "gdrive_cody_bridge_outbox",
+      "est_minutes": 10,
+      "fes": 14
+    },
+    {
+      "id": "T11-attach-external-github-repos",
+      "domain": "Infrastructure",
+      "tier": "dependency",
+      "criterion": "C05",
+      "target": "attach_project_resource_github_repos",
+      "est_minutes": 5,
+      "fes": 12
+    },
+    {
+      "id": "T12-retire-hitl-and-ship-verified-autonomy-bilingual-routes",
+      "domain": "Engineering",
+      "tier": "essential",
+      "criterion": "C02",
+      "target": "work/verified-autonomous-agents+th/work/verified-autonomous-agents+profile-gemini-copy.json",
+      "est_minutes": 24,
+      "fes": 18
+    },
+    {
+      "id": "T13-bilingual-1200x630-og-cards-and-imageobject-schema",
+      "domain": "Product / UX",
+      "tier": "essential",
+      "criterion": "C04",
+      "target": "scripts/build-og-cards.cjs+assets/og/*.png+ImageObject",
+      "est_minutes": 14,
+      "fes": 16
+    },
+    {
+      "id": "T14-atom-1.0-feed-and-postdeploy-live-ci-indexnow-gate",
+      "domain": "Infrastructure",
+      "tier": "essential",
+      "criterion": "C05",
+      "target": "feed.xml+publish-pages.yml_postdeploy",
+      "est_minutes": 12,
+      "fes": 16
+    },
+    {
+      "id": "T15-bilingual-enterprise-rls-architecture-routes",
+      "domain": "Engineering",
+      "tier": "essential",
+      "criterion": "C04",
+      "target": "work/enterprise-ai-rls-architecture+th/work/enterprise-ai-rls-architecture+assets/og/enterprise-ai-rls-*.png",
+      "est_minutes": 28,
+      "fes": 18
+    },
+    {
+      "id": "T16-profile-pagerank-directory-and-homepage-post-hitl",
+      "domain": "SEO / Growth",
+      "tier": "essential",
+      "criterion": "C03",
+      "target": "scripts/profile_living.py+assets/profile/living.css+index.html",
+      "est_minutes": 18,
+      "fes": 17
+    },
+    {
+      "id": "T17-bilingual-404-recovery-and-audio-credits-cwv-a11y",
+      "domain": "Product / UX",
+      "tier": "dependency",
+      "criterion": "C03",
+      "target": "404.html+audio-credits.html",
+      "est_minutes": 14,
+      "fes": 13
+    },
+    {
+      "id": "T18-upgrade-discovery-and-rank1-gates-to-12-routes",
+      "domain": "Verification",
+      "tier": "essential",
+      "criterion": "C05",
+      "target": "scripts/check-discovery.py+scripts/test-discovery-gate.py+scripts/seo_rank1_verifier.py",
+      "est_minutes": 16,
+      "fes": 16
     }
   ]
 }
