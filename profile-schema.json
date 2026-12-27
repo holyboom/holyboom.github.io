@@ -8,7 +8,7 @@
     "th"
   ],
   "dateCreated": "2026-11-12T00:00:00+07:00",
-  "dateModified": "2026-12-27T23:30:00+07:00",
+  "dateModified": "2026-12-28T02:45:00+07:00",
   "primaryImageOfPage": {
     "@type": "ImageObject",
     "@id": "https://holyboom.github.io/#person-image",
@@ -16,7 +16,7 @@
     "contentUrl": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
     "width": 1400,
     "height": 700,
-    "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"
+    "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architect & AI Experience Engineer in Bangkok, Creator of HolyMind Framework"
   },
   "isPartOf": {
     "@type": "WebSite",
@@ -28,7 +28,7 @@
       "HolyMind AI Engineering Portfolio",
       "Theerawee Rangram (Boom) — HolyMind Portfolio"
     ],
-    "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
+    "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Solutions Architect & AI Experience Engineer in Bangkok, Thailand.",
     "inLanguage": [
       "en",
       "th"
@@ -53,8 +53,8 @@
     ],
     "givenName": "Theerawee",
     "familyName": "Rangram",
-    "jobTitle": "AI Engineer and AI Solutions Architect",
-    "description": "Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.",
+    "jobTitle": "AI Solutions Architect, AI Experience Engineer, and AI Engineer",
+    "description": "Theerawee Rangram (Boom), AI Solutions Architect, AI Experience Engineer, and AI Engineer in Bangkok, creator of HolyMind Framework. I make complex AI systems feel simple to use and easier for enterprises to trust — combining 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce (applied AI capabilities began at ttb in 2024).",
     "url": "https://holyboom.github.io/profile/",
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
     "image": {
@@ -64,7 +64,7 @@
       "contentUrl": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
       "width": 1400,
       "height": 700,
-      "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"
+      "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architect & AI Experience Engineer in Bangkok, Creator of HolyMind Framework"
     },
     "sameAs": [
       "https://www.linkedin.com/in/boom-theerawee",
@@ -81,25 +81,28 @@
       }
     },
     "knowsAbout": [
-      "AI Engineering",
       "AI Solutions Architecture",
+      "AI Experience Engineering",
+      "Human-Centered Agentic AI",
+      "AI Engineering",
       "Generative AI",
       "Agentic AI",
       "AI Transformation",
       "Workflow Automation",
       "LLM Evaluation",
+      "Thai PDPA-Aware PII Redaction",
       "AI Governance",
       "Deterministic Verification Harnesses",
+      "Policy-as-Code Hard Gates",
+      "Multi-Agent Orchestration",
+      "Verified Autonomous Agents",
       "API Integration",
       "React",
       "Angular",
       "TypeScript",
       "FastAPI",
       "PostgreSQL Row-Level Security",
-      "HolyMind Framework",
-      "Policy-as-Code Hard Gates",
-      "Multi-Agent Orchestration",
-      "Verified Autonomous Agents"
+      "HolyMind Framework"
     ],
     "hasOccupation": [
       {
@@ -107,28 +110,27 @@
         "name": "AI Solutions Architect",
         "occupationLocation": {
           "@type": "City",
-          "name": "Bangkok",
-          "containedInPlace": {
-            "@type": "Country",
-            "name": "Thailand"
-          }
+          "name": "Bangkok, Thailand"
         },
-        "description": "Translate business requirements into system boundaries, integrations, access controls and a delivery plan.",
-        "skills": "AI solutions architecture, GenAI integration, API integration, capability-scoped access controls, delivery planning"
+        "description": "Translate business goals into AI system boundaries, enterprise integrations, access controls, and phased delivery."
+      },
+      {
+        "@type": "Occupation",
+        "name": "AI Experience Engineer",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Bangkok, Thailand"
+        },
+        "description": "Design human-centered AI interfaces and agentic workflows that keep permissions, evidence, and oversight clear."
       },
       {
         "@type": "Occupation",
         "name": "AI Engineer",
         "occupationLocation": {
           "@type": "City",
-          "name": "Bangkok",
-          "containedInPlace": {
-            "@type": "Country",
-            "name": "Thailand"
-          }
+          "name": "Bangkok, Thailand"
         },
-        "description": "Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.",
-        "skills": "Autonomous agentic workflows, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, policy-as-code hard gates, workflow automation"
+        "description": "Build autonomous agentic workflows with deterministic verification harnesses and policy-as-code hard gates."
       }
     ],
     "contactPoint": {

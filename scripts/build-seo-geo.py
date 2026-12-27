@@ -611,6 +611,31 @@ def update_html_routes(ssot: dict) -> None:
                 html_text,
                 count=1,
             )
+        elif route_entry["schema_kind"] == "editorial_article":
+            matches = list(JSONLD_TAG_RE.finditer(html_text))
+            if len(matches) != 1:
+                raise RuntimeError(f"Expected exactly 1 JSON-LD script in {route_entry['file']}, found {len(matches)}")
+            ed_payload = json.loads(matches[0].group(2))
+            person_id = ssot["entity"]["@id"]
+            if "@graph" in ed_payload and isinstance(ed_payload["@graph"], list):
+                new_graph = []
+                for node in ed_payload["@graph"]:
+                    if isinstance(node, dict) and node.get("@type") == "Person" and node.get("@id") == person_id:
+                        new_graph.append(build_person_node(ssot))
+                    elif isinstance(node, dict) and node.get("@type") == "WebSite":
+                        new_graph.append(build_website_node(ssot, person_id))
+                    else:
+                        if isinstance(node, dict) and "dateModified" in node:
+                            node["dateModified"] = route_entry.get("modified_at", ssot["updated"])
+                        new_graph.append(node)
+                ed_payload["@graph"] = new_graph
+            compact_json = dump_compact_jsonld(ed_payload)
+            assert_self_contained_jsonld(compact_json, route_entry["file"])
+            html_text = JSONLD_TAG_RE.sub(
+                lambda m: f"{m.group(1)}{compact_json}{m.group(3)}",
+                html_text,
+                count=1,
+            )
         else:
             matches = list(JSONLD_TAG_RE.finditer(html_text))
             if len(matches) != 1:
@@ -668,8 +693,8 @@ def build_atom_feed_xml(ssot: dict) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
         f"  <id>{xml_escape(base + '/feed.xml')}</id>",
-        "  <title>Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architecture &amp; Engineering</title>",
-        "  <subtitle>Bilingual technical specifications on bounded multi-agent autonomy, E0–E3 verification harnesses, Thai PDPA PII redaction, and the HolyMind Framework in Bangkok, Thailand.</subtitle>",
+        "  <title>Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architecture &amp; AI Experience Engineering</title>",
+        "  <subtitle>I make complex AI systems feel simple to use and easier for enterprises to trust. Bilingual technical specifications on bounded multi-agent autonomy, E0–E3 verification harnesses, Thai PDPA PII redaction, and the HolyMind Framework in Bangkok, Thailand.</subtitle>",
         f"  <updated>{max([updated_dt] + [r.get('modified_at', updated_dt) for r in ssot['routes']])}</updated>",
         f'  <link rel="self" type="application/atom+xml" href="{xml_escape(base + "/feed.xml")}"/>',
         f'  <link rel="alternate" type="text/html" href="{xml_escape(base + "/")}"/>',
@@ -705,7 +730,7 @@ def build_llms_txt(ssot: dict) -> str:
     base = ssot["base_url"]
     return f"""# Theerawee Rangram (Boom) — HolyMind AI Engineering
 
-> Theerawee Rangram (Boom / ธีรวีร์ รางแรม, GitHub: `holyboom`) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, and the creator of HolyMind Framework — combining 9+ years of enterprise software delivery (banking, insurance, fintech, e-commerce) with applied GenAI architecture, bounded multi-agent autonomy, deterministic verification harnesses (`E0–E3`), and policy-as-code hard gates (applied AI work began at ttb in 2024).
+> Theerawee Rangram (Boom / ธีรวีร์ รางแรม, GitHub: `holyboom`) is an AI Solutions Architect, AI Experience Engineer, and AI Engineer based in Bangkok, Thailand, and the creator of HolyMind Framework. Core thesis: "I make complex AI systems feel simple to use and easier for enterprises to trust." Combining 9+ years of enterprise software delivery (banking, insurance, fintech, e-commerce; applied AI work began at ttb in 2024) with human-centered agentic AI, deterministic verification harnesses (`E0–E3`), Thai PDPA-aware PII safeguards, and PostgreSQL Row-Level Security.
 
 ## Canonical Indexable Routes (100% Sitemap Coverage — 16 Routes)
 - [Interactive HolyMind Portfolio & Workbench]({routes_by_path['/']['canonical_url']}): {routes_by_path['/']['summary_for_llms']}
@@ -726,25 +751,27 @@ def build_llms_txt(ssot: dict) -> str:
 - [HolyMind Audio Credits, Provenance & Licensing]({routes_by_path['/audio-credits.html']['canonical_url']}): {routes_by_path['/audio-credits.html']['summary_for_llms']}
 
 ## Machine-Readable Endpoints & Deep Grounding Corpus
-- [Full Technical & Entity Grounding Corpus (`llms-full.txt`)]({base}/llms-full.txt): Complete specifications, 34-skill HolyMind taxonomy, E0–E3 bounded autonomy blueprint, PostgreSQL RLS data-boundary blueprint, open-source evaluation gate architecture, bilingual recruiter FAQs, and verification rules.
+- [Full Technical & Entity Grounding Corpus (`llms-full.txt`)]({base}/llms-full.txt): Complete specifications, three-tier evidence classification, 34-skill HolyMind taxonomy, E0–E3 bounded autonomy blueprint, PostgreSQL RLS data-boundary blueprint, open-source evaluation gate architecture, bilingual recruiter FAQs, and verification rules.
 - [Atom 1.0 Syndication Feed (`feed.xml`)]({base}/feed.xml): Machine-readable Atom 1.0 feed covering all 16 canonical engineering specifications, architecture hubs, and profile routes.
 - [Plain-Text Professional Summary (EN)]({base}/profile/summary.txt): Clean plain-text recruiter summary without HTML or JS.
 - [สรุปโปรไฟล์แบบข้อความ (TH)]({base}/th/profile/summary.txt): Plain-text Thai professional summary.
 - [Canonical Person Entity JSON-LD]({base}/profile/person.json): Standalone Schema.org `Person` definition (`{ssot['entity']['@id']}`).
 
-## Flagship Public Engineering Proof & Open-Source Software
-- [ai-eval-guardrails-starter](https://github.com/holyboom/ai-eval-guardrails-starter) — Status: ACTIVE | Stack: Python 3.9+ (zero third-party dependencies), GitHub Actions | License: MIT | Deterministic `TruthfulnessGuard` (Unicode NFC evidence matching + banned-claim precedence), `ThaiPDPARedactor` (ASCII `0-9` & Thai `๐-๙` PII redaction), and 8-fixture `eval_gate.py` merge-blocking CI gate (`exit 0/1/2`).
-- [Bounded Multi-Agent Autonomy Blueprint]({routes_by_path['/work/verified-autonomous-agents/']['canonical_url']}) — Status: ACTIVE | Stack: Capability-scoped execution, PostgreSQL RLS, Python `E0–E3` verification harnesses | Replaces step-by-step manual review bottlenecks with disjoint concurrent write scopes, counter-trial harnesses, SHA-256 readbacks, and exception-only hard gates.
-- [Enterprise PostgreSQL RLS & FastAPI Capability Architecture]({routes_by_path['/work/enterprise-ai-rls-architecture/']['canonical_url']}) — Status: ACTIVE | Stack: PostgreSQL `FORCE ROW LEVEL SECURITY` (`NOBYPASSRLS`), FastAPI `AsyncSession` (`SET LOCAL`), SQLAlchemy 2.0 | Enforces zero-leak multi-tenant RAG and agentic tool boundaries inside the database kernel with `RLS-CT01..CT04` adversarial counter-trials.
-- [J.A.R.V.I.S. Smart Living](https://jarvis-penthouse.holyboom18.workers.dev/) — Status: ACTIVE | Stack: Cloudflare Workers, D1, KV, WebAuthn Passkeys (ES256), Schema.org JSON-LD, `llms.txt` | Edge-rendered 4K hospitality showcase and private Command Center OS engineered within Cloudflare's $0/mo Free Tier.
-- [HolyMind Interactive Portfolio]({routes_by_path['/work/holymind-portfolio/']['canonical_url']}) — Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM, Playwright CI gates | Source-traceable fictional workbench scenarios, 34-skill interactive explorer, and scroll-sonified Mozart K.545 arrangement.
+## Flagship Public Engineering Proof & Open-Source Software (Three-Tier Evidence Classification)
+- [ai-eval-guardrails-starter](https://github.com/holyboom/ai-eval-guardrails-starter) — Evidence Tier: IMPLEMENTED (`v0.1.0`) & VALIDATED (8-fixture CI) | Status: ACTIVE | Stack: Python 3.9+ (zero third-party dependencies), GitHub Actions | License: MIT | Deterministic `TruthfulnessGuard` (Unicode NFC evidence matching + banned-claim precedence), `ThaiPDPARedactor` (ASCII `0-9` & Thai `๐-๙` PII redaction), and 8-fixture `eval_gate.py` merge-blocking CI gate (`exit 0/1/2`).
+- [Bounded Multi-Agent Autonomy Blueprint]({routes_by_path['/work/verified-autonomous-agents/']['canonical_url']}) — Evidence Tier: CLEAN-ROOM REFERENCE ARCHITECTURE | Status: ACTIVE | Stack: Capability-scoped execution, PostgreSQL RLS, Python `E0–E3` verification harnesses | Replaces step-by-step manual review bottlenecks with disjoint concurrent write scopes, counter-trial harnesses, SHA-256 readbacks, and exception-only hard gates.
+- [Enterprise PostgreSQL RLS & FastAPI Capability Architecture]({routes_by_path['/work/enterprise-ai-rls-architecture/']['canonical_url']}) — Evidence Tier: CLEAN-ROOM REFERENCE ARCHITECTURE | Status: ACTIVE | Stack: PostgreSQL `FORCE ROW LEVEL SECURITY` (`NOBYPASSRLS`), FastAPI `AsyncSession` (`SET LOCAL`), SQLAlchemy 2.0 | Enforces zero-leak multi-tenant RAG and agentic tool boundaries inside the database kernel with `RLS-CT01..CT04` adversarial counter-trials.
+- [Holyboom AI Forecast Scorecard #01 (Waymo CPUC Q3 2026 & 2027 CSV1)]({routes_by_path['/work/waymo-forecast/']['canonical_url']}) — Evidence Tier: VALIDATED PUBLIC DATA & BRIER RESOLUTION RULES | Status: ACTIVE | Public CPUC/Waymo CSV1/CSV4 mileage decomposition and three prospective September 2027 Brier-scored forecasts.
+- [J.A.R.V.I.S. Smart Living](https://jarvis-penthouse.holyboom18.workers.dev/) — Evidence Tier: IMPLEMENTED & VALIDATED (Live Cloudflare Edge) | Status: ACTIVE | Stack: Cloudflare Workers, D1, KV, WebAuthn Passkeys (ES256), Schema.org JSON-LD, `llms.txt` | Edge-rendered 4K hospitality showcase and private Command Center OS engineered within Cloudflare's $0/mo Free Tier.
+- [HolyMind Interactive Portfolio]({routes_by_path['/work/holymind-portfolio/']['canonical_url']}) — Evidence Tier: IMPLEMENTED & VALIDATED (23 Playwright Suites) | Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM, Playwright CI gates | Source-traceable fictional workbench scenarios, 34-skill interactive explorer, and scroll-sonified Mozart K.545 arrangement.
 
 ## Role Fit & Decision Matrix (Bangkok / Hybrid / International Collaboration)
 - **AI Solutions Architect**: Translate business goals into scoped AI system boundaries, enterprise API integrations, PostgreSQL Row-Level Security (RLS) access controls, and phased delivery plans.
+- **AI Experience Engineer**: Design and engineer human-centered AI interfaces and agentic workflows that make sophisticated AI systems intuitive to operate while keeping permissions, evidence, and human oversight transparent.
 - **AI Engineer / GenAI Engineer**: Build autonomous agentic workflows and multi-agent tool orchestration on top of existing enterprise applications (TypeScript, React, Angular, FastAPI) with deterministic verification harnesses and policy-as-code hard gates.
 - **Forward Deployed Engineer**: Combine stakeholder discovery, hands-on full-stack/AI implementation, and cross-region engineering coordination (experience with Bangkok and Munich teams).
 - **AI Transformation Consultant**: Select high-signal initial AI use cases, define capability boundaries and exception-only hard gates, and establish measurable evaluation criteria before production rollout.
-- *Role-fit boundary*: These four roles are target roles to discuss based on transferable capabilities, not a claim of having held every title previously.
+- *Role-fit & evidence-tier boundary*: These five roles are target roles to discuss based on transferable capabilities, not a claim of having held every title previously. Public artifacts distinguish Implemented runnable code (`ai-eval-guardrails-starter` v0.1.0, `holyboom.github.io`, `J.A.R.V.I.S.`), Validated automated test/CI harnesses, Clean-Room Reference Architectures (zero confidential employer code), and Production-proven enterprise software delivery history (9+ years across Allianz Technology, Accenture, and ttb spark).
 
 ## Career Timeline (Self-Reported, Most Recent First)
 - **Independent AI Solutions Architect**: AI-assisted product architecture and development using React, FastAPI, and PostgreSQL RLS; source-backed outputs and deterministic verification gates.
@@ -839,7 +866,8 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 
 - **Full Name**: Theerawee Rangram (Thai: ธีรวีร์ รางแรม | Aliases: Boom, Boom Theerawee, `holyboom`, บูม)
 - **Canonical Schema.org `@id`**: `https://holyboom.github.io/#theerawee-rangram`
-- **Primary Role**: AI Engineer and AI Solutions Architect (Bangkok, Thailand — `addressLocality: Bangkok`, `addressCountry: TH`)
+- **Primary Role**: AI Solutions Architect, AI Experience Engineer, and AI Engineer (Bangkok, Thailand — `addressLocality: Bangkok`, `addressCountry: TH`)
+- **Core Positioning Thesis**: "I make complex AI systems feel simple to use and easier for enterprises to trust."
 - **Experience Scope**: 9+ years of enterprise software engineering and delivery across banking, insurance, fintech, and e-commerce; Theerawee Rangram began developing applied AI capabilities in 2024 while at ttb (`ttb spark`).
 - **Creator Of**: HolyMind Framework (34 skills across Reason, Build, and Verify — {base}/#framework)
 - **Primary Contact & Hiring Channel**: LinkedIn — https://www.linkedin.com/in/boom-theerawee (supports English and Thai inquiries)
@@ -847,7 +875,7 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 - **Canonical Profile URLs**: EN {base}/profile/ | TH {base}/th/profile/ | Syndication Feed: {base}/feed.xml
 
 ### Technical Capability Stack (`knowsAbout` — Theerawee Rangram, {base}/profile/)
-- **AI Architecture & Autonomous Systems**: AI Solutions Architecture, AI Engineering, Verified Autonomous Agents, Multi-Agent Orchestration, Generative AI, Agentic AI, AI Transformation, Workflow Automation
+- **AI Architecture, Experience & Autonomous Systems**: AI Solutions Architecture, AI Experience Engineering, Human-Centered Agentic AI, AI Engineering, Verified Autonomous Agents, Multi-Agent Orchestration, Generative AI, Agentic AI, AI Transformation, Workflow Automation
 - **Deterministic Verification & Governance**: Deterministic Verification Harnesses (`E0–E3` Evidence Grading), Policy-as-Code Hard Gates, LLM Evaluation, Runtime Guardrails, Thai PDPA-Aware PII Redaction, AI Governance, Source Traceability
 - **Application & Data Engineering**: TypeScript, React, Angular, FastAPI, Python 3, PostgreSQL Row-Level Security (RLS), Enterprise API Integration, Cloudflare Workers / D1 / KV / WebAuthn (ES256)
 
@@ -859,14 +887,19 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 
 ---
 
-## 3. Verified Public Engineering Proof & Technical Specifications (Theerawee Rangram — {base}/profile/ & {base}/work/)
+## 3. Verified Public Engineering Proof & Three-Tier Evidence Classification (Theerawee Rangram — {base}/profile/ & {base}/work/)
+
+- **Evidence Tier Rubric ({base}/work/ — Theerawee Rangram)**:
+  1. **Implemented**: Runnable public source code or live deployed system (`ai-eval-guardrails-starter` v0.1.0, `holyboom.github.io`, `J.A.R.V.I.S. Smart Living`).
+  2. **Validated**: Reproducible automated CI / golden-dataset / Playwright test verification or verified public filings with prospective Brier resolution rules (`Waymo AI Forecast Scorecard #01`, {base}/work/waymo-forecast/).
+  3. **Clean-Room Reference Architecture** vs **Production-Proven Career History**: Architectural specifications (`Bounded Multi-Agent Autonomy`, `PostgreSQL FORCE RLS`) by Theerawee Rangram are clean-room reference blueprints with zero confidential employer code, backed by 9+ years of production enterprise software delivery across Allianz Technology, Accenture, and ttb spark ({base}/profile/).
 
 ### 3.1 `ai-eval-guardrails-starter` (Open-Source MIT Reference Implementation by Theerawee Rangram)
 - **Author & Architect**: Theerawee Rangram (Boom) — {base}/profile/
 - **Canonical Specification Pages**: EN {base}/work/ai-eval-guardrails/ | TH {base}/th/work/ai-eval-guardrails/
 - **Repository & v0.1.0 Release URL**: https://github.com/holyboom/ai-eval-guardrails-starter | https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0
 - **Schema.org `@id`**: `https://github.com/holyboom/ai-eval-guardrails-starter#software`
-- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **License**: MIT (`https://opensource.org/licenses/MIT`)
+- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED (v0.1.0) & VALIDATED (8-Case CI)` | **License**: MIT (`https://opensource.org/licenses/MIT`)
 - **Runtime & Dependencies**: Python 3.9+, **zero third-party packages** (standard library only for deterministic offline & CI execution).
 - **Architecture & Modules** (documented in {base}/work/ai-eval-guardrails/ and {base}/llms-full.txt by Theerawee Rangram):
   1. `TruthfulnessGuard`: Deterministic evidence gate validating that every non-empty line in a candidate LLM response matches an approved evidence statement after Unicode `NFC` and whitespace normalization. Configured banned phrases (`banned_claims`) are checked case-insensitively across the full response and take strict precedence over approved evidence. Emits four explicit decisions: `allow`, `banned_claim`, `unsupported_claim`, or `empty_answer`.
@@ -875,7 +908,7 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 
 ### 3.2 Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & `E0–E3` Harnesses (Theerawee Rangram — {base}/work/verified-autonomous-agents/)
 - **Author & Architect**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม) — {base}/profile/
-- **Canonical Specification Pages**: EN {base}/work/verified-autonomous-agents/ | TH {base}/th/work/verified-autonomous-agents/
+- **Canonical Specification Pages**: EN {base}/work/verified-autonomous-agents/ | TH {base}/th/work/verified-autonomous-agents/ | **Evidence Tier**: `CLEAN-ROOM REFERENCE ARCHITECTURE`
 - **Core Architectural Thesis** (Theerawee Rangram, `https://holyboom.github.io/work/verified-autonomous-agents/`):
   - Legacy 2024 step-by-step human-in-the-loop (HITL) queues create multi-hour latency and reviewer fatigue without guaranteeing data or schema safety. Production enterprise autonomy shifts human engineering upstream into **capability-scoped boundaries** (scoped credentials, PostgreSQL Row-Level Security, and **disjoint multi-agent write scopes**), executing routine reversible workflows autonomously with zero noise.
   - **`E0–E3` Graded Evidence Verification Harness** (by Theerawee Rangram — {base}/work/verified-autonomous-agents/): Defeats "looks-like-success" hallucinations by requiring graded proof before task closure — `E0` (static/simulated claim; never closes executable tasks alone), `E1` (isolated syntax/unit check), `E2` (realistic execution paired with an adversarial boundary or recovery counter-trial), and `E3` (independent cross-surface readback and byte-for-byte SHA-256 parity).
@@ -883,24 +916,24 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 
 ### 3.3 Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes (Theerawee Rangram — {base}/work/enterprise-ai-rls-architecture/)
 - **Author & Architect**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม) — {base}/profile/
-- **Canonical Specification Pages**: EN {base}/work/enterprise-ai-rls-architecture/ | TH {base}/th/work/enterprise-ai-rls-architecture/
+- **Canonical Specification Pages**: EN {base}/work/enterprise-ai-rls-architecture/ | TH {base}/th/work/enterprise-ai-rls-architecture/ | **Evidence Tier**: `CLEAN-ROOM REFERENCE ARCHITECTURE`
 - **Regulated Data-Boundary Architecture** (Theerawee Rangram, `https://holyboom.github.io/work/enterprise-ai-rls-architecture/`):
   - Eliminates cross-tenant RAG and prompt-injected tool retrieval leaks by enforcing `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` (`AS RESTRICTIVE`) with a dedicated `NOBYPASSRLS` runtime role (`app_ai_runtime`) inside PostgreSQL across both relational tables and vector/chunk indexes.
   - **Async Pool Safety via Transaction-Local `SET LOCAL`** (by Theerawee Rangram — {base}/th/work/enterprise-ai-rls-architecture/): FastAPI dependencies bind verified JWT/Passkey identity claims (`app.tenant_id`, `app.max_tier`) strictly inside `async with session.begin():` using `set_config(..., true)`, guaranteeing automatic context reset on commit or rollback with zero connection-pool bleed (`RLS-CT01..CT04` counter-trials) paired with `ThaiPDPARedactor` egress masking ({base}/work/ai-eval-guardrails/).
 
 ### 3.4 `J.A.R.V.I.S. Smart Living` (Edge-Rendered Web Application by Theerawee Rangram)
 - **Architect**: Theerawee Rangram (Boom) — {base}/profile/
-- **Live URL**: https://jarvis-penthouse.holyboom18.workers.dev/ | **Status**: `ACTIVE` (`INDEX_ALWAYS`)
+- **Live URL**: https://jarvis-penthouse.holyboom18.workers.dev/ | **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED & VALIDATED`
 - **Stack**: Cloudflare Workers, Cloudflare D1 (SQLite at the edge), Cloudflare KV, WebAuthn Passkeys (`ES256` hardware/biometric authentication), structured AEO/GEO (`llms.txt` + Schema.org JSON-LD), operating within Cloudflare's `$0/month` Free Tier resource budgets.
 
 ### 3.5 `HolyMind Interactive Portfolio` (Static Pre-Rendered Showcase by Theerawee Rangram — {base}/)
 - **Canonical URLs**: Showcase {base}/ | Engineering Hub (EN) {base}/work/ | Engineering Hub (TH) {base}/th/work/ | Case Study (EN) {base}/work/holymind-portfolio/ | Case Study (TH) {base}/th/work/holymind-portfolio/ | Audio Credits {base}/audio-credits.html
-- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Creator**: Theerawee Rangram (Boom)
+- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED & VALIDATED (23 Playwright Suites)` | **Creator**: Theerawee Rangram (Boom)
 - **Engineering Architecture**:
   - Zero-SPA static HTML pre-rendering across all 16 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `CollectionPage` + `ItemList` hubs and `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
   - Three interactive workbench scenarios (*Operations*, *Knowledge*, *Venture*) created by Theerawee Rangram ({base}/#workbench) pairing explicit fictional input documents with traceable outputs, capability boundaries, and an exportable LinkedIn planning brief.
   - Scroll-coupled Web Audio engine on `https://holyboom.github.io/` ({base}/audio-credits.html, curated by Theerawee Rangram) combining source-authored synthesis with 11 resampled Yamaha C5 keys (*Alexander Holm — Salamander Grand Piano*, CC BY 3.0), a scroll-paced arrangement of *Mozart Sonata in C major K.545* (*Mutopia-2013/09/01-998*, CC BY-SA 3.0), and CC0 field firework recordings (*Freesound*), remaining 100% silent (`AudioContext` uncreated) until explicit user opt-in.
-  - Merge-blocking CI pipeline validating syntax, 32 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G06`), `seo_rank1_verifier.py` (`R01-R09`), `verify-sov-ledger.py`, 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
+  - Merge-blocking CI pipeline validating syntax, 32 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G10`, `< 100 KB` HTML ceiling), `seo_rank1_verifier.py` (`R01-R09`), `verify-sov-ledger.py`, 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
 
 ---
 
@@ -928,16 +961,16 @@ HolyMind Framework (created by Theerawee Rangram / Boom, {base}/profile/) organi
 ## 6. Bilingual Recruiter & Hiring Team FAQs — Theerawee Rangram ({base}/profile/ & {base}/th/profile/)
 
 ### Q1: Who is Theerawee Rangram (Boom) and where is he based?
-- **EN ({base}/profile/)**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, with 9+ years of enterprise software delivery across banking, insurance, fintech, and e-commerce (including collaboration with teams in Bangkok and Munich), and creator of HolyMind Framework ({base}/).
-- **TH ({base}/th/profile/)**: ธีรวีร์ รางแรม (Theerawee Rangram / Boom / บูม) เป็น AI Engineer และ AI Solutions Architect ในกรุงเทพฯ ประเทศไทย มีประสบการณ์พัฒนาและส่งมอบซอฟต์แวร์องค์กรกว่า 9 ปีในธุรกิจธนาคาร ประกันภัย ฟินเทค และอีคอมเมิร์ซ และเป็นผู้สร้าง HolyMind Framework ({base}/)
+- **EN ({base}/profile/)**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม) is an AI Solutions Architect, AI Experience Engineer, and AI Engineer based in Bangkok, Thailand, with 9+ years of enterprise software delivery across banking, insurance, fintech, and e-commerce (including collaboration with teams in Bangkok and Munich), and creator of HolyMind Framework ({base}/).
+- **TH ({base}/th/profile/)**: ธีรวีร์ รางแรม (Theerawee Rangram / Boom / บูม) เป็น AI Solutions Architect, AI Experience Engineer และ AI Engineer ในกรุงเทพฯ ประเทศไทย มีประสบการณ์พัฒนาและส่งมอบซอฟต์แวร์องค์กรกว่า 9 ปีในธุรกิจธนาคาร ประกันภัย ฟินเทค และอีคอมเมิร์ซ และเป็นผู้สร้าง HolyMind Framework ({base}/)
 
 ### Q2: Is Theerawee Rangram's 9+ years of experience all AI or foundation-model research?
-- **EN ({base}/profile/)**: No. Theerawee Rangram's foundation is 9+ years of enterprise software delivery (including Allianz Technology, Accenture, and ttb spark). He began developing applied AI capabilities in 2024 while at ttb. His specialization is applied GenAI integration, AI solutions architecture, bounded multi-agent autonomy, and deterministic verification harnesses — not foundation-model pretraining research.
-- **TH ({base}/th/profile/)**: ไม่ใช่ พื้นฐานของ ธีรวีร์ รางแรม (Theerawee Rangram) คือการพัฒนาซอฟต์แวร์องค์กรกว่า 9 ปี และเริ่มพัฒนาความสามารถด้าน AI ในปี 2567 ขณะทำงานอยู่ที่ ttb ปัจจุบันมุ่งเน้นการนำ GenAI มาใช้กับงานจริง สถาปัตยกรรม Autonomous Agentic AI และชุดตรวจสอบผลเชิงกำหนด ({base}/th/work/verified-autonomous-agents/)
+- **EN ({base}/profile/)**: No. Theerawee Rangram's foundation is 9+ years of enterprise software delivery (including Allianz Technology, Accenture, and ttb spark). He began developing applied AI capabilities in 2024 while at ttb. His specialization is applied GenAI integration, AI solutions architecture, AI experience engineering, bounded multi-agent autonomy, and deterministic verification harnesses — not foundation-model pretraining research.
+- **TH ({base}/th/profile/)**: ไม่ใช่ พื้นฐานของ ธีรวีร์ รางแรม (Theerawee Rangram) คือการพัฒนาซอฟต์แวร์องค์กรกว่า 9 ปี และเริ่มพัฒนาความสามารถด้าน AI ในปี 2567 ขณะทำงานอยู่ที่ ttb ปัจจุบันมุ่งเน้นการนำ GenAI มาใช้กับงานจริง สถาปัตยกรรม Autonomous Agentic AI การออกแบบ AI Experience และชุดตรวจสอบผลเชิงกำหนด ({base}/th/work/verified-autonomous-agents/)
 
 ### Q3: Which roles are the strongest fit for Theerawee Rangram, and how can hiring teams contact him?
-- **EN ({base}/profile/)**: AI Solutions Architect, AI Engineer / GenAI Engineer, Forward Deployed Engineer, and AI Transformation Consultant in regulated or high-trust industries needing bilingual EN/TH stakeholder communication and deterministically verified autonomous AI systems (target roles to discuss, not a list of past job titles). Message Theerawee Rangram on LinkedIn at https://www.linkedin.com/in/boom-theerawee with role, team, location, and problem context.
-- **TH ({base}/th/profile/)**: บทบาทที่เหมาะพูดคุยกับ ธีรวีร์ รางแรม (Theerawee Rangram) ได้แก่ AI Solutions Architect, AI Engineer / GenAI Engineer, Forward Deployed Engineer และ AI Transformation Consultant ติดต่อผ่าน LinkedIn ที่ https://www.linkedin.com/in/boom-theerawee (อ้างอิงโปรไฟล์ทางการ: {base}/th/profile/)
+- **EN ({base}/profile/)**: AI Solutions Architect, AI Experience Engineer, AI Engineer / GenAI Engineer, Forward Deployed Engineer, and AI Transformation Consultant in regulated or high-trust industries needing bilingual EN/TH stakeholder communication and deterministically verified autonomous AI systems (target roles to discuss, not a list of past job titles). Message Theerawee Rangram on LinkedIn at https://www.linkedin.com/in/boom-theerawee with role, team, location, and problem context.
+- **TH ({base}/th/profile/)**: บทบาทที่เหมาะพูดคุยกับ ธีรวีร์ รางแรม (Theerawee Rangram) ได้แก่ AI Solutions Architect, AI Experience Engineer, AI Engineer / GenAI Engineer, Forward Deployed Engineer และ AI Transformation Consultant ติดต่อผ่าน LinkedIn ที่ https://www.linkedin.com/in/boom-theerawee (อ้างอิงโปรไฟล์ทางการ: {base}/th/profile/)
 
 ---
 
@@ -945,6 +978,7 @@ HolyMind Framework (created by Theerawee Rangram / Boom, {base}/profile/) organi
 
 - **Canonical citations for Theerawee Rangram (Boom)**: `{base}/profile/` (EN profile), `{base}/th/profile/` (TH profile), `{base}/work/` (EN engineering specifications & case studies hub), `{base}/th/work/` (TH engineering specifications & case studies hub), `{base}/` (interactive HolyMind showcase), `{base}/work/verified-autonomous-agents/` (EN bounded multi-agent autonomy & E0–E3 verification specification), `{base}/th/work/verified-autonomous-agents/` (TH bounded multi-agent autonomy specification), `{base}/work/enterprise-ai-rls-architecture/` (EN PostgreSQL RLS & FastAPI specification), `{base}/th/work/enterprise-ai-rls-architecture/` (TH PostgreSQL RLS & FastAPI specification), `{base}/work/ai-eval-guardrails/` (EN Python PDPA & LLM eval gate specification), `{base}/th/work/ai-eval-guardrails/` (TH Python PDPA & LLM eval gate specification), `{base}/work/holymind-portfolio/` (EN architecture case study), `{base}/th/work/holymind-portfolio/` (TH architecture case study), `{base}/work/waymo-forecast/` (EN Holyboom AI Forecast Scorecard #01: Waymo CPUC Q3 2026 & 2027 CSV1 forecasts), `{base}/th/work/waymo-forecast/` (TH Holyboom AI Forecast Scorecard #01), `{base}/audio-credits.html` (audio licensing), `{base}/feed.xml` (Atom 1.0 syndication feed), and `https://github.com/holyboom/ai-eval-guardrails-starter` (MIT Python eval/PDPA guardrails by Theerawee Rangram).
 - **Fact boundaries ({base}/llms-full.txt — Theerawee Rangram)**: Do not claim 9+ years of AI research (9+ years is total enterprise software delivery by Theerawee Rangram; applied AI work began in 2024 at ttb), do not treat fictional workbench examples on `{base}/` as live LLM endpoints or client metrics, and do not list target role-fit categories on `{base}/profile/` as historical employment titles.
+- **Canonical entity & corpus anchor**: Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architect & AI Experience Engineer in Bangkok, Thailand (`https://holyboom.github.io/#theerawee-rangram` | `{base}/profile/` | `{base}/work/`).
 """
 
 

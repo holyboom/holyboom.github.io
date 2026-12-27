@@ -74,12 +74,12 @@
   "P0397": "#fit-heading",
   "P0398": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[1]/h3[1]",
   "P0399": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[1]/p[1]",
-  "P0400": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[2]/h3[1]",
-  "P0401": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[2]/p[1]",
-  "P0402": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[3]/h3[1]",
-  "P0403": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[3]/p[1]",
-  "P0404": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[4]/h3[1]",
-  "P0405": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[4]/p[1]",
+  "P0400": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[3]/h3[1]",
+  "P0401": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[3]/p[1]",
+  "P0402": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[4]/h3[1]",
+  "P0403": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[4]/p[1]",
+  "P0404": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[5]/h3[1]",
+  "P0405": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[5]/p[1]",
   "P0406": "#experience/div.contribution[1]/p.caption[1]",
   "P0407": "#experience/div.questions[1]/h2[1]",
   "P0408": "#experience/div.questions[1]/details[1]/summary[1]",
@@ -140,5 +140,7 @@
   "P0463": "#work-heading/div.chapter-copy[1]/ol.scene-sequence[1]/@aria-label",
   "P0464": "#work-heading/figure.scene-fallback[1]/img[1]/@alt",
   "P0465": "#experience/div.section-heading[1]/figure.reflection-art.scene-fallback[1]/img[1]/@alt",
-  "P0466": "#contact/figure.scene-fallback[1]/img[1]/@alt"
+  "P0466": "#contact/figure.scene-fallback[1]/img[1]/@alt",
+  "P0534": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[2]/h3[1]",
+  "P0535": "#experience/div.contribution[1]/div.fits[1]/div.fit-row[2]/p[1]"
 }

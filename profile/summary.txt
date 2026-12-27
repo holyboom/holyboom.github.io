@@ -1,5 +1,6 @@
 THEERAWEE RANGRAM (BOOM)
-AI Engineer & AI Solutions Architect | Bangkok, Thailand
+AI Solutions Architect & AI Experience Engineer · AI Engineer | Bangkok, Thailand
+I make complex AI systems feel simple to use and easier for enterprises to trust.
 ธีรวีร์ รางแรม
 
 I connect business requirements, software architecture and hands-on implementation. I began developing my AI capabilities in 2024 while still at ttb. My focus is practical GenAI integration, autonomous agentic workflows and automation with explicit permissions, deterministic verification harnesses and inspectable evidence.
@@ -7,6 +8,7 @@ I connect business requirements, software architecture and hands-on implementati
 
 ROLE FIT
 AI Solutions Architect: Translate business requirements into system boundaries, integrations, access controls and a delivery plan.
+AI Experience Engineer: Design and engineer human-centered AI interfaces and agentic workflows that make sophisticated systems intuitive to operate while keeping evidence, permissions and human control visible.
 AI Engineer and GenAI Engineer: Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.
 Forward Deployed Engineer: Bring customer-facing requirements, hands-on software delivery and international stakeholder coordination into one implementation conversation.
 AI Transformation Consultant: Identify a useful first use case, define the workflow and governance, and agree how its results will be evaluated.

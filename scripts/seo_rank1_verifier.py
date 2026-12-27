@@ -543,6 +543,18 @@ def main() -> int:
             p0 = people[0]
             if not p0.get("image"):
                 r05_issues.append(f"{route}: Person missing image property")
+            if p0.get("jobTitle") != "AI Solutions Architect, AI Experience Engineer, and AI Engineer":
+                r05_issues.append(f"{route}: Person.jobTitle mismatch ({p0.get('jobTitle')!r})")
+            alt_names = p0.get("alternateName", [])
+            if len(alt_names) != 5 or "บูม" not in alt_names:
+                r05_issues.append(f"{route}: Person.alternateName expected 5 entries incl. 'บูม', got {alt_names}")
+            knows = p0.get("knowsAbout", [])
+            if len(knows) != 22 or "AI Experience Engineering" not in knows or "Human-Centered Agentic AI" not in knows:
+                r05_issues.append(f"{route}: Person.knowsAbout expected 22 canonical entries, got {len(knows)}")
+            occs = p0.get("hasOccupation", [])
+            occ_names = [o.get("name") for o in occs if isinstance(o, dict)] if isinstance(occs, list) else []
+            if occ_names != ["AI Solutions Architect", "AI Experience Engineer", "AI Engineer"]:
+                r05_issues.append(f"{route}: Person.hasOccupation mismatch {occ_names}")
             same_as = p0.get("sameAs", [])
             for req_sa in REQUIRED_SAME_AS:
                 if req_sa not in same_as:
@@ -550,11 +562,27 @@ def main() -> int:
             if any("instagram.com" in str(u).lower() for u in same_as):
                 r05_issues.append(f"{route}: forbidden instagram.com in Person.sameAs")
 
+        for sw_node in (n for n in walk_jsonld_nodes(parsed) if n.get("@type") == "SoftwareSourceCode"):
+            if sw_node.get("version") != "0.1.0":
+                r05_issues.append(f"{route}: SoftwareSourceCode.version={sw_node.get('version')!r} must match live release '0.1.0'")
+
+    for json_endpoint in ("/profile/person.json", "/profile-schema.json"):
+        try:
+            raw_ep = read_resource(json_endpoint, args.mode, site_dir, base_url)
+            ep_obj = json.loads(raw_ep)
+            ep_person = ep_obj if ep_obj.get("@type") == "Person" else ep_obj.get("mainEntity", {})
+            if ep_person.get("jobTitle") != "AI Solutions Architect, AI Experience Engineer, and AI Engineer":
+                r05_issues.append(f"{json_endpoint}: stale jobTitle {ep_person.get('jobTitle')!r}")
+            if len(ep_person.get("knowsAbout", [])) != 22 or len(ep_person.get("alternateName", [])) != 5:
+                r05_issues.append(f"{json_endpoint}: Person knowsAbout/alternateName parity mismatch")
+        except Exception as exc:
+            r05_issues.append(f"{json_endpoint}: {exc}")
+
     record(
         "R05",
         "Schema.org Entity, ImageObject Rich Results, ISO DateTime & Author/Feed Head",
         not r05_issues,
-        f"routes={len(docs)}, max_jsonld_chars={max_len}, sameAs={len(REQUIRED_SAME_AS)}, issues={len(r05_issues)}"
+        f"routes={len(docs)}, max_jsonld_chars={max_len}, knowsAbout=22, occupations=3, sameAs={len(REQUIRED_SAME_AS)}, issues={len(r05_issues)}"
         + (f" ({r05_issues[0]})" if r05_issues else ""),
     )
 
@@ -570,6 +598,12 @@ def main() -> int:
                 r06_issues.append(f"llms.txt missing {u}")
             if u not in llms_full:
                 r06_issues.append(f"llms-full.txt missing {u}")
+        for req_phrase in (
+            "AI Experience Engineer",
+            "I make complex AI systems feel simple to use and easier for enterprises to trust.",
+        ):
+            if req_phrase not in llms_txt or req_phrase not in llms_full:
+                r06_issues.append(f"llms.txt / llms-full.txt missing Wave 6.2 phrase: {req_phrase!r}")
         if "Human-in-the-loop Systems" in llms_full or "human-in-the-loop review" in llms_txt:
             r06_issues.append("legacy HITL capability label found in llms.txt / llms-full.txt")
         for size in (1500, 1800):
@@ -662,13 +696,19 @@ def main() -> int:
         + (f" ({r08_issues[0]})" if r08_issues else ""),
     )
 
-    # R09: Hub-and-Spoke Pillar Topology (CollectionPage + ItemList & 4-Level Semantic Breadcrumbs)
+    # R09: Hub-and-Spoke Pillar Topology (CollectionPage + ItemList, Three-Tier Badges & 4-Level Semantic Breadcrumbs)
     r09_issues: list[str] = []
     for hub_r in WORK_HUB_ROUTES:
         hdoc = docs.get(hub_r)
         if not hdoc or not hdoc.jsonld_blocks:
             r09_issues.append(f"{hub_r}: work hub missing or lacks JSON-LD")
             continue
+        raw_hub_html = read_resource(hub_r, args.mode, site_dir, base_url)
+        for badge_cls in ("tier-implemented", "tier-validated", "tier-reference", "evidence-legend"):
+            if badge_cls not in raw_hub_html:
+                r09_issues.append(f"{hub_r}: missing three-tier evidence badge markup '{badge_cls}'")
+        if hdoc.th_col != 5 or hdoc.th_row < 6:
+            r09_issues.append(f"{hub_r}: expected 5-column comparison matrix with >=6 rows, got th_col={hdoc.th_col}, th_row={hdoc.th_row}")
         if hdoc.breadcrumb_ol_count != 1 or hdoc.breadcrumb_li_count != 3 or not hdoc.breadcrumb_aria_current:
             r09_issues.append(
                 f"{hub_r}: expected 1 <ol> with 3 <li> and aria-current=page in breadcrumb, got ol={hdoc.breadcrumb_ol_count}, li={hdoc.breadcrumb_li_count}, cur={hdoc.breadcrumb_aria_current}"
@@ -686,7 +726,6 @@ def main() -> int:
         else:
             il = item_lists[0]
             elems = il.get("itemListElement", [])
-            expected_prefix = "/th/work/" if hub_r == "/th/work/" else "/work/"
             expected_children = {
                 base_url + c
                 for c in CHILD_WORK_ROUTES

@@ -10,37 +10,44 @@ DEVTO='https://dev.to/holyboom_81'
 PUBLIC_WORK=BASE+'/work/holymind-portfolio/'
 PUBLIC_WORK_TH=BASE+'/th/work/holymind-portfolio/'
 CREATED='2026-11-12T00:00:00+07:00'
-UPDATED='2026-12-27T13:10:00+07:00'
+UPDATED='2026-12-28T02:45:00+07:00'
 E=html.escape
 person_image={
  '@type':'ImageObject','@id':BASE+'/#person-image',
  'url':BASE+'/assets/readme/cover-desktop-dark.png',
  'contentUrl':BASE+'/assets/readme/cover-desktop-dark.png',
  'width':1400,'height':700,
- 'caption':'Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework'
+ 'caption':'Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architect & AI Experience Engineer in Bangkok, Creator of HolyMind Framework'
 }
 person={
  '@type':'Person','@id':BASE+'/#theerawee-rangram','name':'Theerawee Rangram',
- 'alternateName':['Boom','Boom Theerawee','holyboom','ธีรวีร์ รางแรม'],
- 'jobTitle':'AI Engineer and AI Solutions Architect',
- 'description':'Bangkok-based AI Engineer and AI Solutions Architect, creator of HolyMind Framework, with 9+ years of software delivery across banking, insurance, fintech and e-commerce.',
- 'url':BASE+'/profile/','image':person_image,'sameAs':[LI,GITHUB,DEVTO],
- 'workLocation':{'@type':'Place','name':'Bangkok, Thailand'},
- 'hasOccupation':{'@type':'Occupation','name':'AI Engineer and AI Solutions Architect','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'}},
- 'knowsAbout':['AI Engineering','AI Solutions Architecture','Generative AI','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','AI Governance','Deterministic Verification Harnesses','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security','HolyMind Framework']
+ 'givenName':'Theerawee','familyName':'Rangram',
+ 'alternateName':['Boom','Boom Theerawee','holyboom','ธีรวีร์ รางแรม','บูม'],
+ 'jobTitle':'AI Solutions Architect, AI Experience Engineer, and AI Engineer',
+ 'description':'Theerawee Rangram (Boom), AI Solutions Architect, AI Experience Engineer, and AI Engineer in Bangkok, creator of HolyMind Framework. I make complex AI systems feel simple to use and easier for enterprises to trust — combining 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce (applied AI capabilities began at ttb in 2024).',
+ 'url':BASE+'/profile/','mainEntityOfPage':BASE+'/profile/','image':person_image,'sameAs':[LI,GITHUB,DEVTO],
+ 'workLocation':{'@type':'Place','name':'Bangkok, Thailand','address':{'@type':'PostalAddress','addressLocality':'Bangkok','addressCountry':'TH'}},
+ 'hasOccupation':[
+  {'@type':'Occupation','name':'AI Solutions Architect','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'},'description':'Translate business goals into AI system boundaries, enterprise integrations, access controls, and phased delivery.'},
+  {'@type':'Occupation','name':'AI Experience Engineer','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'},'description':'Design human-centered AI interfaces and agentic workflows that keep permissions, evidence, and oversight clear.'},
+  {'@type':'Occupation','name':'AI Engineer','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'},'description':'Build autonomous agentic workflows with deterministic verification harnesses and policy-as-code hard gates.'}
+ ],
+ 'knowsAbout':['AI Solutions Architecture','AI Experience Engineering','Human-Centered Agentic AI','AI Engineering','Generative AI','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','Thai PDPA-Aware PII Redaction','AI Governance','Deterministic Verification Harnesses','Policy-as-Code Hard Gates','Multi-Agent Orchestration','Verified Autonomous Agents','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security','HolyMind Framework'],
+ 'contactPoint':{'@type':'ContactPoint','contactType':'professional inquiries','url':LI,'availableLanguage':['en','th']}
 }
 data={
 'en':{
- 'path':'profile','title':'Theerawee Rangram (Boom) | AI Solutions Architect, Bangkok',
- 'description':'Theerawee (Boom) Rangram, AI Engineer and AI Solutions Architect in Bangkok. 9+ years in enterprise software, GenAI integration, agentic workflows and governance.',
- 'name':'Theerawee Rangram','nickname':'Boom · ธีรวีร์ รางแรม','role':'AI Engineer & AI Solutions Architect',
- 'place':'Bangkok, Thailand','lead':'Turn business ambition into AI systems people can use and trust.',
+ 'path':'profile','title':'Theerawee Rangram (Boom) | AI Solutions Architect & AI Experience Engineer',
+ 'description':'Theerawee Rangram (Boom), AI Solutions Architect & AI Experience Engineer, Bangkok. I make complex AI systems feel simple to use and easier for enterprises to trust.',
+ 'name':'Theerawee Rangram','nickname':'Boom · ธีรวีร์ รางแรม','role':'AI Solutions Architect & AI Experience Engineer · AI Engineer',
+ 'place':'Bangkok, Thailand','lead':'I make complex AI systems feel simple to use and easier for enterprises to trust.',
  'intro':'I connect business requirements, software architecture and hands-on implementation. I began developing my AI capabilities in 2024 while still at ttb. My focus is practical GenAI integration, autonomous agentic workflows and automation with explicit permissions, deterministic verification harnesses and inspectable evidence.',
  'experience':'9+ years of software delivery across banking, insurance, fintech and e-commerce. Creator of HolyMind Framework.',
  'profileLabel':'Professional profile','showcase':'Explore the interactive showcase','contact':'Connect with Boom on LinkedIn','plain':'Read the plain-text profile',
  'fitHeading':'Where I can contribute',
  'fits':[
  ('AI Solutions Architect','Translate business requirements into system boundaries, integrations, access controls and a delivery plan.'),
+ ('AI Experience Engineer','Design and engineer human-centered AI interfaces and agentic workflows that make sophisticated systems intuitive to operate while keeping evidence, permissions and human control visible.'),
  ('AI Engineer and GenAI Engineer','Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.'),
  ('Forward Deployed Engineer','Bring customer-facing requirements, hands-on software delivery and international stakeholder coordination into one implementation conversation.'),
  ('AI Transformation Consultant','Identify a useful first use case, define the workflow and governance, and agree how its results will be evaluated.')],
@@ -70,19 +77,20 @@ data={
  ('How can I discuss a role or request a CV?','Use LinkedIn with the role, team, location and problem you need solved. We can discuss fit and the appropriate supporting project context.')],
  'closing':'Bring the problem your team is trying to solve.',
  'footer':'Professional history is self-reported. The linked portfolio demonstrates the stated browser behavior; it does not independently verify employment or business outcomes.',
- 'languageLabel':'ภาษาไทย','other':'/th/profile/','updated':'Profile updated 16 November 2026'
+ 'languageLabel':'ภาษาไทย','other':'/th/profile/','updated':'Profile updated 2026-12-28'
 },
  'th':{
- 'path':'th/profile','title':'ธีรวีร์ รางแรม (Boom) | AI Engineer และ AI Solutions Architect กรุงเทพฯ',
- 'description':'จากเด็กที่อยากเป็นสถาปนิก สู่ Frontend และการสร้าง AI experiences เรื่องราวของ ธีรวีร์ รางแรม (บูม) AI Engineer และ AI Solutions Architect ผู้สร้าง HolyMind',
- 'name':'ธีรวีร์ รางแรม','nickname':'Theerawee Rangram · Boom','role':'AI Engineer & AI Solutions Architect',
- 'place':'กรุงเทพฯ ประเทศไทย','lead':'เปลี่ยนความตั้งใจทางธุรกิจ ให้เป็นระบบ AI ที่คนใช้งานและตรวจสอบได้',
+ 'path':'th/profile','title':'ธีรวีร์ รางแรม (Boom) | AI Solutions Architect & AI Experience Engineer',
+ 'description':'เรื่องราวของ ธีรวีร์ รางแรม (บูม) AI Solutions Architect & AI Experience Engineer ผู้สร้าง HolyMind ออกแบบ AI experiences ที่เข้าใจง่ายและตรวจสอบความน่าเชื่อถือได้',
+ 'name':'ธีรวีร์ รางแรม','nickname':'Theerawee Rangram · Boom','role':'AI Solutions Architect & AI Experience Engineer · AI Engineer',
+ 'place':'กรุงเทพฯ ประเทศไทย','lead':'ทำให้ระบบ AI ที่ซับซ้อนใช้งานง่ายสำหรับคนทำงาน และตรวจสอบความน่าเชื่อถือได้ง่ายขึ้นสำหรับองค์กร',
  'intro':'ผมเชื่อมโจทย์ธุรกิจ สถาปัตยกรรมซอฟต์แวร์ และการลงมือพัฒนาเข้าด้วยกัน ผมเริ่มพัฒนาความสามารถด้าน AI ในปี 2567 ขณะยังทำงานอยู่ ttb ปัจจุบันเน้นการนำ GenAI มาใช้จริง ระบบ Autonomous Agentic AI และ Automation ที่กำหนดสิทธิ์ชัดเจน มีชุดตรวจสอบผลเชิงกำหนด และย้อนดูหลักฐานได้',
  'experience':'ประสบการณ์พัฒนาซอฟต์แวร์กว่า 9 ปี ในงานธนาคาร ประกันภัย ฟินเทค และอีคอมเมิร์ซ เป็นผู้สร้าง HolyMind Framework',
  'profileLabel':'โปรไฟล์สำหรับผู้ว่าจ้าง','showcase':'ชมเว็บไซต์แบบโต้ตอบ','contact':'คุยกับ Boom ผ่าน LinkedIn','plain':'อ่านโปรไฟล์แบบข้อความ',
  'fitHeading':'งานที่นำประสบการณ์นี้ไปใช้ได้',
  'fits':[
  ('AI Solutions Architect','แปลงความต้องการทางธุรกิจเป็นขอบเขตระบบ การเชื่อมต่อ การควบคุมสิทธิ์ และแผนส่งมอบที่ลงมือทำได้'),
+ ('AI Experience Engineer','ออกแบบและพัฒนาประสบการณ์ใช้งาน AI ควบคู่กับระบบเบื้องหลัง ให้ผู้ใช้ทำงานซับซ้อนได้อย่างเป็นธรรมชาติโดยยังคงเห็นหลักฐาน ขอบเขตสิทธิ์ และการควบคุมโดยมนุษย์ชัดเจน'),
  ('AI Engineer และ GenAI Engineer','พัฒนาระบบ Agentic AI อัตโนมัติที่เชื่อมโมเดล เครื่องมือ และแอปพลิเคชันเดิม พร้อมชุดประเมินผลเชิงกำหนดและขอบเขตสิทธิ์ระดับโค้ด'),
  ('Forward Deployed Engineer','คุยโจทย์กับลูกค้า ลงมือพัฒนา และประสานงานกับทีมต่างประเทศ ตั้งแต่ทำความเข้าใจปัญหาจนส่งมอบงาน'),
  ('AI Transformation Consultant','เลือกกรณีใช้งานแรกที่มีประโยชน์ ออกแบบกระบวนการและการกำกับดูแล พร้อมตกลงว่าจะประเมินผลอย่างไร')],
@@ -112,7 +120,7 @@ data={
  ('ติดต่อคุยตำแหน่งงานหรือขอ CV อย่างไร','ติดต่อผ่าน LinkedIn พร้อมชื่อตำแหน่ง ทีม สถานที่ทำงาน และโจทย์ที่ต้องการแก้ เพื่อประเมินความเหมาะสมและแลกเปลี่ยนรายละเอียดโครงการที่เปิดเผยได้')],
  'closing':'เริ่มจากโจทย์ที่ทีมคุณอยากแก้ให้สำเร็จ',
  'footer':'ประวัติการทำงานเป็นข้อมูลที่เจ้าของโปรไฟล์ให้ไว้ ผลงานที่ลิงก์แสดงพฤติกรรมของเว็บไซต์ ไม่ใช่หลักฐานยืนยันการจ้างงานหรือผลลัพธ์ธุรกิจจากหน่วยงานอิสระ',
- 'languageLabel':'English','other':'/profile/','updated':'อัปเดตโปรไฟล์ 16 พฤศจิกายน 2026'
+ 'languageLabel':'English','other':'/profile/','updated':'อัปเดตโปรไฟล์ 28 ธันวาคม 2026'
 }}
 for lang,d in data.items():
  url=BASE+'/'+d['path']+'/'
@@ -142,10 +150,9 @@ for lang,d in data.items():
  page=render_living(page.split('<body>')[0], d, lang)
  path=ROOT/d['path'];path.mkdir(parents=True,exist_ok=True);(path/'index.html').write_text(page)
 # A readable summary, not instructions to any model or a ranking assertion.
-en=data['en'];summary='THEERAWEE RANGRAM (BOOM)\nAI Engineer & AI Solutions Architect | Bangkok, Thailand\nธีรวีร์ รางแรม\n\n'+en['intro']+'\n'+en['experience']+'\n\nROLE FIT\n'+'\n'.join(k+': '+v for k,v in en['fits'])+'\n'+en['fitNote']+'\n\nCORE CAPABILITIES\n'+en['strengths']+'\n\nSELECTED EXPERIENCE\n'+'\n\n'.join(k+'\n'+v for k,v in en['jobs'])+'\n\nPUBLIC WORK\n'+en['workCopy']+'\n'+en['workNote']+'\nProject explanation: '+PUBLIC_WORK+'\nคำอธิบายโครงการภาษาไทย: '+PUBLIC_WORK_TH+'\nInteractive showcase: '+BASE+'/\n\nCONTACT\nLinkedIn: '+LI+'\nEnglish profile: '+BASE+'/profile/\nโปรไฟล์ภาษาไทย: '+BASE+'/th/profile/\n\n'+en['footer']+'\n'
+en=data['en'];summary='THEERAWEE RANGRAM (BOOM)\nAI Solutions Architect & AI Experience Engineer · AI Engineer | Bangkok, Thailand\nI make complex AI systems feel simple to use and easier for enterprises to trust.\nธีรวีร์ รางแรม\n\n'+en['intro']+'\n'+en['experience']+'\n\nROLE FIT\n'+'\n'.join(k+': '+v for k,v in en['fits'])+'\n'+en['fitNote']+'\n\nCORE CAPABILITIES\n'+en['strengths']+'\n\nSELECTED EXPERIENCE\n'+'\n\n'.join(k+'\n'+v for k,v in en['jobs'])+'\n\nPUBLIC WORK\n'+en['workCopy']+'\n'+en['workNote']+'\nProject explanation: '+PUBLIC_WORK+'\nคำอธิบายโครงการภาษาไทย: '+PUBLIC_WORK_TH+'\nInteractive showcase: '+BASE+'/\n\nCONTACT\nLinkedIn: '+LI+'\nEnglish profile: '+BASE+'/profile/\nโปรไฟล์ภาษาไทย: '+BASE+'/th/profile/\n\n'+en['footer']+'\n'
 (ROOT/'profile/summary.txt').write_text(summary)
-# Main-site schema deliberately remains limited to the visibly stated homepage scope.
-root_schema={'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/','inLanguage':['en','th'],'dateCreated':CREATED,'dateModified':UPDATED,'primaryImageOfPage':person_image,'mainEntity':{**person,'description':'Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. Business strategy, autonomous agentic workflows, deterministic evaluation harnesses and automation.','knowsAbout':['AI Engineering','AI Solutions Architecture','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','Guardrails','HolyMind Framework','Generative AI','AI Governance','Agent Orchestration','Deterministic Verification Harnesses','Policy-as-Code Hard Gates','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security']}}
+root_schema={'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/','inLanguage':['en','th'],'dateCreated':CREATED,'dateModified':UPDATED,'primaryImageOfPage':person_image,'mainEntity':person}
 (ROOT/'profile-schema.json').write_text(json.dumps(root_schema,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'profile/person.json').write_text(json.dumps({'@context':'https://schema.org',**person},ensure_ascii=False,indent=2)+'\n')
 print('Built English and Thai profiles with native text, role fit, evidence links and consistent entity identity.')

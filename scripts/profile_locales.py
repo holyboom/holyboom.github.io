@@ -38,6 +38,6 @@ def localize_th(page):
     # One chrome label contains an entity, so translate its complete text node.
     page=page.replace('For recruiters &amp; teams','สำหรับทีมที่อยากร่วมงานกัน')
     page=page.replace('03 / Review &amp; access','03 / สิทธิ์และการตรวจทาน')
-    page=page.replace('Boom · AI Engineer &amp; AI Solutions Architect','บูม · AI Engineer &amp; AI Solutions Architect')
+    page=page.replace('Boom · AI Solutions Architect &amp; AI Experience Engineer · AI Engineer','บูม · AI Solutions Architect &amp; AI Experience Engineer · AI Engineer')
     parser=ThaiChrome();parser.feed(page)
     return ''.join(parser.parts)
