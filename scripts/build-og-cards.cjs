@@ -95,6 +95,32 @@ const CARDS = [
     author: 'ธีรวีร์ รางแรม (Theerawee Rangram · Boom) — AI Engineer & AI Solutions Architect กรุงเทพฯ',
     badge: 'PostgreSQL RLS · FastAPI',
   },
+  {
+    file: 'engineering-work-en.png',
+    eyebrow: 'ENTERPRISE AI ARCHITECTURE HUB · HOLYBOOM.GITHUB.IO/WORK/',
+    title: 'Enterprise AI Specifications, Case Studies & Open-Source Proof',
+    subtitle: 'Three-pillar production trilogy + interactive HolyMind workflow architecture',
+    nodes: [
+      { step: 'PILLAR 01 / AUTONOMY', name: 'Bounded Multi-Agent', detail: 'Disjoint write scopes, E0–E3 proof & exception hard gates' },
+      { step: 'PILLAR 02 / DATA KERNEL', name: 'PostgreSQL FORCE RLS', detail: 'NOBYPASSRLS multi-tenant RAG & FastAPI SET LOCAL scopes' },
+      { step: 'PILLAR 03 / EVAL & PDPA', name: 'Python CI Guardrails', detail: 'TruthfulnessGuard, Thai ๐–๙ PII redaction & exit 0/1/2' },
+    ],
+    author: 'Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect, Bangkok',
+    badge: '4 Bilingual Specs · MIT',
+  },
+  {
+    file: 'engineering-work-th.png',
+    eyebrow: 'ศูนย์รวมสเปกสถาปัตยกรรม AI ระดับองค์กร · HOLYBOOM.GITHUB.IO/TH/WORK/',
+    title: 'สารบัญสเปกวิศวกรรม AI ระดับองค์กร กรณีศึกษา และโค้ดต้นแบบ',
+    subtitle: 'ครบทั้ง 3 เสาหลักระบบ Autonomous AI องค์กร และสถาปัตยกรรม HolyMind สองภาษา',
+    nodes: [
+      { step: 'เสาหลัก 01 / อัตโนมัติ', name: 'Bounded Autonomy', detail: 'แยก Disjoint Scopes, พิสูจน์ผล E0–E3 และหยุดเฉพาะข้อยกเว้น' },
+      { step: 'เสาหลัก 02 / ฐานข้อมูล', name: 'PostgreSQL FORCE RLS', detail: 'คุมสิทธิ์ระดับแถวด้วย NOBYPASSRLS และ FastAPI SET LOCAL' },
+      { step: 'เสาหลัก 03 / ตรวจคำตอบ', name: 'Thai PDPA & Eval Gate', detail: 'ตรวจหลักฐานคำตอบ ปิดบังเลขไทย ๐–๙ และบล็อก CI อัตโนมัติ' },
+    ],
+    author: 'ธีรวีร์ รางแรม (Theerawee Rangram · Boom) — AI Engineer & AI Solutions Architect กรุงเทพฯ',
+    badge: '4 สเปกสองภาษา · MIT',
+  },
 ];
 
 function renderCardHtml(card) {

@@ -1,7 +1,7 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "created_datetime": "2026-11-12T00:00:00+07:00",
-  "updated": "2026-12-27T13:10:00+07:00",
+  "updated": "2026-12-27T14:15:00+07:00",
   "updated_date": "2026-12-27",
   "base_url": "https://holyboom.github.io",
   "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
@@ -100,7 +100,10 @@
       "@type": "ContactPoint",
       "contactType": "professional inquiries",
       "url": "https://www.linkedin.com/in/boom-theerawee",
-      "availableLanguage": ["en", "th"]
+      "availableLanguage": [
+        "en",
+        "th"
+      ]
     }
   },
   "website": {
@@ -114,7 +117,10 @@
       "Theerawee Rangram (Boom) — HolyMind Portfolio"
     ],
     "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
-    "inLanguage": ["en", "th"]
+    "inLanguage": [
+      "en",
+      "th"
+    ]
   },
   "projects": {
     "holymind_framework": {
@@ -178,7 +184,10 @@
       "route": "/",
       "canonical_url": "https://holyboom.github.io/",
       "lang": "en",
-      "in_language": ["en", "th"],
+      "in_language": [
+        "en",
+        "th"
+      ],
       "index_policy": "INDEX_ALWAYS",
       "lastmod": "2026-12-27",
       "schema_kind": "homepage_profile_graph",
@@ -238,6 +247,134 @@
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การออกแบบระบบ Autonomous Agentic Workflows, ชุดตรวจสอบผลเชิงกำหนด (Deterministic Verification Harnesses) และคำถามสำหรับทีมสรรหาบุคลากร"
     },
     {
+      "file": "work/index.html",
+      "route": "/work/",
+      "canonical_url": "https://holyboom.github.io/work/",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-27T14:15:00+07:00",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/",
+        "th": "https://holyboom.github.io/th/work/",
+        "x-default": "https://holyboom.github.io/work/"
+      },
+      "schema_kind": "work_collection_hub_graph",
+      "page_name": "Enterprise AI Architecture Specifications, Case Studies & Open-Source Proof",
+      "page_description": "Bilingual enterprise AI architecture specifications, open-source Python guardrails, and HolyMind case studies by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok.",
+      "breadcrumb_parent_name": "Theerawee Rangram",
+      "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
+      "breadcrumb_leaf": "Engineering Work & Specs",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/engineering-work-en.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "Three-pillar Enterprise AI Solutions Architecture index: Bounded Multi-Agent Autonomy (E0-E3), PostgreSQL FORCE RLS, and Python Thai PDPA CI Guardrails by Theerawee Rangram"
+      },
+      "collection_items": [
+        {
+          "name": "Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & E0–E3 Verification Harnesses",
+          "description": "Capability-scoped multi-agent execution, disjoint concurrent write scopes, E0–E3 graded evidence readbacks, and exception-only policy-as-code hard gates.",
+          "url": "https://holyboom.github.io/work/verified-autonomous-agents/"
+        },
+        {
+          "name": "Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes",
+          "description": "Database-kernel FORCE ROW LEVEL SECURITY (NOBYPASSRLS), transaction-local FastAPI set_config capability scopes, and RLS-CT01..CT04 counter-trials.",
+          "url": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/"
+        },
+        {
+          "name": "Thai PDPA PII Redaction & Deterministic LLM Eval Gate in Python",
+          "description": "Zero-dependency MIT Python 3.9+ starter (TruthfulnessGuard, ThaiPDPARedactor across ASCII 0-9 and Thai ๐-๙, and eval_gate.py CI exit codes 0/1/2).",
+          "url": "https://holyboom.github.io/work/ai-eval-guardrails/"
+        },
+        {
+          "name": "HolyMind Portfolio: Workflow, Motion & Evidence Continuity Case Study",
+          "description": "Interactive showcase architecture explaining traceable fictional workbench scenarios, excluded-evidence boundaries, WebGL continuity, and opt-in Mozart K.545 audio.",
+          "url": "https://holyboom.github.io/work/holymind-portfolio/"
+        }
+      ],
+      "faqs": [
+        [
+          "Which specification should an enterprise architecture or hiring team read first?",
+          "Start with Bounded Multi-Agent Autonomy & E0–E3 Harnesses for system-wide orchestration governance, then read PostgreSQL RLS & FastAPI Capability Scopes for multi-tenant database security, and inspect Thai PDPA & Python LLM Eval Gate alongside the MIT GitHub repository for runnable CI verification code."
+        ],
+        [
+          "Do these specifications publish confidential client source code or internal banking metrics?",
+          "Never. All public blueprints, SQL policies, and Python guardrails are clean-room reference architectures authored by Theerawee Rangram to demonstrate transferable engineering rigor while strictly protecting employer and client confidentiality."
+        ],
+        [
+          "Are machine-readable feeds available for AI search agents and engineering aggregators?",
+          "Yes. Every route listed here is indexed in sitemap.xml, feed.xml (RFC 4287 Atom 1.0), llms.txt, and the zero-orphan grounding corpus llms-full.txt."
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Schema: CollectionPage + ItemList (4 bilingual works) | Central engineering pillar hub by Theerawee Rangram (Boom) indexing the 3-pillar Enterprise AI Solutions Architect trilogy (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, Thai PDPA Python Eval Gate) and the HolyMind interactive workflow case study."
+    },
+    {
+      "file": "th/work/index.html",
+      "route": "/th/work/",
+      "canonical_url": "https://holyboom.github.io/th/work/",
+      "lang": "th",
+      "in_language": "th",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-27T14:15:00+07:00",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/",
+        "th": "https://holyboom.github.io/th/work/",
+        "x-default": "https://holyboom.github.io/work/"
+      },
+      "schema_kind": "work_collection_hub_graph",
+      "page_name": "สารบัญสเปกสถาปัตยกรรม AI ระดับองค์กร กรณีศึกษา และโค้ดต้นแบบ",
+      "page_description": "รวมสเปกสถาปัตยกรรม AI ระดับองค์กร โค้ดต้นแบบ Python คัดกรอง PDPA และกรณีศึกษา HolyMind สองภาษา โดย ธีรวีร์ รางแรม (Boom) AI Solutions Architect กรุงเทพฯ",
+      "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
+      "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
+      "breadcrumb_leaf": "ผลงานและสเปกสถาปัตยกรรม",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/engineering-work-th.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "แผนภาพสารบัญสเปกสถาปัตยกรรม AI ระดับองค์กร 3 เสาหลัก: Bounded Autonomy E0-E3, PostgreSQL FORCE RLS และระบบคัดกรอง PDPA ด้วย Python โดย ธีรวีร์ รางแรม"
+      },
+      "collection_items": [
+        {
+          "name": "ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents และด่านตรวจ E0–E3",
+          "description": "การจำกัดขอบเขตสิทธิ์ระดับโค้ด การแยก Disjoint Write Scopes ด่านตรวจรับหลักฐาน 4 ระดับ (E0–E3) และ Exception-Only Hard Gates",
+          "url": "https://holyboom.github.io/th/work/verified-autonomous-agents/"
+        },
+        {
+          "name": "สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI",
+          "description": "การบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config และชุดทดสอบ RLS-CT01..CT04",
+          "url": "https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/"
+        },
+        {
+          "name": "ระบบคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยและประเมินความถูกต้อง LLM ด้วย Python",
+          "description": "โค้ดต้นแบบ MIT Python 3.9+ สำหรับ TruthfulnessGuard, ThaiPDPARedactor (เลขอารบิก 0-9 และเลขไทย ๐-๙) และ eval_gate.py บล็อก CI บน GitHub Actions",
+          "url": "https://holyboom.github.io/th/work/ai-eval-guardrails/"
+        },
+        {
+          "name": "กรณีศึกษาสถาปัตยกรรมและ Workflow ของพอร์ตโฟลิโอ HolyMind",
+          "description": "คำอธิบายการออกแบบขอบเขตข้อมูลที่ตรวจสอบย้อนกลับได้ ความต่อเนื่องของแอนิเมชัน WebGL และระบบเสียงเปียโน Mozart K.545 แบบเลือกเปิดเอง",
+          "url": "https://holyboom.github.io/th/work/holymind-portfolio/"
+        }
+      ],
+      "faqs": [
+        [
+          "ทีมสถาปัตยกรรมหรือผู้สัมภาษณ์ควรเริ่มอ่านจากหน้าไหนก่อน?",
+          "แนะนำให้เริ่มจาก สถาปัตยกรรม Autonomous Agents และด่านตรวจ E0–E3 เพื่อดูภาพรวมการกำกับดูแลระบบอัตโนมัติ ต่อด้วย การคุมสิทธิ์ระดับแถวด้วย PostgreSQL RLS และ FastAPI สำหรับการปกป้องข้อมูลระดับฐานข้อมูล และดูโค้ดที่รันทดสอบได้จริงใน ระบบคัดกรอง PDPA และประเมิน LLM ด้วย Python คู่กับ GitHub Repository ภายใต้สัญญาอนุญาต MIT"
+        ],
+        [
+          "เอกสารชุดนี้มีการนำโค้ดลับหรือตัวเลขภายในของลูกค้าธนาคารมาเปิดเผยหรือไม่?",
+          "ไม่มีโดยเด็ดขาด แผนภาพ นโยบาย SQL และโค้ด Python ทุกส่วนในโดเมนนี้เป็นสถาปัตยกรรมอ้างอิงที่ ธีรวีร์ รางแรม พัฒนาขึ้นใหม่แบบ Clean-room เพื่อแสดงมาตรฐานทางวิศวกรรมที่นำไปประยุกต์ใช้ต่อได้ โดยรักษาความลับของนายจ้างและลูกค้าอย่างเคร่งครัด"
+        ],
+        [
+          "มีช่องทางข้อมูลโครงสร้างสำหรับ AI Search และระบบรวบรวมบทความวิศวกรรมหรือไม่?",
+          "มีครบถ้วน ทุกหน้าในสารบัญนี้อยู่ใน sitemap.xml, feed.xml (มาตรฐาน Atom 1.0), llms.txt และคลังข้อมูลฉบับเต็มแบบไร้ Chunk กำพร้าที่ llms-full.txt"
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Schema: CollectionPage + ItemList (4 ผลงานสองภาษา) | หน้าสารบัญกลางรวบรวมสเปกวิศวกรรม AI ระดับองค์กรทั้ง 3 เสาหลัก (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, ระบบคัดกรอง PDPA ภาษาไทยด้วย Python) และกรณีศึกษา HolyMind โดย ธีรวีร์ รางแรม (Boom)"
+    },
+    {
       "file": "work/holymind-portfolio/index.html",
       "route": "/work/holymind-portfolio/",
       "canonical_url": "https://holyboom.github.io/work/holymind-portfolio/",
@@ -260,7 +397,11 @@
         "height": 630,
         "caption": "HolyMind Portfolio Workflow, Motion and Evidence Architecture"
       },
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Technical architecture & case study for the HolyMind interactive portfolio: explains deterministic workflow boundaries, why workbench scenarios use inspectable fictional sources rather than unverified live LLM claims, visitor-driven brief generation, and motion/audio accessibility."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Technical architecture & case study for the HolyMind interactive portfolio: explains deterministic workflow boundaries, why workbench scenarios use inspectable fictional sources rather than unverified live LLM claims, visitor-driven brief generation, and motion/audio accessibility.",
+      "breadcrumb_parent_name": "Theerawee Rangram",
+      "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
+      "breadcrumb_hub_name": "Engineering Work",
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
     },
     {
       "file": "th/work/holymind-portfolio/index.html",
@@ -285,7 +426,11 @@
         "height": 630,
         "caption": "ตัวอย่างผลงาน HolyMind และขอบเขต Workflow ที่ตรวจสอบย้อนกลับได้"
       },
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง",
+      "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
+      "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
+      "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
     },
     {
       "file": "work/ai-eval-guardrails/index.html",
@@ -327,7 +472,9 @@
           "Instead of routing every model response through a slow manual review queue, this architecture enforces zero-latency deterministic gates (TruthfulnessGuard, ThaiPDPARedactor, and CI exit codes 0/1/2) automatically, reserving exception-only hard gates strictly for unsupported claims or policy boundaries."
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.1.0 release."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.1.0 release.",
+      "breadcrumb_hub_name": "Engineering Work",
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
     },
     {
       "file": "th/work/ai-eval-guardrails/index.html",
@@ -369,7 +516,9 @@
           "แทนที่จะให้คนนั่งตรวจคำตอบทุกชิ้นด้วยมือ ระบบใช้ด่านตรวจสอบเชิงกำหนดอัตโนมัติ (TruthfulnessGuard, ThaiPDPARedactor และ CI Exit Code 0/1/2) สกัดกั้นข้อมูลส่วนบุคคลและคำกล่าวอ้างที่ไม่มีหลักฐานทันทีในระดับโค้ด โดยส่งต่อเฉพาะกรณีข้อยกเว้นที่ข้ามขอบเขตสิทธิ์จริงเท่านั้น"
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | License: MIT | Python 3.9+ | คำอธิบายสถาปัตยกรรมเชิงลึกฉบับภาษาไทยของ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขอารบิก 0-9 และเลขไทย ๐-๙ พร้อมตรวจความคงที่เมื่อรันซ้ำ) และ eval_gate.py (Exit Code 0/1/2 สำหรับบล็อก Regression ใน GitHub Actions CI) โดย ธีรวีร์ รางแรม (Boom)"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | License: MIT | Python 3.9+ | คำอธิบายสถาปัตยกรรมเชิงลึกฉบับภาษาไทยของ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขอารบิก 0-9 และเลขไทย ๐-๙ พร้อมตรวจความคงที่เมื่อรันซ้ำ) และ eval_gate.py (Exit Code 0/1/2 สำหรับบล็อก Regression ใน GitHub Actions CI) โดย ธีรวีร์ รางแรม (Boom)",
+      "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
     },
     {
       "file": "work/verified-autonomous-agents/index.html",
@@ -411,7 +560,9 @@
           "Each concurrent worker agent is assigned a strictly disjoint write scope (separate files, branches, or tenant RLS partitions) or a read-only verification lane. Subagent outputs are treated as E0 claims until the coordinator independently verifies diffs, tests, and readbacks at E2 or E3 before promotion."
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Enterprise Agentic AI Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) explaining how to replace legacy 2024 step-by-step human-in-the-loop bottlenecks with Bounded Multi-Agent Autonomy: capability-scoped execution (PostgreSQL RLS, scoped tokens), disjoint concurrent write scopes, E0-E3 graded evidence verification harnesses, and exception-only policy-as-code hard gates."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Enterprise Agentic AI Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) explaining how to replace legacy 2024 step-by-step human-in-the-loop bottlenecks with Bounded Multi-Agent Autonomy: capability-scoped execution (PostgreSQL RLS, scoped tokens), disjoint concurrent write scopes, E0-E3 graded evidence verification harnesses, and exception-only policy-as-code hard gates.",
+      "breadcrumb_hub_name": "Engineering Work",
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
     },
     {
       "file": "th/work/verified-autonomous-agents/index.html",
@@ -453,7 +604,9 @@
           "เพื่อป้องกัน Race Condition และการเขียนทับสถานะกันเอง แต่ละ Worker Agent จะได้รับสิทธิ์เขียนเฉพาะขอบเขตไฟล์หรือพาร์ทิชันข้อมูลที่ไม่ทับซ้อนกัน ส่วนผลลัพธ์จาก Subagent จะถือเป็นเพียงระดับ E0 จนกว่า Coordinator จะตรวจ Diff รันเทสต์ และยืนยัน Readback ระดับ E2/E3 ผ่านครบถ้วน"
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates",
+      "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
     },
     {
       "file": "work/enterprise-ai-rls-architecture/index.html",
@@ -495,7 +648,9 @@
           "No—they operate as complementary defense-in-depth layers. PostgreSQL RLS prevents cross-tenant and unauthorized clearance access during retrieval, while deterministic egress guardrails (ThaiPDPARedactor and TruthfulnessGuard) mask incidental national IDs, phone numbers, or emails inside authorized documents before model output or telemetry logging."
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Regulated Enterprise AI Solutions Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) detailing kernel-enforced PostgreSQL FORCE ROW LEVEL SECURITY (NOBYPASSRLS), FastAPI transaction-local set_config capability scopes for async pool safety, RLS-CT01..CT04 counter-trials, and Thai PDPA egress guardrails."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Regulated Enterprise AI Solutions Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) detailing kernel-enforced PostgreSQL FORCE ROW LEVEL SECURITY (NOBYPASSRLS), FastAPI transaction-local set_config capability scopes for async pool safety, RLS-CT01..CT04 counter-trials, and Thai PDPA egress guardrails.",
+      "breadcrumb_hub_name": "Engineering Work",
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
     },
     {
       "file": "th/work/enterprise-ai-rls-architecture/index.html",
@@ -537,7 +692,9 @@
           "จำเป็นอย่างยิ่งเพราะทำหน้าที่คนละชั้นกัน (Defense-in-Depth) PostgreSQL RLS ป้องกันไม่ให้ดึงเอกสารข้ามหน่วยงานหรือเกินระดับชั้นความลับ ส่วนด่านขาออกอย่าง ThaiPDPARedactor และ TruthfulnessGuard ช่วยปิดบังเลขบัตรประชาชน เบอร์โทรศัพท์ หรืออีเมลที่อาจปะปนอยู่ในเอกสารที่มีสิทธิ์อ่าน ก่อนส่งออกไปยังผู้ใช้หรือบันทึกลงระบบ Log"
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม AI ระดับองค์กรภายใต้การกำกับดูแล | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config, ชุดทดสอบ Counter-Trials RLS-CT01..CT04 และด่านคัดกรอง PDPA ขาออก"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม AI ระดับองค์กรภายใต้การกำกับดูแล | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config, ชุดทดสอบ Counter-Trials RLS-CT01..CT04 และด่านคัดกรอง PDPA ขาออก",
+      "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
     },
     {
       "file": "audio-credits.html",

@@ -21,6 +21,8 @@ PAGES = {
     "index.html": "/",
     "profile/index.html": "/profile/",
     "th/profile/index.html": "/th/profile/",
+    "work/index.html": "/work/",
+    "th/work/index.html": "/th/work/",
     "work/holymind-portfolio/index.html": "/work/holymind-portfolio/",
     "th/work/holymind-portfolio/index.html": "/th/work/holymind-portfolio/",
     "work/ai-eval-guardrails/index.html": "/work/ai-eval-guardrails/",
@@ -30,6 +32,10 @@ PAGES = {
     "work/enterprise-ai-rls-architecture/index.html": "/work/enterprise-ai-rls-architecture/",
     "th/work/enterprise-ai-rls-architecture/index.html": "/th/work/enterprise-ai-rls-architecture/",
     "audio-credits.html": "/audio-credits.html",
+}
+WORK_HUB_ROUTES = {
+    "/work/",
+    "/th/work/",
 }
 TECH_SPEC_ROUTES = {
     "/work/ai-eval-guardrails/",
@@ -41,6 +47,7 @@ TECH_SPEC_ROUTES = {
 }
 LANGUAGE_GROUPS = (
     {"en": "/profile/", "th": "/th/profile/", "x-default": "/profile/"},
+    {"en": "/work/", "th": "/th/work/", "x-default": "/work/"},
     {"en": "/work/holymind-portfolio/", "th": "/th/work/holymind-portfolio/", "x-default": "/work/holymind-portfolio/"},
     {"en": "/work/ai-eval-guardrails/", "th": "/th/work/ai-eval-guardrails/", "x-default": "/work/ai-eval-guardrails/"},
     {"en": "/work/verified-autonomous-agents/", "th": "/th/work/verified-autonomous-agents/", "x-default": "/work/verified-autonomous-agents/"},
@@ -351,6 +358,10 @@ class Gate:
                 works = [node for node in nodes if is_type(node, "CreativeWork")]
                 self.require(bool(works) and all(node.get("@id") == PROJECT for node in works), "schema_work_identity", relative, "English and Thai explanations must describe the same public project identity.")
                 self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Public work must retain its established creator identity.")
+            elif route in WORK_HUB_ROUTES:
+                self.require(any(is_type(node, "CollectionPage") for node in nodes) and any(is_type(node, "ItemList") for node in nodes), "schema_work_hub", relative, "Work hub route needs CollectionPage and ItemList schema.")
+                self.require(any(is_type(node, "CollectionPage") and node.get("inLanguage") == language for node in nodes), "schema_language", relative, "Work hub CollectionPage language must match its native page language.")
+                self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Work hub route must retain its established author identity.")
             elif route in TECH_SPEC_ROUTES:
                 self.require(any(is_type(node, "WebPage") for node in nodes) and any(is_type(node, "TechArticle") for node in nodes), "schema_tech_article", relative, "Technical specification route needs WebPage and TechArticle schema.")
                 self.require(any(is_type(node, "WebPage") and node.get("inLanguage") == language for node in nodes) and any(is_type(node, "TechArticle") and node.get("inLanguage") == language for node in nodes), "schema_language", relative, "Specification WebPage and TechArticle language must match its native page language.")

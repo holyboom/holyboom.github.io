@@ -33,7 +33,16 @@ def fixture(root):
             if group
             else ""
         )
-        if route in GATE.TECH_SPEC_ROUTES:
+        if route in GATE.WORK_HUB_ROUTES:
+            schema = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    person,
+                    {"@type": ["WebPage", "CollectionPage"], "inLanguage": language},
+                    {"@type": "ItemList", "numberOfItems": 4},
+                ],
+            }
+        elif route in GATE.TECH_SPEC_ROUTES:
             schema = {
                 "@context": "https://schema.org",
                 "@graph": [
@@ -123,6 +132,8 @@ def run():
         ("conflicting project identity", lambda root: replace(root, "th/work/holymind-portfolio/index.html", GATE.PROJECT, GATE.ORIGIN + "/th/work/holymind-portfolio/#another-project"), "schema_work_identity"),
         ("missing TechArticle on spec route", lambda root: replace(root, "work/enterprise-ai-rls-architecture/index.html", '"TechArticle"', '"CreativeWork"'), "schema_tech_article"),
         ("one-way spec language alternative", lambda root: replace(root, "th/work/enterprise-ai-rls-architecture/index.html", 'hreflang="en"', 'hreflang="de"'), "hreflang"),
+        ("missing CollectionPage ItemList on work hub", lambda root: replace(root, "work/index.html", '"ItemList"', '"Thing"'), "schema_work_hub"),
+        ("one-way work hub language alternative", lambda root: replace(root, "th/work/index.html", 'hreflang="en"', 'hreflang="ja"'), "hreflang"),
         ("404.html missing noindex", lambda root: replace(root, "404.html", "noindex,follow", "index,follow"), "404_missing_noindex"),
         ("404.html leaked into sitemap", lambda root: replace(root, "sitemap.xml", "</urlset>", "<url><loc>" + GATE.ORIGIN + "/404.html</loc></url></urlset>"), "sitemap"),
     ]

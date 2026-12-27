@@ -1,10 +1,10 @@
 {
   "goal_metadata": {
-    "title": "Google #1 Website Authority & 12-Route Bilingual Enterprise AI Architecture Trilogy for holyboom.github.io",
+    "title": "Google #1 Website Authority & 14-Route Bilingual Hub-and-Spoke Enterprise AI Architecture for holyboom.github.io",
     "prompt_director_source": "local_guidance",
     "target_domain": "https://holyboom.github.io",
     "baseline_observed_utc": "2026-12-26T20:10:15Z",
-    "latest_wave_utc": "2026-12-27T06:16:00Z",
+    "latest_wave_utc": "2026-12-27T07:20:00Z",
     "baseline_serp_e3": {
       "HolyMind Framework": {
         "rank_1_url": "https://holyboom.github.io/",
@@ -40,26 +40,26 @@
       {
         "id": "C02",
         "name": "Purge Google Shopping Classifier Signals & Legacy Current-Capability HITL Labels",
-        "expected": "Zero data-type=service, meta page-type=service, price-less Schema.org Offer nodes, or legacy current-capability Human-in-the-loop labels across all 12 routes while preserving Person #theerawee-rangram and historical 2024 ttb career facts.",
+        "expected": "Zero data-type=service, meta page-type=service, price-less Schema.org Offer nodes, or legacy current-capability Human-in-the-loop labels across all 14 routes while preserving Person #theerawee-rangram and historical 2024 ttb career facts.",
         "looks_like_success_failure": "Removing makesOffer removes Person/ProfilePage node or alters historical 2024 career truthfulness."
       },
       {
         "id": "C03",
-        "name": "Consolidate Bilingual EN/TH Internal PageRank & 404 Recovery Hub Without Breaking Copy/Height Budgets",
-        "expected": "Homepage, #2-ranked /profile/ & /th/profile/ (#profile-tech-directory), and work specs pass internal PageRank across all 12 canonical routes + bilingual cross-name anchors + custom 404.html (noindex,follow) while keeping 533/533 profile copy checks and <9000px mobile homepage height.",
+        "name": "Consolidate Bilingual EN/TH Hub-and-Spoke Internal PageRank, /work/ Pillar Hubs & 404 Recovery Without Breaking Copy/Height Budgets",
+        "expected": "Homepage, #2-ranked /profile/ & /th/profile/ (#profile-tech-directory), bilingual /work/ & /th/work/ CollectionPage+ItemList hubs (eliminating URL-truncation 404s), and 4-level breadcrumbs pass internal PageRank across all 14 canonical routes + custom 404.html (noindex,follow) while keeping 533/533 profile copy checks and <9000px mobile homepage height.",
         "looks_like_success_failure": "Adding visible links shifts an XPath in profile-copy-locations.json or pushes 390x844 homepage scrollHeight >= 9000."
       },
       {
         "id": "C04",
-        "name": "Pre-Rendered 12-Route Bilingual Enterprise AI Architecture Trilogy & Rich Results",
-        "expected": "12 canonical HTML routes (5 bilingual EN/TH pairs + / + /audio-credits.html) ship in dist/ with single H1, reciprocal hreflang, self-contained @graph (<10k chars, 0 dangling # @id, ImageObject 1200x630 PNG diagrams, ISO 8601 DateTime +07:00), dual sitemaps (sitemap.xml + sitemap-pages.xml), Atom 1.0 feed (/feed.xml), llms.txt, and llms-full.txt (0 orphan RAG chunks).",
+        "name": "Pre-Rendered 14-Route Bilingual Enterprise AI Architecture Hub-and-Spoke & Rich Results",
+        "expected": "14 canonical HTML routes (6 bilingual EN/TH pairs + / + /audio-credits.html) ship in dist/ with single H1, reciprocal hreflang, self-contained @graph (<10k chars, 0 dangling # @id, CollectionPage+ItemList on /work/ & /th/work/, 4-step BreadcrumbList on 8 child work pages, 8 custom 1200x630 PNG diagrams, ISO 8601 DateTime +07:00), dual sitemaps (sitemap.xml + sitemap-pages.xml), Atom 1.0 feed (/feed.xml), llms.txt, and llms-full.txt (0 orphan RAG chunks).",
         "looks_like_success_failure": "Pages exist in source repo and pass local HTML checks, but are omitted from publish-manifest.json or fail mobile font-swap CLS."
       },
       {
         "id": "C05",
-        "name": "Deterministic 12-Route Rank-1 Verifier (R01-R08), Post-Deploy Live CI Gate & Cody Drive Sync",
-        "expected": "check-discovery.py (4,173 assertions, 30/30 mutation tests), seo_geo_bundle_auditor.py (G01-G06), and seo_rank1_verifier.py (R01-R08) pass locally and on live https://holyboom.github.io; IndexNow returns HTTP 200; Cody Drive brief passes SHA-256 readback.",
-        "looks_like_success_failure": "Verifier passes local dist/ while live CDN serves stale files, unknown paths return HTTP 200 instead of HTTP 404, or private docs leak."
+        "name": "Deterministic 14-Route Rank-1 Verifier (R01-R09), SoV Ledger Gate (S01), Post-Deploy Live CI Gate & Cody Drive Sync",
+        "expected": "check-discovery.py (4,716 assertions, 32/32 mutation tests), seo_geo_bundle_auditor.py (G01-G06), seo_rank1_verifier.py (R01-R09), and verify-sov-ledger.py (S01, 28 prompts / 112 cells / 14 routes / 0 brand leaks) pass locally and on live https://holyboom.github.io; IndexNow returns HTTP 200; Cody Drive brief and additive off-site artifacts pass SHA-256 readback.",
+        "looks_like_success_failure": "Verifier passes local dist/ while live CDN serves stale files, /work/ returns HTTP 404 on URL truncation, unknown paths return HTTP 200, or private docs leak."
       }
     ]
   },
@@ -257,6 +257,42 @@
       "target": "scripts/check-discovery.py+scripts/test-discovery-gate.py+scripts/seo_rank1_verifier.py",
       "est_minutes": 16,
       "fes": 16
+    },
+    {
+      "id": "T19-bilingual-work-pillar-hubs-and-collectionpage-itemlist",
+      "domain": "SEO / Growth",
+      "tier": "essential",
+      "criterion": "C04",
+      "target": "work/index.html+th/work/index.html+assets/og/engineering-work-*.png",
+      "est_minutes": 20,
+      "fes": 18
+    },
+    {
+      "id": "T20-site-wide-hub-spoke-pagerank-and-14-route-feeds",
+      "domain": "Product / UX",
+      "tier": "essential",
+      "criterion": "C03",
+      "target": "scripts/profile_living.py+index.html+404.html+sitemap.xml+feed.xml+llms-full.txt",
+      "est_minutes": 11,
+      "fes": 16
+    },
+    {
+      "id": "T21-repo-sov-v3-14route-harness-and-r01-r09-gates",
+      "domain": "Verification",
+      "tier": "essential",
+      "criterion": "C05",
+      "target": "scripts/verify-sov-ledger.py+scripts/seo_rank1_verifier.py+day0_day14_sov_prompts_v3_14routes.md+day14_blind_sov_template_112.csv",
+      "est_minutes": 11,
+      "fes": 16
+    },
+    {
+      "id": "T22-offsite-14route-dr96-starter-readme-and-drive-sync",
+      "domain": "Data / Operations",
+      "tier": "dependency",
+      "criterion": "C05",
+      "target": "GITHUB_PROFILE_README_14_ROUTES.md+AI_EVAL_GUARDRAILS_STARTER_README.md+TASK-PORTFOLIO-RANK1-K1-K3-20261226.md",
+      "est_minutes": 7,
+      "fes": 15
     }
   ]
 }

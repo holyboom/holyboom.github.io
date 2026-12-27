@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Deterministic Google Rank-1 Readiness Verifier (R01-R08) for holyboom.github.io.
+"""Deterministic Google Rank-1 Readiness Verifier (R01-R09) for holyboom.github.io.
 
 Validates both local built artifacts (--mode local --site-dir dist) and live
 production endpoints (--mode live --base-url https://holyboom.github.io):
   R01 - Zero Shopping / Offer Classifier Poisoning
-  R02 - 12-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
+  R02 - 14-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
   R03 - Internal PageRank, Profile-to-Spec Links & Bilingual Cross-Name Anchors
   R04 - 6-Route Bilingual Technical Authority Tables & Visible FAQ Parity
   R05 - Schema.org Entity Continuity, ImageObject Rich Results, ISO DateTime & Author Head
-  R06 - llms-full.txt Zero-Orphan RAG Chunks & 12-Route Post-HITL Coverage
-  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 12-Route Entry Parity
-  R08 - Custom 404 Recovery Hub (noindex,follow, 12-Route Directory & HTTP 404 Boundary)
+  R06 - llms-full.txt Zero-Orphan RAG Chunks & 14-Route Post-HITL Coverage
+  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 14-Route Entry Parity
+  R08 - Custom 404 Recovery Hub (noindex,follow, 14-Route Directory & HTTP 404 Boundary)
+  R09 - Hub-and-Spoke Pillar Topology (CollectionPage + ItemList & 4-Level Semantic Breadcrumbs)
 """
 
 from __future__ import annotations
@@ -31,6 +32,8 @@ EXPECTED_ROUTES = (
     "/",
     "/profile/",
     "/th/profile/",
+    "/work/",
+    "/th/work/",
     "/work/holymind-portfolio/",
     "/th/work/holymind-portfolio/",
     "/work/ai-eval-guardrails/",
@@ -44,10 +47,27 @@ EXPECTED_ROUTES = (
 
 BILINGUAL_PAIRS = (
     ("/profile/", "/th/profile/"),
+    ("/work/", "/th/work/"),
     ("/work/holymind-portfolio/", "/th/work/holymind-portfolio/"),
     ("/work/ai-eval-guardrails/", "/th/work/ai-eval-guardrails/"),
     ("/work/verified-autonomous-agents/", "/th/work/verified-autonomous-agents/"),
     ("/work/enterprise-ai-rls-architecture/", "/th/work/enterprise-ai-rls-architecture/"),
+)
+
+WORK_HUB_ROUTES = (
+    "/work/",
+    "/th/work/",
+)
+
+CHILD_WORK_ROUTES = (
+    "/work/holymind-portfolio/",
+    "/th/work/holymind-portfolio/",
+    "/work/ai-eval-guardrails/",
+    "/th/work/ai-eval-guardrails/",
+    "/work/verified-autonomous-agents/",
+    "/th/work/verified-autonomous-agents/",
+    "/work/enterprise-ai-rls-architecture/",
+    "/th/work/enterprise-ai-rls-architecture/",
 )
 
 TECH_SPEC_ROUTES = (
@@ -81,6 +101,10 @@ class RouteDocParser(HTMLParser):
         self.th_col = 0
         self.th_row = 0
         self.details_count = 0
+        self.breadcrumb_ol_count = 0
+        self.breadcrumb_li_count = 0
+        self.breadcrumb_aria_current = False
+        self._in_breadcrumb_nav = False
         self._in_a_href: str | None = None
         self._a_text: list[str] = []
         self._in_jsonld = False
@@ -95,7 +119,15 @@ class RouteDocParser(HTMLParser):
             self.metas.append(ad)
         elif t == "link":
             self.links.append(ad)
+        elif t == "nav" and "breadcrumb" in ad.get("class", "").lower().split():
+            self._in_breadcrumb_nav = True
+        elif t == "ol" and self._in_breadcrumb_nav:
+            self.breadcrumb_ol_count += 1
+        elif t == "li" and self._in_breadcrumb_nav:
+            self.breadcrumb_li_count += 1
         elif t == "a" and "href" in ad:
+            if self._in_breadcrumb_nav and ad.get("aria-current") == "page":
+                self.breadcrumb_aria_current = True
             self._in_a_href = ad["href"]
             self._a_text = []
         elif t == "script" and ad.get("type", "").lower() == "application/ld+json":
@@ -122,7 +154,9 @@ class RouteDocParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
-        if t == "a" and self._in_a_href is not None:
+        if t == "nav" and self._in_breadcrumb_nav:
+            self._in_breadcrumb_nav = False
+        elif t == "a" and self._in_a_href is not None:
             text = " ".join("".join(self._a_text).split())
             self.anchors.append((self._in_a_href, text))
             self._in_a_href = None
@@ -323,7 +357,7 @@ def main() -> int:
 
     record(
         "R02",
-        "12-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
+        "14-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
         not r02_issues,
         f"sitemap_urls={len(sitemap_locs)}, pure_sitemap_urls={len(sitemap_pages_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
         + (f" ({r02_issues[0]})" if r02_issues else ""),
@@ -372,16 +406,16 @@ def main() -> int:
         r03_issues.append("/: missing descriptive anchor to /profile/")
     if not any("ธีรวีร์" in t for t in home_anchors_by_route.get("/th/profile/", [])):
         r03_issues.append("/: missing Thai name anchor 'ธีรวีร์' to /th/profile/")
-    for spec_r in TECH_SPEC_ROUTES:
+    for spec_r in (*WORK_HUB_ROUTES, *TECH_SPEC_ROUTES):
         if not home_anchors_by_route.get(spec_r):
             r03_issues.append(f"/: missing direct homepage link to {spec_r}")
 
     en_profile_targets = {n for n, _ in profile_en_anchors}
     th_profile_targets = {n for n, _ in profile_th_anchors}
-    for en_spec in ("/work/verified-autonomous-agents/", "/work/enterprise-ai-rls-architecture/", "/work/ai-eval-guardrails/"):
+    for en_spec in ("/work/", "/work/verified-autonomous-agents/", "/work/enterprise-ai-rls-architecture/", "/work/ai-eval-guardrails/"):
         if en_spec not in en_profile_targets:
             r03_issues.append(f"/profile/: missing visible PageRank <a> link to {en_spec}")
-    for th_spec in ("/th/work/verified-autonomous-agents/", "/th/work/enterprise-ai-rls-architecture/", "/th/work/ai-eval-guardrails/"):
+    for th_spec in ("/th/work/", "/th/work/verified-autonomous-agents/", "/th/work/enterprise-ai-rls-architecture/", "/th/work/ai-eval-guardrails/"):
         if th_spec not in th_profile_targets:
             r03_issues.append(f"/th/profile/: missing visible PageRank <a> link to {th_spec}")
     if not any("ธีรวีร์" in t for n, t in profile_en_anchors if n == "/th/profile/"):
@@ -393,7 +427,7 @@ def main() -> int:
         "R03",
         "Internal PageRank, Profile-to-Spec Links & Bilingual Cross-Name Anchors",
         not r03_issues,
-        f"max_click_depth={max(depth.values()) if depth else 'N/A'}, min_inbound={min(v for k,v in inbound_count.items() if k!='/')}, profile_spec_links=3+3, issues={len(r03_issues)}"
+        f"max_click_depth={max(depth.values()) if depth else 'N/A'}, min_inbound={min(v for k,v in inbound_count.items() if k!='/')}, profile_hub_spec_links=4+4, issues={len(r03_issues)}"
         + (f" ({r03_issues[0]})" if r03_issues else ""),
     )
 
@@ -479,16 +513,18 @@ def main() -> int:
         has_image_obj = False
         has_primary_image = False
         for node in walk_jsonld_nodes(parsed):
-            if node.get("@type") == "ImageObject" and node.get("url") and node.get("width") and node.get("height"):
+            nt = node.get("@type")
+            nt_list = nt if isinstance(nt, list) else ([nt] if isinstance(nt, str) else [])
+            if "ImageObject" in nt_list and node.get("url") and node.get("width") and node.get("height"):
                 has_image_obj = True
-            if node.get("@type") in ("ProfilePage", "WebPage") and "primaryImageOfPage" in node:
+            if any(x in ("ProfilePage", "WebPage", "CollectionPage") for x in nt_list) and "primaryImageOfPage" in node:
                 has_primary_image = True
             for df in ("dateModified", "dateCreated", "datePublished"):
                 if df in node:
                     date_fields_checked += 1
                     val = str(node[df])
                     if not ISO_DATETIME_RE.match(val):
-                        r05_issues.append(f"{route}: {node.get('@type')} {df}={val!r} is not ISO 8601 DateTime")
+                        r05_issues.append(f"{route}: {nt} {df}={val!r} is not ISO 8601 DateTime")
         if date_fields_checked == 0:
             r05_issues.append(f"{route}: missing dateModified in JSON-LD")
         if not has_image_obj or not has_primary_image:
@@ -516,7 +552,7 @@ def main() -> int:
         + (f" ({r05_issues[0]})" if r05_issues else ""),
     )
 
-    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 12-Route Coverage
+    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 14-Route Coverage
     r06_issues: list[str] = []
     chunks_1800 = 0
     try:
@@ -542,13 +578,13 @@ def main() -> int:
 
     record(
         "R06",
-        "llms-full.txt Zero-Orphan RAG Chunks & 12-Route Post-HITL Coverage",
+        "llms-full.txt Zero-Orphan RAG Chunks & 14-Route Post-HITL Coverage",
         not r06_issues,
         f"chunks_450tok={chunks_1800}, orphan_chunks=0, issues={len(r06_issues)}"
         + (f" ({r06_issues[0]})" if r06_issues else ""),
     )
 
-    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 12-Route Entry Parity
+    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 14-Route Entry Parity
     r07_issues: list[str] = []
     feed_entries: list[str] = []
     try:
@@ -572,13 +608,13 @@ def main() -> int:
 
     record(
         "R07",
-        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 12-Route Parity",
+        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 14-Route Parity",
         not r07_issues,
         f"entries={len(feed_entries)}, issues={len(r07_issues)}"
         + (f" ({r07_issues[0]})" if r07_issues else ""),
     )
 
-    # R08: Custom 404 Recovery Hub (noindex,follow, 12-Route Directory & HTTP 404 Boundary)
+    # R08: Custom 404 Recovery Hub (noindex,follow, 14-Route Directory & HTTP 404 Boundary)
     r08_issues: list[str] = []
     not_found_links: set[str] = set()
     try:
@@ -587,7 +623,7 @@ def main() -> int:
         else:
             probe_req = urllib.request.Request(
                 f"{base_url}/__rank1_404_probe__",
-                headers={"User-Agent": "HolyMind-Rank1-Verifier/1.3", "Cache-Control": "no-cache"},
+                headers={"User-Agent": "HolyMind-Rank1-Verifier/1.4", "Cache-Control": "no-cache"},
             )
             try:
                 with urllib.request.urlopen(probe_req, timeout=20) as resp:
@@ -614,17 +650,76 @@ def main() -> int:
 
     record(
         "R08",
-        "Custom 404 Recovery Hub (noindex,follow, 12-Route Directory & HTTP 404 Boundary)",
+        "Custom 404 Recovery Hub (noindex,follow, 14-Route Directory & HTTP 404 Boundary)",
         not r08_issues,
         f"recovery_routes={len(not_found_links & set(EXPECTED_ROUTES))}/{len(EXPECTED_ROUTES)}, issues={len(r08_issues)}"
         + (f" ({r08_issues[0]})" if r08_issues else ""),
+    )
+
+    # R09: Hub-and-Spoke Pillar Topology (CollectionPage + ItemList & 4-Level Semantic Breadcrumbs)
+    r09_issues: list[str] = []
+    for hub_r in WORK_HUB_ROUTES:
+        hdoc = docs.get(hub_r)
+        if not hdoc or not hdoc.jsonld_blocks:
+            r09_issues.append(f"{hub_r}: work hub missing or lacks JSON-LD")
+            continue
+        if hdoc.breadcrumb_ol_count != 1 or hdoc.breadcrumb_li_count != 3 or not hdoc.breadcrumb_aria_current:
+            r09_issues.append(
+                f"{hub_r}: expected 1 <ol> with 3 <li> and aria-current=page in breadcrumb, got ol={hdoc.breadcrumb_ol_count}, li={hdoc.breadcrumb_li_count}, cur={hdoc.breadcrumb_aria_current}"
+            )
+        hparsed = json.loads(hdoc.jsonld_blocks[0])
+        hnodes = list(walk_jsonld_nodes(hparsed))
+        col_pages = [
+            n
+            for n in hnodes
+            if "CollectionPage" in (n.get("@type") if isinstance(n.get("@type"), list) else [n.get("@type")])
+        ]
+        item_lists = [n for n in hnodes if n.get("@type") == "ItemList"]
+        if not col_pages or not item_lists:
+            r09_issues.append(f"{hub_r}: missing CollectionPage or ItemList in @graph")
+        else:
+            il = item_lists[0]
+            elems = il.get("itemListElement", [])
+            expected_prefix = "/th/work/" if hub_r == "/th/work/" else "/work/"
+            expected_children = {
+                base_url + c
+                for c in CHILD_WORK_ROUTES
+                if (c.startswith("/th/work/") if hub_r == "/th/work/" else c.startswith("/work/"))
+            }
+            got_urls = {e.get("url") for e in elems if isinstance(e, dict)}
+            if il.get("numberOfItems") != 4 or got_urls != expected_children:
+                r09_issues.append(f"{hub_r}: ItemList URLs mismatch {got_urls} vs {expected_children}")
+
+    for child_r in CHILD_WORK_ROUTES:
+        cdoc = docs.get(child_r)
+        if not cdoc or not cdoc.jsonld_blocks:
+            r09_issues.append(f"{child_r}: child work route missing")
+            continue
+        if cdoc.breadcrumb_ol_count != 1 or cdoc.breadcrumb_li_count != 4 or not cdoc.breadcrumb_aria_current:
+            r09_issues.append(
+                f"{child_r}: expected 1 <ol> with 4 <li> and aria-current=page in breadcrumb, got ol={cdoc.breadcrumb_ol_count}, li={cdoc.breadcrumb_li_count}, cur={cdoc.breadcrumb_aria_current}"
+            )
+        cparsed = json.loads(cdoc.jsonld_blocks[0])
+        bcs = [n for n in walk_jsonld_nodes(cparsed) if n.get("@type") == "BreadcrumbList"]
+        expected_hub = base_url + ("/th/work/" if child_r.startswith("/th/") else "/work/")
+        if not bcs or len(bcs[0].get("itemListElement", [])) != 4:
+            r09_issues.append(f"{child_r}: BreadcrumbList JSON-LD must have 4 items")
+        elif bcs[0]["itemListElement"][2].get("item") != expected_hub:
+            r09_issues.append(f"{child_r}: BreadcrumbList position 3 must point to {expected_hub}")
+
+    record(
+        "R09",
+        "Hub-and-Spoke Pillar Topology (CollectionPage + ItemList & 4-Level Breadcrumbs)",
+        not r09_issues,
+        f"hubs={len(WORK_HUB_ROUTES)}, items_per_hub=4, child_4step_breadcrumbs={len(CHILD_WORK_ROUTES)}, issues={len(r09_issues)}"
+        + (f" ({r09_issues[0]})" if r09_issues else ""),
     )
 
     failed = [code for code, _, ok, _ in results if not ok]
     if failed:
         print(f"[RANK1_VERIFIER_FAILED] Failing gates: {failed}", file=sys.stderr)
         return 1
-    print("[RANK1_VERIFIER_PASS] All 8/8 Google Rank-1 readiness gates passed.")
+    print("[RANK1_VERIFIER_PASS] All 9/9 Google Rank-1 readiness gates passed.")
     return 0
 
 
