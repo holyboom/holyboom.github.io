@@ -1,7 +1,7 @@
 {
   "version": "1.4.0",
   "created_datetime": "2026-11-12T00:00:00+07:00",
-  "updated": "2026-12-27T14:15:00+07:00",
+  "updated": "2026-12-27T23:30:00+07:00",
   "updated_date": "2026-12-27",
   "base_url": "https://holyboom.github.io",
   "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
@@ -292,6 +292,11 @@
           "name": "HolyMind Portfolio: Workflow, Motion & Evidence Continuity Case Study",
           "description": "Interactive showcase architecture explaining traceable fictional workbench scenarios, excluded-evidence boundaries, WebGL continuity, and opt-in Mozart K.545 audio.",
           "url": "https://holyboom.github.io/work/holymind-portfolio/"
+        },
+        {
+          "name": "Where did Waymo’s extra miles go? | Holyboom AI Forecast Scorecard #01",
+          "description": "CPUC Q3 vs Q2 2026 California driverless mileage decomposition (+18.33% miles, -3.24% completed trips; 72.14% empty between-trip share) and three Brier-scored September 2027 CSV1 forecasts (HB-01 69%, HB-02 55%, HB-03 57%).",
+          "url": "https://holyboom.github.io/work/waymo-forecast/"
         }
       ],
       "faqs": [
@@ -308,7 +313,7 @@
           "Yes. Every route listed here is indexed in sitemap.xml, feed.xml (RFC 4287 Atom 1.0), llms.txt, and the zero-orphan grounding corpus llms-full.txt."
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Schema: CollectionPage + ItemList (4 bilingual works) | Central engineering pillar hub by Theerawee Rangram (Boom) indexing the 3-pillar Enterprise AI Solutions Architect trilogy (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, Thai PDPA Python Eval Gate) and the HolyMind interactive workflow case study."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Schema: CollectionPage + ItemList (5 bilingual works) | Central engineering pillar hub by Theerawee Rangram (Boom) indexing the 3-pillar Enterprise AI Solutions Architect trilogy (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, Thai PDPA Python Eval Gate) and the HolyMind interactive workflow case study. Includes Holyboom AI Forecast Scorecard #01 (Waymo CPUC Q3 2026 & September 2027 CSV1 forecasts)."
     },
     {
       "file": "th/work/index.html",
@@ -356,6 +361,11 @@
           "name": "กรณีศึกษาสถาปัตยกรรมและ Workflow ของพอร์ตโฟลิโอ HolyMind",
           "description": "คำอธิบายการออกแบบขอบเขตข้อมูลที่ตรวจสอบย้อนกลับได้ ความต่อเนื่องของแอนิเมชัน WebGL และระบบเสียงเปียโน Mozart K.545 แบบเลือกเปิดเอง",
           "url": "https://holyboom.github.io/th/work/holymind-portfolio/"
+        },
+        {
+          "name": "Waymo วิ่งไกลขึ้น แต่เที่ยวลดลง | Holyboom AI Forecast Scorecard #01",
+          "description": "วิเคราะห์ข้อมูล CPUC แคลิฟอร์เนีย ไตรมาส 3 ปี 2026 (ไมล์รถเพิ่ม 18.33% เที่ยวสำเร็จลด 3.24% โดย 72.14% ของไมล์ที่เพิ่มเป็นช่วงก่อนรับงาน) พร้อมแผนที่ S2 8 เคาน์ตีและคำพยากรณ์ ก.ย. 2027 สามข้อวัดผลด้วย Brier Score",
+          "url": "https://holyboom.github.io/th/work/waymo-forecast/"
         }
       ],
       "faqs": [
@@ -372,7 +382,7 @@
           "มีครบถ้วน ทุกหน้าในสารบัญนี้อยู่ใน sitemap.xml, feed.xml (มาตรฐาน Atom 1.0), llms.txt และคลังข้อมูลฉบับเต็มแบบไร้ Chunk กำพร้าที่ llms-full.txt"
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Schema: CollectionPage + ItemList (4 ผลงานสองภาษา) | หน้าสารบัญกลางรวบรวมสเปกวิศวกรรม AI ระดับองค์กรทั้ง 3 เสาหลัก (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, ระบบคัดกรอง PDPA ภาษาไทยด้วย Python) และกรณีศึกษา HolyMind โดย ธีรวีร์ รางแรม (Boom)"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Schema: CollectionPage + ItemList (5 ผลงานสองภาษา) | หน้าสารบัญกลางรวบรวมสเปกวิศวกรรม AI ระดับองค์กรทั้ง 3 เสาหลัก (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, ระบบคัดกรอง PDPA ภาษาไทยด้วย Python) และกรณีศึกษา HolyMind โดย ธีรวีร์ รางแรม (Boom) รวมถึงบทวิเคราะห์ Holyboom AI Forecast Scorecard #01 (Waymo แคลิฟอร์เนีย ไตรมาส 3 ปี 2026)"
     },
     {
       "file": "work/holymind-portfolio/index.html",
@@ -726,14 +736,14 @@
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
       "lastmod": "2026-12-27",
-      "modified_at": "2026-12-27T21:21:08+07:00",
+      "modified_at": "2026-12-27T23:30:00+07:00",
       "schema_kind": "editorial_article",
       "title": "Where did Waymo’s extra miles go? | Holyboom AI Forecast Scorecard #01",
       "primary_image": {
-        "url": "https://holyboom.github.io/th/work/waymo-forecast/cover.png",
+        "url": "https://holyboom.github.io/work/waymo-forecast/cover.png",
         "width": 1200,
         "height": 630,
-        "caption": "California, Q3 versus Q2 2026. Of every 100 net additional Waymo miles, 72 were before pickup travel, 13 en route to pickup and 15 with a passenger. Graphic in Thai."
+        "caption": "Holyboom AI Forecast Scorecard 01: California Q3 vs Q2 2026 Waymo deployment (+18.33% vehicle miles, -3.24% completed trips; 72 of every 100 net new miles occurred before pickup travel)."
       },
       "summary_for_llms": "Waymo logged 18.33% more miles and 3.24% fewer completed trips in California in Q3 2026 versus Q2. Holyboom examines the data and makes three forecasts for September 2027. Waymo CSV1. Uncalibrated estimates of 69%, 55% and 57%.",
       "published": "2026-12-27T21:21:08+07:00",
@@ -751,7 +761,7 @@
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
       "lastmod": "2026-12-27",
-      "modified_at": "2026-12-27T21:21:08+07:00",
+      "modified_at": "2026-12-27T23:30:00+07:00",
       "schema_kind": "editorial_article",
       "title": "Waymo วิ่งไกลขึ้น แต่เที่ยวลดลง | Holyboom AI Forecast Scorecard #01",
       "primary_image": {

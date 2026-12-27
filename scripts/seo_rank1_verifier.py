@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 from collections import deque
 from html.parser import HTMLParser
+import gzip
 import json
 from pathlib import Path
 import re
@@ -71,6 +72,8 @@ CHILD_WORK_ROUTES = (
     "/th/work/verified-autonomous-agents/",
     "/work/enterprise-ai-rls-architecture/",
     "/th/work/enterprise-ai-rls-architecture/",
+    "/work/waymo-forecast/",
+    "/th/work/waymo-forecast/",
 )
 
 TECH_SPEC_ROUTES = (
@@ -690,7 +693,7 @@ def main() -> int:
                 if (c.startswith("/th/work/") if hub_r == "/th/work/" else c.startswith("/work/"))
             }
             got_urls = {e.get("url") for e in elems if isinstance(e, dict)}
-            if il.get("numberOfItems") != 4 or got_urls != expected_children:
+            if il.get("numberOfItems") != 5 or got_urls != expected_children:
                 r09_issues.append(f"{hub_r}: ItemList URLs mismatch {got_urls} vs {expected_children}")
 
     for child_r in CHILD_WORK_ROUTES:
@@ -714,7 +717,7 @@ def main() -> int:
         "R09",
         "Hub-and-Spoke Pillar Topology (CollectionPage + ItemList & 4-Level Breadcrumbs)",
         not r09_issues,
-        f"hubs={len(WORK_HUB_ROUTES)}, items_per_hub=4, child_4step_breadcrumbs={len(CHILD_WORK_ROUTES)}, issues={len(r09_issues)}"
+        f"hubs={len(WORK_HUB_ROUTES)}, items_per_hub=5, child_4step_breadcrumbs={len(CHILD_WORK_ROUTES)}, issues={len(r09_issues)}"
         + (f" ({r09_issues[0]})" if r09_issues else ""),
     )
 

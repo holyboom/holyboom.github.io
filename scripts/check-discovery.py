@@ -31,11 +31,17 @@ PAGES = {
     "th/work/verified-autonomous-agents/index.html": "/th/work/verified-autonomous-agents/",
     "work/enterprise-ai-rls-architecture/index.html": "/work/enterprise-ai-rls-architecture/",
     "th/work/enterprise-ai-rls-architecture/index.html": "/th/work/enterprise-ai-rls-architecture/",
+    "work/waymo-forecast/index.html": "/work/waymo-forecast/",
+    "th/work/waymo-forecast/index.html": "/th/work/waymo-forecast/",
     "audio-credits.html": "/audio-credits.html",
 }
 WORK_HUB_ROUTES = {
     "/work/",
     "/th/work/",
+}
+EDITORIAL_ARTICLE_ROUTES = {
+    "/work/waymo-forecast/",
+    "/th/work/waymo-forecast/",
 }
 TECH_SPEC_ROUTES = {
     "/work/ai-eval-guardrails/",
@@ -52,6 +58,7 @@ LANGUAGE_GROUPS = (
     {"en": "/work/ai-eval-guardrails/", "th": "/th/work/ai-eval-guardrails/", "x-default": "/work/ai-eval-guardrails/"},
     {"en": "/work/verified-autonomous-agents/", "th": "/th/work/verified-autonomous-agents/", "x-default": "/work/verified-autonomous-agents/"},
     {"en": "/work/enterprise-ai-rls-architecture/", "th": "/th/work/enterprise-ai-rls-architecture/", "x-default": "/work/enterprise-ai-rls-architecture/"},
+    {"en": "/work/waymo-forecast/", "th": "/th/work/waymo-forecast/", "x-default": "/work/waymo-forecast/"},
 )
 PAID_QUERY = "utm_source=chatgpt&utm_medium=paid&utm_campaign=holymind_workflow"
 INDEXNOW_FILE = "e0ad7af3e67c2e99f62f08ac4b786ec5.txt"
@@ -362,6 +369,10 @@ class Gate:
                 self.require(any(is_type(node, "CollectionPage") for node in nodes) and any(is_type(node, "ItemList") for node in nodes), "schema_work_hub", relative, "Work hub route needs CollectionPage and ItemList schema.")
                 self.require(any(is_type(node, "CollectionPage") and node.get("inLanguage") == language for node in nodes), "schema_language", relative, "Work hub CollectionPage language must match its native page language.")
                 self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Work hub route must retain its established author identity.")
+            elif route in EDITORIAL_ARTICLE_ROUTES:
+                self.require(any(is_type(node, "WebPage") for node in nodes) and any(is_type(node, "Article") or is_type(node, "TechArticle") for node in nodes), "schema_article", relative, "Editorial scorecard route needs WebPage and Article/TechArticle schema.")
+                self.require(any(is_type(node, "WebPage") and node.get("inLanguage") == language for node in nodes) and any((is_type(node, "Article") or is_type(node, "TechArticle")) and node.get("inLanguage") == language for node in nodes), "schema_language", relative, "Editorial WebPage and Article language must match its native page language.")
+                self.require(any(is_type(node, "Person") and node.get("@id") == PERSON for node in nodes), "schema_person", relative, "Editorial route must retain its established author identity.")
             elif route in TECH_SPEC_ROUTES:
                 self.require(any(is_type(node, "WebPage") for node in nodes) and any(is_type(node, "TechArticle") for node in nodes), "schema_tech_article", relative, "Technical specification route needs WebPage and TechArticle schema.")
                 self.require(any(is_type(node, "WebPage") and node.get("inLanguage") == language for node in nodes) and any(is_type(node, "TechArticle") and node.get("inLanguage") == language for node in nodes), "schema_language", relative, "Specification WebPage and TechArticle language must match its native page language.")

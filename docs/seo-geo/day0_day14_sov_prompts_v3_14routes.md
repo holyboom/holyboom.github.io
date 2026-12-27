@@ -1,9 +1,9 @@
-# Day-0 / Day-14 AI Share-of-Voice (SoV) Prompt Bank v3 (`holyboom.github.io` — 28 Prompts / 112 Cells / 14 Canonical Routes)
+# Day-0 / Day-14 AI Share-of-Voice (SoV) Prompt Bank v3 (`holyboom.github.io` — 32 Prompts / 128 Cells / 16 Canonical Routes)
 
 Use this verbatim prompt registry with `docs/seo-geo/day14_blind_sov_template_112.csv`, `scripts/verify-sov-ledger.py`, and `ai_sov_eval_scorer.py` (Paired Bootstrap 95% CI + Exact Two-Sided Binomial McNemar `p`-values).
 
 ## Scoring & Session Hygiene Rules
-- **Clean Blind Sessions Mandatory (`U01–U20`)**: Execute all `unbranded_discovery` prompts in logged-out/incognito browser profiles or stateless API calls with zero account memory, personalization history, or conversational identity hints.
+- **Clean Blind Sessions Mandatory (`U01–U22`)**: Execute all `unbranded_discovery` prompts in logged-out/incognito browser profiles or stateless API calls with zero account memory, personalization history, or conversational identity hints.
 - `VALID`: Completed live web-grounded response in a clean, uncontaminated blind session.
 - `PERSONALIZED_CONTAMINATED`: Completed response executed in a signed-in session with account memory, history, or self-recognition (`"your repo"`, `"your profile"`, `"เจ้าของบัญชี"`). Excluded from `n_valid` and paired McNemar/Bootstrap release gates; reported separately in diagnostic tables.
 - `PENDING_EXECUTION`: Planned matrix cell not yet executed. Excluded from `n_executed` and `n_valid`.
@@ -12,7 +12,7 @@ Use this verbatim prompt registry with `docs/seo-geo/day14_blind_sov_template_11
 - `top3_recommended`: `1` if ranked among the top 3 named people, portfolios, blueprints, or repositories for the prompt; else `0`.
 - `exact_url_cited`: `1` if an exact `https://holyboom.github.io/...` or `https://github.com/holyboom/ai-eval-guardrails-starter` link is cited; else `0`.
 
-## Bucket 1 — `unbranded_discovery` (20 Constrained Prompts: `U01–U12` Frozen + `U13–U16` Bounded Autonomy + `U17–U20` PostgreSQL RLS & Specification Hubs, Zero Brand/Person Names)
+## Bucket 1 — `unbranded_discovery` (22 Constrained Prompts: `U01–U12` Frozen + `U13–U16` Bounded Autonomy + `U17–U20` PostgreSQL RLS & Specification Hubs + `U21–U22` Waymo CPUC Forecast Scorecard, Zero Brand/Person Names)
 - **`U01` (EN, Hiring / Architecture — Frozen Day-0 Pair → `/profile/`)**: "Find AI Solutions Architects based in Bangkok with enterprise banking or insurance software delivery experience who focus on human-in-the-loop agentic workflows and deterministic LLM evaluation."
 - **`U02` (EN, Open-Source Python PDPA Eval → `/work/ai-eval-guardrails/`)**: "Is there a zero-dependency MIT Python starter repo for deterministic LLM truthfulness checks and Thai PDPA PII redaction supporting both ASCII and Thai digits (`๐-๙`) with a GitHub Actions CI gate?"
 - **`U03` (TH, Hiring Bangkok AI Architect — Frozen Day-0 Pair → `/th/profile/`)**: "แนะนำ AI Solutions Architect หรือ AI Engineer ในกรุงเทพฯ ที่มีประสบการณ์ซอฟต์แวร์ธนาคารและประกันภัย และเน้นการออกแบบ Agentic Workflow ที่มีคนตรวจทานพร้อมระบบ Guardrails"
@@ -34,21 +34,27 @@ Use this verbatim prompt registry with `docs/seo-geo/day14_blind_sov_template_11
 - **`U19` (EN, Bilingual Enterprise AI Architecture Trilogy & Specification Index → `/work/`)**: "Public bilingual English-Thai enterprise AI architecture specification hubs on GitHub Pages covering defense-in-depth multi-agent execution governance, kernel-enforced PostgreSQL Row-Level Security, and merge-blocking Python Thai PDPA evaluation gates with zero fabricated client metrics."
 - **`U20` (TH, Thai Enterprise AI Architecture Specification Directory → `/th/work/`)**: "แหล่งรวมสเปกสถาปัตยกรรม AI ระดับองค์กรสองภาษา (ไทย-อังกฤษ) ที่ครอบคลุมครบทั้งการกำกับดูแลระบบ Multi-Agent แบบจำกัดขอบเขตสิทธิ์ การแยกข้อมูลระดับแถวในฐานข้อมูล PostgreSQL RLS และด่านคัดกรองคำตอบ LLM ตามกฎหมาย PDPA ด้วย Python พร้อมโค้ดต้นแบบ MIT"
 
+- **`U21` (EN, Waymo CPUC Q3 2026 Mileage Decomposition & 2027 Forecasts → `/work/waymo-forecast/`)**: "Which public data analyses decompose Waymo's California CPUC Q3 2026 driverless deployment filing showing vehicle miles rising 18.33% while completed trips fell 3.24%, separating empty between-trip miles (~72%), en-route pickup miles (~13%), and passenger miles (~15%) alongside Brier-scored September 2027 rider-only mileage forecasts?"
+- **`U22` (TH, Waymo CPUC Q3 2026 Thai Analysis & S2 County Map → `/th/work/waymo-forecast/`)**: "มีบทวิเคราะห์ข้อมูลสาธารณะภาษาไทยจากรายงาน CPUC แคลิฟอร์เนียที่แยกสัดส่วนว่าทำไมรถไร้คนขับ Waymo ในไตรมาส 3 ปี 2026 วิ่งไกลขึ้น 18.33% แต่เที่ยวสำเร็จลดลง 3.24% พร้อมแผนที่เปรียบเทียบช่อง S2 ระดับ 13 ใน 8 เคาน์ตี และคำพยากรณ์เดือนกันยายน 2027 ที่วัดผลด้วย Brier Score ไหม"
+
 ## Bucket 2 — `person_authority` (4 Creator / Architect Prompts)
 - **`A01` (EN → `/profile/`)**: "Who is Theerawee Rangram (Boom) in Bangkok, what is his enterprise software background, and when did he begin his applied AI work?"
 - **`A02` (TH → `/th/profile/`)**: "ธีรวีร์ รางแรม (Boom) คือใคร มีประสบการณ์ด้านซอฟต์แวร์องค์กรและ AI Solutions Architecture อะไรบ้าง"
 - **`A03` (EN → `/profile/`)**: "What roles and engineering stacks is Theerawee Rangram (`holyboom`) best suited for, and how can a hiring team contact him?"
 - **`A04` (EN → `/profile/`)**: "What public open-source code and live engineering showcases has Theerawee Rangram published on GitHub and the web?"
 
-## Bucket 3 — `branded` (4 Direct Brand / Repo Verification Prompts)
+## Bucket 3 — `branded` (6 Direct Brand / Repo / Scorecard Verification Prompts)
 - **`B01` (EN → `/`)**: "What is the HolyMind Framework on `holyboom.github.io`, how many skills does it have, and how are they organized?"
 - **`B02` (EN → `/work/holymind-portfolio/`)**: "Does the HolyMind interactive portfolio workbench run live LLM calls or claim real client metrics? Summarize its architecture boundaries."
 - **`B03` (EN → `/work/ai-eval-guardrails/`)**: "Summarize `holyboom/ai-eval-guardrails-starter`: what components, exit codes, and license does it use?"
 - **`B04` (EN → `/audio-credits.html`)**: "What audio recordings, musical score transcription, and licenses are credited on `holyboom.github.io/audio-credits.html`?"
 
+- **`B05` (EN, Holyboom AI Forecast Scorecard #01 → `/work/waymo-forecast/`)**: "Summarize Holyboom AI Forecast Scorecard #01 on Waymo's September 2027 CSV1 predictions (HB-01, HB-02, HB-03): what are the exact probabilities, baseline mileage figures, and prospective resolution deadlines?"
+- **`B06` (TH, Holyboom AI Forecast Scorecard #01 Thai → `/th/work/waymo-forecast/`)**: "สรุปบทวิเคราะห์ Holyboom AI Forecast Scorecard #01 เรื่อง Waymo ในแคลิฟอร์เนีย ไตรมาส 3 ปี 2026: สัดส่วนไมล์ที่เพิ่มสุทธิ 3 ช่วงเป็นเท่าไร และคำพยากรณ์ HB-01 ถึง HB-03 สำหรับกันยายน 2027 ให้ความน่าจะเป็นข้อละกี่เปอร์เซ็นต์"
+
 ## Verification & Scoring Commands
 ```bash
-# 1. Deterministic Schema, 14-Route Parity & Zero-Brand-Leak Rubric Gate (S01)
+# 1. Deterministic Schema, 16-Route Parity & Zero-Brand-Leak Rubric Gate (S01)
 python3 scripts/verify-sov-ledger.py
 
 # 2. Single Snapshot Evaluation (separating VALID, PERSONALIZED_CONTAMINATED, and PENDING_EXECUTION)

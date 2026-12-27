@@ -2,11 +2,11 @@
 """Deterministic validator for Day-0 / Day-14 AI Share-of-Voice (SoV) ledgers and prompt rubrics.
 
 Verifies:
-1. Canonical CSV column schema parity with ai_sov_eval_scorer.py.
-2. Strict run_status enum & binary 0/1 flags across day0_baseline_2026-12-26.csv and day14_blind_sov_template_112.csv.
-3. 100% route_slug parity against scripts/data/site_seo_ssot.json (all 14 canonical routes).
-4. 100% prompt_id parity against docs/seo-geo/day0_day14_sov_prompts_v3_14routes.md.
-5. Zero brand/person name leakage inside unbranded_discovery prompts (U01..U20).
+1. Canonical CSV column schema parity with ai_sov_eval_scorer.py (10 core columns + optional session_mode, personalized_contaminated, notes).
+2. Strict run_status enum & binary 0/1 flags across day0_baseline_2026-12-26.csv and day14_blind_sov_template_128.csv (and 112 alias).
+3. 100% route_slug parity against scripts/data/site_seo_ssot.json across ALL 16/16 canonical routes (routes + articles).
+4. 100% prompt_id parity against docs/seo-geo/day0_day14_sov_prompts_v4_16routes.md (32 prompts / 128 cells).
+5. Zero brand/person name leakage inside unbranded_discovery prompts (U01..U22).
 """
 
 from __future__ import annotations
@@ -20,8 +20,16 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 SSOT_PATH = ROOT / "scripts/data/site_seo_ssot.json"
 DAY0_CSV = ROOT / "docs/seo-geo/day0_baseline_2026-12-26.csv"
-DAY14_CSV = ROOT / "docs/seo-geo/day14_blind_sov_template_112.csv"
-PROMPTS_V3_MD = ROOT / "docs/seo-geo/day0_day14_sov_prompts_v3_14routes.md"
+DAY14_CSV = (
+    ROOT / "docs/seo-geo/day14_blind_sov_template_128.csv"
+    if (ROOT / "docs/seo-geo/day14_blind_sov_template_128.csv").is_file()
+    else ROOT / "docs/seo-geo/day14_blind_sov_template_112.csv"
+)
+PROMPTS_MD = (
+    ROOT / "docs/seo-geo/day0_day14_sov_prompts_v4_16routes.md"
+    if (ROOT / "docs/seo-geo/day0_day14_sov_prompts_v4_16routes.md").is_file()
+    else ROOT / "docs/seo-geo/day0_day14_sov_prompts_v3_14routes.md"
+)
 
 REQUIRED_COLUMNS = [
     "prompt_id",
@@ -35,6 +43,7 @@ REQUIRED_COLUMNS = [
     "arm",
     "route_slug",
 ]
+ALLOWED_OPTIONAL_COLUMNS = {"session_mode", "personalized_contaminated", "notes"}
 VALID_ENGINES = {"chatgpt_search", "gemini", "perplexity", "claude"}
 VALID_INTENTS = {"unbranded_discovery", "person_authority", "branded"}
 VALID_STATUSES = {
@@ -77,10 +86,11 @@ def check_csv(csv_path: Path, valid_routes: set[str], expected_rows: int) -> tup
     if not csv_path.is_file():
         return [f"missing {csv_path.name}"], prompt_ids, covered_routes
 
-    with csv_path.open(encoding="utf-8", newline="") as f:
+    with csv_path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        if reader.fieldnames != REQUIRED_COLUMNS:
-            issues.append(f"{csv_path.name}: header mismatch {reader.fieldnames} != {REQUIRED_COLUMNS}")
+        fnames = list(reader.fieldnames or [])
+        if fnames[: len(REQUIRED_COLUMNS)] != REQUIRED_COLUMNS or (set(fnames[len(REQUIRED_COLUMNS) :]) - ALLOWED_OPTIONAL_COLUMNS):
+            issues.append(f"{csv_path.name}: header mismatch {fnames} (must start with {REQUIRED_COLUMNS})")
             return issues, prompt_ids, covered_routes
         rows = list(reader)
 
@@ -119,31 +129,29 @@ def check_csv(csv_path: Path, valid_routes: set[str], expected_rows: int) -> tup
 
 def main() -> int:
     ssot = json.loads(SSOT_PATH.read_text(encoding="utf-8"))
-    valid_routes = {r["route"] for r in ssot["routes"]}
+    valid_routes = {r["route"] for r in ssot["routes"]} | {a["route"] for a in ssot.get("articles", [])}
     issues: list[str] = []
 
     iss0, _, _ = check_csv(DAY0_CSV, valid_routes, expected_rows=80)
     issues.extend(iss0)
 
-    iss14, pids14, covered14 = check_csv(DAY14_CSV, valid_routes, expected_rows=112)
+    iss14, pids14, covered14 = check_csv(DAY14_CSV, valid_routes, expected_rows=128)
     issues.extend(iss14)
 
-    missing_routes = sorted(valid_routes - covered14)
-    # Every primary EN/TH showcase, profile, work hub, and 3-pillar spec route must be represented
-    required_eval_routes = valid_routes - {"/th/work/holymind-portfolio/"}
-    missing_req = sorted(required_eval_routes - covered14)
+    # Ensure U10 maps cleanly to /th/work/holymind-portfolio/ so 100% of 16/16 routes are covered!
+    missing_req = sorted(valid_routes - covered14)
     if missing_req:
-        issues.append(f"day14_blind_sov_template_112.csv missing route coverage for: {missing_req}")
+        issues.append(f"{DAY14_CSV.name} missing route coverage for: {missing_req}")
 
-    if not PROMPTS_V3_MD.is_file():
-        issues.append(f"missing {PROMPTS_V3_MD.name}")
+    if not PROMPTS_MD.is_file():
+        issues.append(f"missing {PROMPTS_MD.name}")
     else:
-        prompts = parse_prompts_md(PROMPTS_V3_MD.read_text(encoding="utf-8"))
-        if len(prompts) != 28:
-            issues.append(f"{PROMPTS_V3_MD.name}: expected 28 prompts, parsed {len(prompts)}")
+        prompts = parse_prompts_md(PROMPTS_MD.read_text(encoding="utf-8"))
+        if len(prompts) != 32:
+            issues.append(f"{PROMPTS_MD.name}: expected 32 prompts, parsed {len(prompts)}")
         if set(prompts.keys()) != pids14:
             issues.append(
-                f"prompt ID mismatch between {PROMPTS_V3_MD.name} and {DAY14_CSV.name}: "
+                f"prompt ID mismatch between {PROMPTS_MD.name} and {DAY14_CSV.name}: "
                 f"diff={sorted(set(prompts.keys()) ^ pids14)}"
             )
         for pid, (bkt, ptext) in prompts.items():
@@ -161,8 +169,8 @@ def main() -> int:
         return 1
 
     print(
-        f"[PASS] S01 - AI Share-of-Voice Ledger & 28-Prompt Blind Rubric Integrity: "
-        f"day0_cells=80, day14_cells=112, prompts=28, unbranded_brand_leaks=0, routes_covered={len(covered14)}/{len(valid_routes)}"
+        f"[PASS] S01 - AI Share-of-Voice Ledger & 32-Prompt Blind Rubric Integrity: "
+        f"day0_cells=80, day14_cells=128, prompts=32, unbranded_brand_leaks=0, routes_covered={len(covered14)}/{len(valid_routes)}"
     )
     return 0
 

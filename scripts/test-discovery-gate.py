@@ -39,7 +39,16 @@ def fixture(root):
                 "@graph": [
                     person,
                     {"@type": ["WebPage", "CollectionPage"], "inLanguage": language},
-                    {"@type": "ItemList", "numberOfItems": 4},
+                    {"@type": "ItemList", "numberOfItems": 5},
+                ],
+            }
+        elif route in getattr(GATE, "EDITORIAL_ARTICLE_ROUTES", ()):
+            schema = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    person,
+                    {"@type": "WebPage", "inLanguage": language},
+                    {"@type": ["Article", "TechArticle"], "inLanguage": language, "author": {"@id": GATE.PERSON}},
                 ],
             }
         elif route in GATE.TECH_SPEC_ROUTES:
