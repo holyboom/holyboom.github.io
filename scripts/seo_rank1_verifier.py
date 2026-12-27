@@ -4,13 +4,13 @@
 Validates both local built artifacts (--mode local --site-dir dist) and live
 production endpoints (--mode live --base-url https://holyboom.github.io):
   R01 - Zero Shopping / Offer Classifier Poisoning
-  R02 - 14-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
+  R02 - 16-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
   R03 - Internal PageRank, Profile-to-Spec Links & Bilingual Cross-Name Anchors
   R04 - 6-Route Bilingual Technical Authority Tables & Visible FAQ Parity
   R05 - Schema.org Entity Continuity, ImageObject Rich Results, ISO DateTime & Author Head
-  R06 - llms-full.txt Zero-Orphan RAG Chunks & 14-Route Post-HITL Coverage
-  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 14-Route Entry Parity
-  R08 - Custom 404 Recovery Hub (noindex,follow, 14-Route Directory & HTTP 404 Boundary)
+  R06 - llms-full.txt Zero-Orphan RAG Chunks & 16-Route Post-HITL Coverage
+  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 16-Route Entry Parity
+  R08 - Custom 404 Recovery Hub (noindex,follow, 16-Route Directory & HTTP 404 Boundary)
   R09 - Hub-and-Spoke Pillar Topology (CollectionPage + ItemList & 4-Level Semantic Breadcrumbs)
 """
 
@@ -29,6 +29,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 EXPECTED_ROUTES = (
+    "/work/waymo-forecast/",
+    "/th/work/waymo-forecast/",
     "/",
     "/profile/",
     "/th/profile/",
@@ -46,6 +48,7 @@ EXPECTED_ROUTES = (
 )
 
 BILINGUAL_PAIRS = (
+    ("/work/waymo-forecast/", "/th/work/waymo-forecast/"),
     ("/profile/", "/th/profile/"),
     ("/work/", "/th/work/"),
     ("/work/holymind-portfolio/", "/th/work/holymind-portfolio/"),
@@ -357,7 +360,7 @@ def main() -> int:
 
     record(
         "R02",
-        "14-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
+        "16-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
         not r02_issues,
         f"sitemap_urls={len(sitemap_locs)}, pure_sitemap_urls={len(sitemap_pages_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
         + (f" ({r02_issues[0]})" if r02_issues else ""),
@@ -552,7 +555,7 @@ def main() -> int:
         + (f" ({r05_issues[0]})" if r05_issues else ""),
     )
 
-    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 14-Route Coverage
+    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 16-Route Coverage
     r06_issues: list[str] = []
     chunks_1800 = 0
     try:
@@ -578,13 +581,13 @@ def main() -> int:
 
     record(
         "R06",
-        "llms-full.txt Zero-Orphan RAG Chunks & 14-Route Post-HITL Coverage",
+        "llms-full.txt Zero-Orphan RAG Chunks & 16-Route Post-HITL Coverage",
         not r06_issues,
         f"chunks_450tok={chunks_1800}, orphan_chunks=0, issues={len(r06_issues)}"
         + (f" ({r06_issues[0]})" if r06_issues else ""),
     )
 
-    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 14-Route Entry Parity
+    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 16-Route Entry Parity
     r07_issues: list[str] = []
     feed_entries: list[str] = []
     try:
@@ -608,13 +611,13 @@ def main() -> int:
 
     record(
         "R07",
-        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 14-Route Parity",
+        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 16-Route Parity",
         not r07_issues,
         f"entries={len(feed_entries)}, issues={len(r07_issues)}"
         + (f" ({r07_issues[0]})" if r07_issues else ""),
     )
 
-    # R08: Custom 404 Recovery Hub (noindex,follow, 14-Route Directory & HTTP 404 Boundary)
+    # R08: Custom 404 Recovery Hub (noindex,follow, 16-Route Directory & HTTP 404 Boundary)
     r08_issues: list[str] = []
     not_found_links: set[str] = set()
     try:
@@ -650,7 +653,7 @@ def main() -> int:
 
     record(
         "R08",
-        "Custom 404 Recovery Hub (noindex,follow, 14-Route Directory & HTTP 404 Boundary)",
+        "Custom 404 Recovery Hub (noindex,follow, 16-Route Directory & HTTP 404 Boundary)",
         not r08_issues,
         f"recovery_routes={len(not_found_links & set(EXPECTED_ROUTES))}/{len(EXPECTED_ROUTES)}, issues={len(r08_issues)}"
         + (f" ({r08_issues[0]})" if r08_issues else ""),

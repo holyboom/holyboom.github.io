@@ -3,7 +3,7 @@
   <id>https://holyboom.github.io/feed.xml</id>
   <title>Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architecture &amp; Engineering</title>
   <subtitle>Bilingual technical specifications on bounded multi-agent autonomy, E0–E3 verification harnesses, Thai PDPA PII redaction, and the HolyMind Framework in Bangkok, Thailand.</subtitle>
-  <updated>2026-12-27T14:15:00+07:00</updated>
+  <updated>2026-12-27T21:21:08+07:00</updated>
   <link rel="self" type="application/atom+xml" href="https://holyboom.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://holyboom.github.io/"/>
   <author>
@@ -121,5 +121,21 @@
     <published>2026-11-12T00:00:00+07:00</published>
     <updated>2026-12-27T14:15:00+07:00</updated>
     <summary>Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <id>https://holyboom.github.io/work/waymo-forecast/</id>
+    <title>Where did Waymo’s extra miles go? | Holyboom AI Forecast Scorecard #01</title>
+    <link rel="alternate" type="text/html" href="https://holyboom.github.io/work/waymo-forecast/"/>
+    <published>2026-12-27T21:21:08+07:00</published>
+    <updated>2026-12-27T21:21:08+07:00</updated>
+    <summary>Waymo logged 18.33% more miles and 3.24% fewer completed trips in California in Q3 2026 versus Q2. Holyboom examines the data and makes three forecasts for September 2027. Waymo CSV1. Uncalibrated estimates of 69%, 55% and 57%.</summary>
+  </entry>
+  <entry xml:lang="th">
+    <id>https://holyboom.github.io/th/work/waymo-forecast/</id>
+    <title>Waymo วิ่งไกลขึ้น แต่เที่ยวลดลง | Holyboom AI Forecast Scorecard #01</title>
+    <link rel="alternate" type="text/html" href="https://holyboom.github.io/th/work/waymo-forecast/"/>
+    <published>2026-12-27T21:21:08+07:00</published>
+    <updated>2026-12-27T21:21:08+07:00</updated>
+    <summary>ไตรมาส 3 ปี 2026 เทียบไตรมาสก่อน ไมล์รถ Waymo ในแคลิฟอร์เนียเพิ่ม 18.33% เที่ยวสำเร็จลด 3.24% Holyboom แยกที่มาของระยะทางและพยากรณ์ 3 เหตุการณ์สำหรับกันยายน 2027 ใช้ Waymo CSV1 เปิดผล โอกาส 69%, 55%, 57% ยังไม่ผ่านการสอบเทียบกับผลจริง</summary>
   </entry>
 </feed>

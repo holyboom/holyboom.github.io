@@ -599,7 +599,7 @@ def update_html_routes(ssot: dict) -> None:
         html_text = ensure_llms_alternate_links(html_text, base_url)
         html_text = ensure_entity_head_tags(html_text, base_url)
 
-        if route_entry["schema_kind"] != "bilingual_profile_page":
+        if route_entry["schema_kind"] not in {"bilingual_profile_page", "editorial_article"}:
             graph_payload = build_route_graph(ssot, route_entry)
             compact_json = dump_compact_jsonld(graph_payload)
             assert_self_contained_jsonld(compact_json, route_entry["file"])
@@ -631,7 +631,7 @@ def build_sitemap_xml(ssot: dict) -> str:
         hreflang_group = route_entry.get("hreflang_group")
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
-        lines.append(f"    <lastmod>{lastmod_dt}</lastmod>")
+        lines.append(f"    <lastmod>{xml_escape(route_entry.get('modified_at', lastmod_dt))}</lastmod>")
         if hreflang_group:
             for hlang, hurl in hreflang_group.items():
                 lines.append(
@@ -653,14 +653,14 @@ def build_sitemap_pages_xml(ssot: dict) -> str:
         loc = xml_escape(route_entry["canonical_url"])
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
-        lines.append(f"    <lastmod>{lastmod_dt}</lastmod>")
+        lines.append(f"    <lastmod>{xml_escape(route_entry.get('modified_at', lastmod_dt))}</lastmod>")
         lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
 
 def build_atom_feed_xml(ssot: dict) -> str:
-    """RFC 4287 Atom 1.0 syndication feed across all 10 canonical routes."""
+    """RFC 4287 Atom 1.0 syndication feed across all canonical routes."""
     base = ssot["base_url"]
     updated_dt = xml_escape(ssot["updated"])
     created_dt = xml_escape(ssot.get("created_datetime", "2026-11-12T00:00:00+07:00"))
@@ -670,7 +670,7 @@ def build_atom_feed_xml(ssot: dict) -> str:
         f"  <id>{xml_escape(base + '/feed.xml')}</id>",
         "  <title>Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architecture &amp; Engineering</title>",
         "  <subtitle>Bilingual technical specifications on bounded multi-agent autonomy, E0–E3 verification harnesses, Thai PDPA PII redaction, and the HolyMind Framework in Bangkok, Thailand.</subtitle>",
-        f"  <updated>{updated_dt}</updated>",
+        f"  <updated>{max([updated_dt] + [r.get('modified_at', updated_dt) for r in ssot['routes']])}</updated>",
         f'  <link rel="self" type="application/atom+xml" href="{xml_escape(base + "/feed.xml")}"/>',
         f'  <link rel="alternate" type="text/html" href="{xml_escape(base + "/")}"/>',
         "  <author>",
@@ -690,8 +690,8 @@ def build_atom_feed_xml(ssot: dict) -> str:
                 f"    <id>{loc}</id>",
                 f"    <title>{title}</title>",
                 f'    <link rel="alternate" type="text/html" href="{loc}"/>',
-                f"    <published>{pub_dt if pub_dt else created_dt}</published>",
-                f"    <updated>{updated_dt}</updated>",
+                *([] if "modified_at" in route_entry and not route_entry.get("published") else [f"    <published>{pub_dt if pub_dt else created_dt}</published>"]),
+                f"    <updated>{xml_escape(route_entry.get('modified_at', updated_dt))}</updated>",
                 f"    <summary>{summary}</summary>",
                 "  </entry>",
             ]
@@ -707,12 +707,14 @@ def build_llms_txt(ssot: dict) -> str:
 
 > Theerawee Rangram (Boom / ธีรวีร์ รางแรม, GitHub: `holyboom`) is an AI Engineer and AI Solutions Architect based in Bangkok, Thailand, and the creator of HolyMind Framework — combining 9+ years of enterprise software delivery (banking, insurance, fintech, e-commerce) with applied GenAI architecture, bounded multi-agent autonomy, deterministic verification harnesses (`E0–E3`), and policy-as-code hard gates (applied AI work began at ttb in 2024).
 
-## Canonical Indexable Routes (100% Sitemap Coverage — 14 Routes)
+## Canonical Indexable Routes (100% Sitemap Coverage — 16 Routes)
 - [Interactive HolyMind Portfolio & Workbench]({routes_by_path['/']['canonical_url']}): {routes_by_path['/']['summary_for_llms']}
 - [Professional Profile — English]({routes_by_path['/profile/']['canonical_url']}): {routes_by_path['/profile/']['summary_for_llms']}
 - [โปรไฟล์วิชาชีพภาษาไทย — Thai Professional Profile]({routes_by_path['/th/profile/']['canonical_url']}): {routes_by_path['/th/profile/']['summary_for_llms']}
 - [Enterprise AI Specifications, Case Studies & Open-Source Proof Hub (EN)]({routes_by_path['/work/']['canonical_url']}): {routes_by_path['/work/']['summary_for_llms']}
 - [สารบัญสเปกสถาปัตยกรรม AI ระดับองค์กร กรณีศึกษา และโค้ดต้นแบบ (TH)]({routes_by_path['/th/work/']['canonical_url']}): {routes_by_path['/th/work/']['summary_for_llms']}
+- [Holyboom AI Forecast Scorecard #01 (EN)]({routes_by_path['/work/waymo-forecast/']['canonical_url']}): {routes_by_path['/work/waymo-forecast/']['summary_for_llms']}
+- [Holyboom AI Forecast Scorecard #01 (TH)]({routes_by_path['/th/work/waymo-forecast/']['canonical_url']}): {routes_by_path['/th/work/waymo-forecast/']['summary_for_llms']}
 - [Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & E0–E3 Harnesses (EN)]({routes_by_path['/work/verified-autonomous-agents/']['canonical_url']}): {routes_by_path['/work/verified-autonomous-agents/']['summary_for_llms']}
 - [ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents & ด่านตรวจ E0–E3 (TH)]({routes_by_path['/th/work/verified-autonomous-agents/']['canonical_url']}): {routes_by_path['/th/work/verified-autonomous-agents/']['summary_for_llms']}
 - [Enterprise AI Solutions Architecture: PostgreSQL RLS & FastAPI Scopes (EN)]({routes_by_path['/work/enterprise-ai-rls-architecture/']['canonical_url']}): {routes_by_path['/work/enterprise-ai-rls-architecture/']['summary_for_llms']}
@@ -725,7 +727,7 @@ def build_llms_txt(ssot: dict) -> str:
 
 ## Machine-Readable Endpoints & Deep Grounding Corpus
 - [Full Technical & Entity Grounding Corpus (`llms-full.txt`)]({base}/llms-full.txt): Complete specifications, 34-skill HolyMind taxonomy, E0–E3 bounded autonomy blueprint, PostgreSQL RLS data-boundary blueprint, open-source evaluation gate architecture, bilingual recruiter FAQs, and verification rules.
-- [Atom 1.0 Syndication Feed (`feed.xml`)]({base}/feed.xml): Machine-readable Atom 1.0 feed covering all 14 canonical bilingual engineering specifications, architecture hubs, and profile routes.
+- [Atom 1.0 Syndication Feed (`feed.xml`)]({base}/feed.xml): Machine-readable Atom 1.0 feed covering all 16 canonical engineering specifications, architecture hubs, and profile routes.
 - [Plain-Text Professional Summary (EN)]({base}/profile/summary.txt): Clean plain-text recruiter summary without HTML or JS.
 - [สรุปโปรไฟล์แบบข้อความ (TH)]({base}/th/profile/summary.txt): Plain-text Thai professional summary.
 - [Canonical Person Entity JSON-LD]({base}/profile/person.json): Standalone Schema.org `Person` definition (`{ssot['entity']['@id']}`).
@@ -851,7 +853,7 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 
 ---
 
-## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 14 Routes on `https://holyboom.github.io/`)
+## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 16 Routes on `https://holyboom.github.io/`)
 
 {routes_block}
 
@@ -895,7 +897,7 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 - **Canonical URLs**: Showcase {base}/ | Engineering Hub (EN) {base}/work/ | Engineering Hub (TH) {base}/th/work/ | Case Study (EN) {base}/work/holymind-portfolio/ | Case Study (TH) {base}/th/work/holymind-portfolio/ | Audio Credits {base}/audio-credits.html
 - **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Creator**: Theerawee Rangram (Boom)
 - **Engineering Architecture**:
-  - Zero-SPA static HTML pre-rendering across all 14 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `CollectionPage` + `ItemList` hubs and `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
+  - Zero-SPA static HTML pre-rendering across all 16 public routes on `https://holyboom.github.io/` so non-JS crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`) read complete semantic `<main>`, `<h1>`, metadata, and self-contained Schema.org `@graph` JSON-LD (including `CollectionPage` + `ItemList` hubs and `ImageObject` rich-result thumbnails) on initial HTTP `GET`.
   - Three interactive workbench scenarios (*Operations*, *Knowledge*, *Venture*) created by Theerawee Rangram ({base}/#workbench) pairing explicit fictional input documents with traceable outputs, capability boundaries, and an exportable LinkedIn planning brief.
   - Scroll-coupled Web Audio engine on `https://holyboom.github.io/` ({base}/audio-credits.html, curated by Theerawee Rangram) combining source-authored synthesis with 11 resampled Yamaha C5 keys (*Alexander Holm — Salamander Grand Piano*, CC BY 3.0), a scroll-paced arrangement of *Mozart Sonata in C major K.545* (*Mutopia-2013/09/01-998*, CC BY-SA 3.0), and CC0 field firework recordings (*Freesound*), remaining 100% silent (`AudioContext` uncreated) until explicit user opt-in.
   - Merge-blocking CI pipeline validating syntax, 32 unit tests on `check-discovery.py`, `seo_geo_bundle_auditor.py` (`G01-G06`), `seo_rank1_verifier.py` (`R01-R09`), `verify-sov-ledger.py`, 20+ headless Playwright suites against `dist/`, and post-deploy live HTTPS verification + automatic IndexNow submission on `https://holyboom.github.io/`.
@@ -970,6 +972,8 @@ def main() -> int:
     ssot = json.loads(SSOT_PATH.read_text(encoding="utf-8"))
     skills = json.loads(SKILLS_PATH.read_text(encoding="utf-8"))
 
+    # Editorial pages share discovery with the portfolio without altering its historical measurement cohort.
+    ssot["routes"].extend(ssot.get("articles", []))
     update_html_routes(ssot)
     sync_profile_schema_file(ssot)
 
