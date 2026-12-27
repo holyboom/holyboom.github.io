@@ -10,17 +10,24 @@ DEVTO='https://dev.to/holyboom_81'
 PUBLIC_WORK=BASE+'/work/holymind-portfolio/'
 PUBLIC_WORK_TH=BASE+'/th/work/holymind-portfolio/'
 CREATED='2026-11-12T00:00:00+07:00'
-UPDATED='2026-12-26T21:00:00+07:00'
+UPDATED='2026-12-27T11:55:00+07:00'
 E=html.escape
+person_image={
+ '@type':'ImageObject','@id':BASE+'/#person-image',
+ 'url':BASE+'/assets/readme/cover-desktop-dark.png',
+ 'contentUrl':BASE+'/assets/readme/cover-desktop-dark.png',
+ 'width':1400,'height':700,
+ 'caption':'Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework'
+}
 person={
  '@type':'Person','@id':BASE+'/#theerawee-rangram','name':'Theerawee Rangram',
  'alternateName':['Boom','Boom Theerawee','holyboom','ธีรวีร์ รางแรม'],
  'jobTitle':'AI Engineer and AI Solutions Architect',
  'description':'Bangkok-based AI Engineer and AI Solutions Architect, creator of HolyMind Framework, with 9+ years of software delivery across banking, insurance, fintech and e-commerce.',
- 'url':BASE+'/profile/','sameAs':[LI,GITHUB,DEVTO],
+ 'url':BASE+'/profile/','image':person_image,'sameAs':[LI,GITHUB,DEVTO],
  'workLocation':{'@type':'Place','name':'Bangkok, Thailand'},
  'hasOccupation':{'@type':'Occupation','name':'AI Engineer and AI Solutions Architect','occupationLocation':{'@type':'City','name':'Bangkok, Thailand'}},
- 'knowsAbout':['AI Engineering','AI Solutions Architecture','Generative AI','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','AI Governance','Human-in-the-loop Systems','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security','HolyMind Framework']
+ 'knowsAbout':['AI Engineering','AI Solutions Architecture','Generative AI','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','AI Governance','Deterministic Verification Harnesses','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security','HolyMind Framework']
 }
 data={
 'en':{
@@ -28,18 +35,18 @@ data={
  'description':'Theerawee (Boom) Rangram, AI Engineer and AI Solutions Architect in Bangkok. 9+ years in enterprise software, GenAI integration, agentic workflows and governance.',
  'name':'Theerawee Rangram','nickname':'Boom · ธีรวีร์ รางแรม','role':'AI Engineer & AI Solutions Architect',
  'place':'Bangkok, Thailand','lead':'Turn business ambition into AI systems people can use and trust.',
- 'intro':'I connect business requirements, software architecture and hands-on implementation. I began developing my AI capabilities in 2024 while still at ttb. My focus is practical GenAI integration, agentic workflows and automation with explicit permissions, human review and inspectable evidence.',
+ 'intro':'I connect business requirements, software architecture and hands-on implementation. I began developing my AI capabilities in 2024 while still at ttb. My focus is practical GenAI integration, autonomous agentic workflows and automation with explicit permissions, deterministic verification harnesses and inspectable evidence.',
  'experience':'9+ years of software delivery across banking, insurance, fintech and e-commerce. Creator of HolyMind Framework.',
  'profileLabel':'Professional profile','showcase':'Explore the interactive showcase','contact':'Connect with Boom on LinkedIn','plain':'Read the plain-text profile',
  'fitHeading':'Where I can contribute',
  'fits':[
  ('AI Solutions Architect','Translate business requirements into system boundaries, integrations, access controls and a delivery plan.'),
- ('AI Engineer and GenAI Engineer','Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.'),
+ ('AI Engineer and GenAI Engineer','Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.'),
  ('Forward Deployed Engineer','Bring customer-facing requirements, hands-on software delivery and international stakeholder coordination into one implementation conversation.'),
  ('AI Transformation Consultant','Identify a useful first use case, define the workflow and governance, and agree how its results will be evaluated.')],
  'fitNote':'These are relevant roles to discuss, not a list of job titles I have held. Scope, availability and commercial terms are agreed in conversation.',
  'strengthsHeading':'The combination I bring',
- 'strengths':'Enterprise software experience plus applied AI architecture: GenAI integration, agent orchestration, LLM evaluation, guardrails, API integration and human-in-the-loop decisions. My application work includes TypeScript, React, Angular, FastAPI and PostgreSQL row-level security.',
+ 'strengths':'Enterprise software experience plus applied AI architecture: GenAI integration, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, API integration and policy-as-code hard gates. My application work includes TypeScript, React, Angular, FastAPI and PostgreSQL row-level security.',
  'backgroundHeading':'Selected experience',
  'backgroundIntro':'Career highlights from my professional background. Detailed CV and project context are available in a recruiter conversation.',
  'jobs':[
@@ -70,18 +77,18 @@ data={
  'description':'จากเด็กที่อยากเป็นสถาปนิก สู่ Frontend และการสร้าง AI experiences เรื่องราวของ ธีรวีร์ รางแรม (บูม) AI Engineer และ AI Solutions Architect ผู้สร้าง HolyMind',
  'name':'ธีรวีร์ รางแรม','nickname':'Theerawee Rangram · Boom','role':'AI Engineer & AI Solutions Architect',
  'place':'กรุงเทพฯ ประเทศไทย','lead':'เปลี่ยนความตั้งใจทางธุรกิจ ให้เป็นระบบ AI ที่คนใช้งานและตรวจสอบได้',
- 'intro':'ผมเชื่อมโจทย์ธุรกิจ สถาปัตยกรรมซอฟต์แวร์ และการลงมือพัฒนาเข้าด้วยกัน ผมเริ่มพัฒนาความสามารถด้าน AI ในปี 2567 ขณะยังทำงานอยู่ ttb ปัจจุบันเน้นการนำ GenAI มาใช้จริง ระบบ Agentic AI และ Automation ที่กำหนดสิทธิ์ชัดเจน มีคนตรวจทาน และย้อนดูหลักฐานได้',
+ 'intro':'ผมเชื่อมโจทย์ธุรกิจ สถาปัตยกรรมซอฟต์แวร์ และการลงมือพัฒนาเข้าด้วยกัน ผมเริ่มพัฒนาความสามารถด้าน AI ในปี 2567 ขณะยังทำงานอยู่ ttb ปัจจุบันเน้นการนำ GenAI มาใช้จริง ระบบ Autonomous Agentic AI และ Automation ที่กำหนดสิทธิ์ชัดเจน มีชุดตรวจสอบผลเชิงกำหนด และย้อนดูหลักฐานได้',
  'experience':'ประสบการณ์พัฒนาซอฟต์แวร์กว่า 9 ปี ในงานธนาคาร ประกันภัย ฟินเทค และอีคอมเมิร์ซ เป็นผู้สร้าง HolyMind Framework',
  'profileLabel':'โปรไฟล์สำหรับผู้ว่าจ้าง','showcase':'ชมเว็บไซต์แบบโต้ตอบ','contact':'คุยกับ Boom ผ่าน LinkedIn','plain':'อ่านโปรไฟล์แบบข้อความ',
  'fitHeading':'งานที่นำประสบการณ์นี้ไปใช้ได้',
  'fits':[
  ('AI Solutions Architect','แปลงความต้องการทางธุรกิจเป็นขอบเขตระบบ การเชื่อมต่อ การควบคุมสิทธิ์ และแผนส่งมอบที่ลงมือทำได้'),
- ('AI Engineer และ GenAI Engineer','พัฒนาเครื่องมือที่ให้ AI ช่วยงาน เชื่อมกับแอปพลิเคชันเดิม และวางขั้นตอนประเมินผลกับการตรวจทานโดยคน'),
+ ('AI Engineer และ GenAI Engineer','พัฒนาระบบ Agentic AI อัตโนมัติที่เชื่อมโมเดล เครื่องมือ และแอปพลิเคชันเดิม พร้อมชุดประเมินผลเชิงกำหนดและขอบเขตสิทธิ์ระดับโค้ด'),
  ('Forward Deployed Engineer','คุยโจทย์กับลูกค้า ลงมือพัฒนา และประสานงานกับทีมต่างประเทศ ตั้งแต่ทำความเข้าใจปัญหาจนส่งมอบงาน'),
  ('AI Transformation Consultant','เลือกกรณีใช้งานแรกที่มีประโยชน์ ออกแบบกระบวนการและการกำกับดูแล พร้อมตกลงว่าจะประเมินผลอย่างไร')],
  'fitNote':'รายการนี้เป็นบทบาทที่เหมาะนำมาพูดคุย ไม่ใช่รายชื่อตำแหน่งทั้งหมดที่เคยดำรง ขอบเขตงาน ความพร้อมเริ่มงาน และเงื่อนไขต้องตกลงกันอีกครั้ง',
  'strengthsHeading':'จุดเชื่อมระหว่างธุรกิจ ซอฟต์แวร์ และ AI',
- 'strengths':'นำประสบการณ์ซอฟต์แวร์องค์กรมาใช้กับ GenAI integration, agent orchestration, LLM evaluation, guardrails, API integration และการตัดสินใจที่มีคนกำกับ งานแอปพลิเคชันครอบคลุม TypeScript, React, Angular, FastAPI และ PostgreSQL row-level security',
+ 'strengths':'นำประสบการณ์ซอฟต์แวร์องค์กรมาใช้กับ GenAI integration, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, API integration และการจำกัดขอบเขตสิทธิ์ระดับโค้ด (Policy-as-Code Hard Gates) งานแอปพลิเคชันครอบคลุม TypeScript, React, Angular, FastAPI และ PostgreSQL row-level security',
  'backgroundHeading':'ประสบการณ์ที่เกี่ยวข้อง',
  'backgroundIntro':'สรุปจากประวัติการทำงานของผม สามารถพูดคุยรายละเอียด CV และบริบทโครงการที่เหมาะสมกับผู้สรรหาได้',
  'jobs':[
@@ -109,7 +116,7 @@ data={
 }}
 for lang,d in data.items():
  url=BASE+'/'+d['path']+'/'
- schema={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile','url':url,'name':d['title'],'inLanguage':lang,'dateCreated':CREATED,'dateModified':UPDATED,'isPartOf':{'@type':'WebSite','@id':BASE+'/#website','name':'Theerawee Rangram (Boom) — HolyMind Portfolio','url':BASE+'/'},'breadcrumb':{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Holyboom','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'โปรไฟล์วิชาชีพ' if lang=='th' else 'Professional Profile','item':url}]},'mainEntity':person,'about':[{'@type':'CreativeWork','@id':PUBLIC_WORK+'#project','name':'HolyMind interactive portfolio','url':BASE+'/','creator':{'@id':BASE+'/#theerawee-rangram'}},{'@type':'SoftwareSourceCode','@id':'https://github.com/holyboom/ai-eval-guardrails-starter#software','name':'ai-eval-guardrails-starter','version':'0.1.0','codeRepository':'https://github.com/holyboom/ai-eval-guardrails-starter','url':BASE+'/work/ai-eval-guardrails/','downloadUrl':'https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0','license':'https://opensource.org/licenses/MIT','programmingLanguage':'Python','author':{'@id':BASE+'/#theerawee-rangram'}}],'hasPart':{'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in d['questions']]}}
+ schema={'@context':'https://schema.org','@type':'ProfilePage','@id':url+'#profile','url':url,'name':d['title'],'inLanguage':lang,'dateCreated':CREATED,'dateModified':UPDATED,'primaryImageOfPage':person_image,'isPartOf':{'@type':'WebSite','@id':BASE+'/#website','name':'Theerawee Rangram (Boom) — HolyMind Portfolio','url':BASE+'/'},'breadcrumb':{'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Holyboom','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'โปรไฟล์วิชาชีพ' if lang=='th' else 'Professional Profile','item':url}]},'mainEntity':person,'about':[{'@type':'CreativeWork','@id':PUBLIC_WORK+'#project','name':'HolyMind interactive portfolio','url':BASE+'/','creator':{'@id':BASE+'/#theerawee-rangram'}},{'@type':'SoftwareSourceCode','@id':'https://github.com/holyboom/ai-eval-guardrails-starter#software','name':'ai-eval-guardrails-starter','version':'0.1.0','codeRepository':'https://github.com/holyboom/ai-eval-guardrails-starter','url':BASE+'/work/ai-eval-guardrails/','downloadUrl':'https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0','license':'https://opensource.org/licenses/MIT','programmingLanguage':'Python','author':{'@id':BASE+'/#theerawee-rangram'}},{'@type':'TechArticle','@id':BASE+'/work/verified-autonomous-agents/#article','headline':'Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & Deterministic Verification Harnesses','url':BASE+'/work/verified-autonomous-agents/','author':{'@id':BASE+'/#theerawee-rangram'}}],'hasPart':{'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in d['questions']]}}
  fits=''.join('<div class="fit-row"><h3>'+E(k)+'</h3><p>'+E(v)+'</p></div>' for k,v in d['fits'])
  jobs=''.join('<div class="career-row"><h3>'+E(k)+'</h3><p>'+E(v)+'</p></div>' for k,v in d['jobs'])
  links=''.join('<li><a href="'+E(u,quote=True)+'">'+E(t)+' <span aria-hidden="true">↗</span></a></li>' for t,u in d['proofs'])
@@ -120,7 +127,7 @@ for lang,d in data.items():
 <title>{E(d['title'])}</title><meta name="description" content="{E(d['description'],quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#100b1b"><meta name="author" content="Theerawee Rangram (Boom · ธีรวีร์ รางแรม)">
 <link rel="canonical" href="{url}"><link rel="author" href="{BASE}/profile/"><link rel="alternate" hreflang="en" href="{BASE}/profile/"><link rel="alternate" hreflang="th" href="{BASE}/th/profile/"><link rel="alternate" hreflang="x-default" href="{BASE}/profile/">
 <meta property="og:type" content="profile"><meta property="profile:first_name" content="Theerawee"><meta property="profile:last_name" content="Rangram"><meta property="profile:username" content="holyboom"><meta property="og:site_name" content="Theerawee Rangram (Boom) — HolyMind Portfolio"><meta property="og:locale" content="{'th_TH' if lang=='th' else 'en_US'}"><meta property="og:locale:alternate" content="{'en_US' if lang=='th' else 'th_TH'}"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(d['title'],quote=True)}"><meta property="og:description" content="{E(d['description'],quote=True)}"><meta property="og:image" content="{BASE}/assets/readme/cover-desktop-dark.png"><meta property="og:image:width" content="1400"><meta property="og:image:height" content="700"><meta property="og:image:alt" content="Theerawee Rangram (Boom) — HolyMind AI Engineering Portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(d['title'],quote=True)}"><meta name="twitter:description" content="{E(d['description'],quote=True)}"><meta name="twitter:image" content="{BASE}/assets/readme/cover-desktop-dark.png"><meta name="twitter:image:alt" content="Theerawee Rangram (Boom) — HolyMind AI Engineering Portfolio">
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/profile/profile.css"><link rel="alternate" type="text/plain" href="/profile/summary.txt" title="Professional profile in plain text"><link rel="alternate" type="text/plain" href="/th/profile/summary.txt" title="โปรไฟล์แบบข้อความภาษาไทย"><link rel="alternate" type="text/plain" href="{BASE}/llms.txt" title="LLMs Summary"><link rel="alternate" type="text/plain" href="{BASE}/llms-full.txt" title="LLMs Full Corpus">
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/profile/profile.css"><link rel="alternate" type="application/atom+xml" href="{BASE}/feed.xml" title="Theerawee Rangram (Boom) — Engineering &amp; Architecture Feed"><link rel="alternate" type="text/plain" href="/profile/summary.txt" title="Professional profile in plain text"><link rel="alternate" type="text/plain" href="/th/profile/summary.txt" title="โปรไฟล์แบบข้อความภาษาไทย"><link rel="alternate" type="text/plain" href="{BASE}/llms.txt" title="LLMs Summary"><link rel="alternate" type="text/plain" href="{BASE}/llms-full.txt" title="LLMs Full Corpus">
 <script type="application/ld+json">{schema_json}</script>
 </head><body><a class="skip" href="#profile">{'ข้ามไปที่โปรไฟล์' if lang=='th' else 'Skip to profile'}</a>
 <header><a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a><nav aria-label="{'เปลี่ยนภาษา' if lang=='th' else 'Language'}"><span aria-current="page">{'ไทย' if lang=='th' else 'English'}</span><a href="{d['other']}" lang="{'en' if lang=='th' else 'th'}">{d['languageLabel']}</a></nav></header>
@@ -138,7 +145,7 @@ for lang,d in data.items():
 en=data['en'];summary='THEERAWEE RANGRAM (BOOM)\nAI Engineer & AI Solutions Architect | Bangkok, Thailand\nธีรวีร์ รางแรม\n\n'+en['intro']+'\n'+en['experience']+'\n\nROLE FIT\n'+'\n'.join(k+': '+v for k,v in en['fits'])+'\n'+en['fitNote']+'\n\nCORE CAPABILITIES\n'+en['strengths']+'\n\nSELECTED EXPERIENCE\n'+'\n\n'.join(k+'\n'+v for k,v in en['jobs'])+'\n\nPUBLIC WORK\n'+en['workCopy']+'\n'+en['workNote']+'\nProject explanation: '+PUBLIC_WORK+'\nคำอธิบายโครงการภาษาไทย: '+PUBLIC_WORK_TH+'\nInteractive showcase: '+BASE+'/\n\nCONTACT\nLinkedIn: '+LI+'\nEnglish profile: '+BASE+'/profile/\nโปรไฟล์ภาษาไทย: '+BASE+'/th/profile/\n\n'+en['footer']+'\n'
 (ROOT/'profile/summary.txt').write_text(summary)
 # Main-site schema deliberately remains limited to the visibly stated homepage scope.
-root_schema={'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/','inLanguage':['en','th'],'dateCreated':CREATED,'dateModified':UPDATED,'mainEntity':{**person,'description':'Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. Business strategy, agentic workflows, evaluation and automation.','knowsAbout':['AI Engineering','AI Solutions Architecture','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','Guardrails','HolyMind Framework','Generative AI','AI Governance','Agent Orchestration','Human-in-the-loop Systems','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security']}}
+root_schema={'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/','inLanguage':['en','th'],'dateCreated':CREATED,'dateModified':UPDATED,'primaryImageOfPage':person_image,'mainEntity':{**person,'description':'Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. Business strategy, autonomous agentic workflows, deterministic evaluation harnesses and automation.','knowsAbout':['AI Engineering','AI Solutions Architecture','Agentic AI','AI Transformation','Workflow Automation','LLM Evaluation','Guardrails','HolyMind Framework','Generative AI','AI Governance','Agent Orchestration','Deterministic Verification Harnesses','Policy-as-Code Hard Gates','API Integration','React','Angular','TypeScript','FastAPI','PostgreSQL Row-Level Security']}}
 (ROOT/'profile-schema.json').write_text(json.dumps(root_schema,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'profile/person.json').write_text(json.dumps({'@context':'https://schema.org',**person},ensure_ascii=False,indent=2)+'\n')
 print('Built English and Thai profiles with native text, role fit, evidence links and consistent entity identity.')

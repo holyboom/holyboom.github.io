@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Deterministic Google Rank-1 Readiness Verifier (R01-R06) for holyboom.github.io.
+"""Deterministic Google Rank-1 Readiness Verifier (R01-R07) for holyboom.github.io.
 
 Validates both local built artifacts (--mode local --site-dir dist) and live
 production endpoints (--mode live --base-url https://holyboom.github.io):
   R01 - Zero Shopping / Offer Classifier Poisoning
-  R02 - 8-Route Canonical & Reciprocal Hreflang Symmetry (HTML + Sitemap)
+  R02 - 10-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
   R03 - Internal PageRank & Bilingual Entity Anchor Concentration (<=2 clicks)
-  R04 - Bilingual Technical Authority Tables & Visible FAQ Parity
-  R05 - Schema.org Entity Continuity (#theerawee-rangram, <10k chars, 0 dangling)
-  R06 - llms-full.txt Zero-Orphan RAG Chunk & 100% 8-Route Coverage
+  R04 - 4-Route Bilingual Technical Authority Tables & Visible FAQ Parity
+  R05 - Schema.org Entity Continuity, ImageObject Rich Results, ISO DateTime & Author Head
+  R06 - llms-full.txt Zero-Orphan RAG Chunks & 10-Route Coverage
+  R07 - Atom 1.0 Syndication Feed (/feed.xml) Validity & 10-Route Entry Parity
 """
 
 from __future__ import annotations
@@ -32,6 +33,8 @@ EXPECTED_ROUTES = (
     "/th/work/holymind-portfolio/",
     "/work/ai-eval-guardrails/",
     "/th/work/ai-eval-guardrails/",
+    "/work/verified-autonomous-agents/",
+    "/th/work/verified-autonomous-agents/",
     "/audio-credits.html",
 )
 
@@ -39,6 +42,14 @@ BILINGUAL_PAIRS = (
     ("/profile/", "/th/profile/"),
     ("/work/holymind-portfolio/", "/th/work/holymind-portfolio/"),
     ("/work/ai-eval-guardrails/", "/th/work/ai-eval-guardrails/"),
+    ("/work/verified-autonomous-agents/", "/th/work/verified-autonomous-agents/"),
+)
+
+TECH_SPEC_ROUTES = (
+    "/work/ai-eval-guardrails/",
+    "/th/work/ai-eval-guardrails/",
+    "/work/verified-autonomous-agents/",
+    "/th/work/verified-autonomous-agents/",
 )
 
 PERSON_ID = "https://holyboom.github.io/#theerawee-rangram"
@@ -149,8 +160,7 @@ def normalize_internal_route(href: str, current_url: str, base_url: str) -> str 
     base_parsed = urllib.parse.urlsplit(base_url)
     if (parsed.scheme, parsed.netloc) != (base_parsed.scheme, base_parsed.netloc):
         return None
-    path = parsed.path or "/"
-    return path
+    return parsed.path or "/"
 
 
 def read_resource(path_or_route: str, mode: str, site_dir: Path, base_url: str) -> str:
@@ -167,7 +177,7 @@ def read_resource(path_or_route: str, mode: str, site_dir: Path, base_url: str) 
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "HolyMind-Rank1-Verifier/1.0",
+            "User-Agent": "HolyMind-Rank1-Verifier/1.2",
             "Cache-Control": "no-cache",
         },
     )
@@ -176,7 +186,7 @@ def read_resource(path_or_route: str, mode: str, site_dir: Path, base_url: str) 
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify Google Rank-1 technical & entity readiness (R01-R06).")
+    ap = argparse.ArgumentParser(description="Verify Google Rank-1 technical & entity readiness (R01-R07).")
     ap.add_argument("--mode", choices=("local", "live"), required=True)
     ap.add_argument("--site-dir", default="dist")
     ap.add_argument("--base-url", default="https://holyboom.github.io")
@@ -227,7 +237,7 @@ def main() -> int:
         f"routes={len(docs)}, issues={len(r01_issues)}" + (f" ({r01_issues[0]})" if r01_issues else ""),
     )
 
-    # R02: 8-Route Canonical, Pure Sitemap 0.9 (/sitemap-pages.xml), & Reciprocal Hreflang Symmetry
+    # R02: 10-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry
     r02_issues: list[str] = list(fetch_errors)
     sitemap_locs: list[str] = []
     sitemap_pages_locs: list[str] = []
@@ -243,7 +253,7 @@ def main() -> int:
                 loc = loc_el.text.strip()
                 sitemap_locs.append(loc)
                 if lastmod_el is None or not lastmod_el.text or not ISO_DATETIME_RE.match(lastmod_el.text.strip()):
-                    r02_issues.append(f"sitemap.xml invalid ISO DateTime lastmod for {loc}: {lastmod_el.text if lastmod_el is not None else None}")
+                    r02_issues.append(f"sitemap.xml invalid ISO DateTime lastmod for {loc}")
                 hl_map: dict[str, str] = {}
                 for xel in url_el.findall("xhtml:link", ns):
                     if xel.attrib.get("rel") == "alternate" and xel.attrib.get("hreflang"):
@@ -265,7 +275,7 @@ def main() -> int:
                 loc = loc_el.text.strip()
                 sitemap_pages_locs.append(loc)
                 if lastmod_el is None or not lastmod_el.text or not ISO_DATETIME_RE.match(lastmod_el.text.strip()):
-                    r02_issues.append(f"sitemap-pages.xml invalid ISO DateTime lastmod for {loc}: {lastmod_el.text if lastmod_el is not None else None}")
+                    r02_issues.append(f"sitemap-pages.xml invalid ISO DateTime lastmod for {loc}")
     except Exception as exc:
         r02_issues.append(f"sitemap-pages.xml: {exc}")
 
@@ -306,7 +316,7 @@ def main() -> int:
 
     record(
         "R02",
-        "8-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
+        "10-Route Dual Sitemap (0.9 + xhtml) & Reciprocal Hreflang Symmetry",
         not r02_issues,
         f"sitemap_urls={len(sitemap_locs)}, pure_sitemap_urls={len(sitemap_pages_locs)}, bilingual_pairs={len(BILINGUAL_PAIRS)}, issues={len(r02_issues)}"
         + (f" ({r02_issues[0]})" if r02_issues else ""),
@@ -330,7 +340,6 @@ def main() -> int:
                     inbound_count[norm] += 1
                     seen_targets_on_page.add(norm)
 
-    # BFS click depth from /
     depth: dict[str, int] = {"/": 0}
     q = deque(["/"])
     while q:
@@ -350,10 +359,9 @@ def main() -> int:
         r03_issues.append("/: missing descriptive anchor to /profile/")
     if not any("ธีรวีร์" in t for t in home_anchors_by_route.get("/th/profile/", [])):
         r03_issues.append("/: missing Thai name anchor 'ธีรวีร์' to /th/profile/")
-    if not home_anchors_by_route.get("/work/ai-eval-guardrails/"):
-        r03_issues.append("/: missing direct homepage link to /work/ai-eval-guardrails/")
-    if not home_anchors_by_route.get("/th/work/ai-eval-guardrails/"):
-        r03_issues.append("/: missing direct homepage link to /th/work/ai-eval-guardrails/")
+    for spec_r in TECH_SPEC_ROUTES:
+        if not home_anchors_by_route.get(spec_r):
+            r03_issues.append(f"/: missing direct homepage link to {spec_r}")
 
     record(
         "R03",
@@ -363,9 +371,9 @@ def main() -> int:
         + (f" ({r03_issues[0]})" if r03_issues else ""),
     )
 
-    # R04: Bilingual Technical Authority Tables & Visible FAQ Parity
+    # R04: 4-Route Bilingual Technical Authority Tables & Visible FAQ Parity
     r04_issues: list[str] = []
-    for r in ("/work/ai-eval-guardrails/", "/th/work/ai-eval-guardrails/"):
+    for r in TECH_SPEC_ROUTES:
         doc = docs.get(r)
         if not doc:
             r04_issues.append(f"{r}: route not loaded")
@@ -384,29 +392,37 @@ def main() -> int:
             for n in walk_jsonld_nodes(parsed)
             for t in (n["@type"] if isinstance(n["@type"], list) else [n["@type"]])
         }
-        for req_t in ("Person", "WebSite", "WebPage", "TechArticle", "SoftwareSourceCode", "BreadcrumbList", "FAQPage"):
+        for req_t in ("Person", "WebSite", "WebPage", "TechArticle", "SoftwareSourceCode", "BreadcrumbList", "FAQPage", "ImageObject"):
             if req_t not in types:
                 r04_issues.append(f"{r}: missing {req_t} in @graph")
 
     record(
         "R04",
-        "Bilingual Technical Authority Tables & Visible FAQ Parity",
+        "4-Route Bilingual Technical Authority Tables & Visible FAQ Parity",
         not r04_issues,
-        f"spec_routes=2, tables_per_route=3, issues={len(r04_issues)}"
+        f"spec_routes={len(TECH_SPEC_ROUTES)}, tables_per_route=3, issues={len(r04_issues)}"
         + (f" ({r04_issues[0]})" if r04_issues else ""),
     )
 
-    # R05: Schema.org Entity Continuity (#theerawee-rangram, ISO DateTime, 3-node sameAs, Author Head)
+    # R05: Schema.org Entity Continuity, ImageObject Rich Results, ISO DateTime, 3-node sameAs & Head Links
     r05_issues: list[str] = []
     max_len = 0
     expected_author_href = f"{base_url}/profile/"
+    expected_feed_href = f"{base_url}/feed.xml"
     for route, doc in docs.items():
         author_metas = [m.get("content", "") for m in doc.metas if m.get("name", "").lower() == "author"]
         if len(author_metas) != 1 or "Theerawee Rangram" not in author_metas[0]:
-            r05_issues.append(f"{route}: missing or invalid <meta name='author'> ({author_metas})")
+            r05_issues.append(f"{route}: missing or invalid <meta name='author'>")
         author_links = [l.get("href", "") for l in doc.links if "author" in l.get("rel", "").lower().split()]
         if author_links != [expected_author_href]:
             r05_issues.append(f"{route}: expected <link rel='author' href='{expected_author_href}'>, got {author_links}")
+        atom_links = [
+            l.get("href", "")
+            for l in doc.links
+            if "alternate" in l.get("rel", "").lower().split() and l.get("type", "").lower() == "application/atom+xml"
+        ]
+        if atom_links != [expected_feed_href]:
+            r05_issues.append(f"{route}: missing <link rel='alternate' type='application/atom+xml' href='{expected_feed_href}'>")
 
         og_types = [m.get("content", "") for m in doc.metas if m.get("property", "").lower() == "og:type"]
         if "profile" in og_types:
@@ -434,21 +450,31 @@ def main() -> int:
             r05_issues.append(f"{route}: dangling @id {dangling}")
 
         date_fields_checked = 0
+        has_image_obj = False
+        has_primary_image = False
         for node in walk_jsonld_nodes(parsed):
+            if node.get("@type") == "ImageObject" and node.get("url") and node.get("width") and node.get("height"):
+                has_image_obj = True
+            if node.get("@type") in ("ProfilePage", "WebPage") and "primaryImageOfPage" in node:
+                has_primary_image = True
             for df in ("dateModified", "dateCreated", "datePublished"):
                 if df in node:
                     date_fields_checked += 1
                     val = str(node[df])
                     if not ISO_DATETIME_RE.match(val):
-                        r05_issues.append(f"{route}: {node.get('@type')} {df}={val!r} is not ISO 8601 DateTime with timezone")
+                        r05_issues.append(f"{route}: {node.get('@type')} {df}={val!r} is not ISO 8601 DateTime")
         if date_fields_checked == 0:
             r05_issues.append(f"{route}: missing dateModified in JSON-LD")
+        if not has_image_obj or not has_primary_image:
+            r05_issues.append(f"{route}: missing ImageObject or primaryImageOfPage")
 
         people = [n for n in walk_jsonld_nodes(parsed) if n.get("@type") == "Person"]
         if not people or any(p.get("@id") != PERSON_ID for p in people):
             r05_issues.append(f"{route}: missing or mismatched Person @id")
         else:
             p0 = people[0]
+            if not p0.get("image"):
+                r05_issues.append(f"{route}: Person missing image property")
             same_as = p0.get("sameAs", [])
             for req_sa in REQUIRED_SAME_AS:
                 if req_sa not in same_as:
@@ -458,13 +484,13 @@ def main() -> int:
 
     record(
         "R05",
-        "Schema.org Entity Continuity, ISO DateTime, 3-Node sameAs & Author Head",
+        "Schema.org Entity, ImageObject Rich Results, ISO DateTime & Author/Feed Head",
         not r05_issues,
         f"routes={len(docs)}, max_jsonld_chars={max_len}, sameAs={len(REQUIRED_SAME_AS)}, issues={len(r05_issues)}"
         + (f" ({r05_issues[0]})" if r05_issues else ""),
     )
 
-    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 8-Route Coverage
+    # R06: llms-full.txt Zero-Orphan RAG Chunk & 100% 10-Route Coverage
     r06_issues: list[str] = []
     chunks_1800 = 0
     try:
@@ -476,6 +502,8 @@ def main() -> int:
                 r06_issues.append(f"llms.txt missing {u}")
             if u not in llms_full:
                 r06_issues.append(f"llms-full.txt missing {u}")
+        if "Human-in-the-loop Systems" in llms_full or "human-in-the-loop review" in llms_txt:
+            r06_issues.append("legacy HITL capability label found in llms.txt / llms-full.txt")
         for size in (1500, 1800):
             chunks = [llms_full[i : i + size] for i in range(0, len(llms_full), size)]
             if size == 1800:
@@ -488,17 +516,47 @@ def main() -> int:
 
     record(
         "R06",
-        "llms-full.txt Zero-Orphan RAG Chunks & 8-Route Coverage",
+        "llms-full.txt Zero-Orphan RAG Chunks & 10-Route Post-HITL Coverage",
         not r06_issues,
         f"chunks_450tok={chunks_1800}, orphan_chunks=0, issues={len(r06_issues)}"
         + (f" ({r06_issues[0]})" if r06_issues else ""),
+    )
+
+    # R07: Atom 1.0 Syndication Feed (/feed.xml) Validity & 10-Route Entry Parity
+    r07_issues: list[str] = []
+    feed_entries: list[str] = []
+    try:
+        feed_raw = read_resource("/feed.xml", args.mode, site_dir, base_url)
+        feed_root = ET.fromstring(feed_raw)
+        ns_atom = {"a": "http://www.w3.org/2005/Atom"}
+        upd_el = feed_root.find("a:updated", ns_atom)
+        if upd_el is None or not upd_el.text or not ISO_DATETIME_RE.match(upd_el.text.strip()):
+            r07_issues.append("feed.xml missing valid ISO 8601 <updated>")
+        for ent in feed_root.findall("a:entry", ns_atom):
+            link_el = ent.find("a:link", ns_atom)
+            e_upd = ent.find("a:updated", ns_atom)
+            if link_el is not None and link_el.attrib.get("href"):
+                feed_entries.append(link_el.attrib["href"])
+            if e_upd is None or not e_upd.text or not ISO_DATETIME_RE.match(e_upd.text.strip()):
+                r07_issues.append("feed.xml entry missing valid ISO 8601 <updated>")
+        if sorted(feed_entries) != sorted(expected_urls):
+            r07_issues.append(f"feed.xml entries mismatch: got {len(feed_entries)}, expected {len(expected_urls)}")
+    except Exception as exc:
+        r07_issues.append(f"feed.xml: {exc}")
+
+    record(
+        "R07",
+        "Atom 1.0 Syndication Feed (/feed.xml) Validity & 10-Route Parity",
+        not r07_issues,
+        f"entries={len(feed_entries)}, issues={len(r07_issues)}"
+        + (f" ({r07_issues[0]})" if r07_issues else ""),
     )
 
     failed = [code for code, _, ok, _ in results if not ok]
     if failed:
         print(f"[RANK1_VERIFIER_FAILED] Failing gates: {failed}", file=sys.stderr)
         return 1
-    print("[RANK1_VERIFIER_PASS] All 6/6 Google Rank-1 readiness gates passed.")
+    print("[RANK1_VERIFIER_PASS] All 7/7 Google Rank-1 readiness gates passed.")
     return 0
 
 

@@ -393,7 +393,7 @@
       "careerIndex": 0,
       "paragraphs": [
         "Working with AI brings my frontend instincts and software engineering background together in a wider creative space. I can shape both the underlying machinery of a tool and the way someone enters, understands, and works with it.",
-        "The interface should absorb the heavy complexity behind the scenes while keeping the next step clear, the interaction inviting, and the person in control. Reasoning, sources, and moments for human review remain within reach whenever they are needed.",
+        "The interface should absorb the heavy complexity behind the scenes while keeping the next step clear, the interaction inviting, and the person in control. Reasoning, sources, and deterministic verification checks remain transparent and inspectable whenever they are needed.",
         "Thoughtful design opens the door, but care in every detail of use is what makes people want to return. To me, that is the heart of AI experiences."
       ],
       "tags": [
@@ -471,7 +471,7 @@
       ],
       "bridge": "Every interface choice here is grounded in years of building software for real teams.",
       "hook": "See the work and responsibilities behind the story.",
-      "sceneDescription": "A symbolic maker opens an interface threshold, highlights points for human review, and offers the work outward for inspection.",
+      "sceneDescription": "A symbolic maker opens an interface threshold, verifies explicit system boundaries, and offers the work outward for inspection.",
       "beats": [
         {
           "action": "Open the door",

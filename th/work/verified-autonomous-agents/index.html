@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>สถาปัตยกรรม Autonomous Agents &amp; ด่านตรวจ E0–E3 | ธีรวีร์ รางแรม</title>
+  <meta name="description" content="แนวทางออกแบบ Autonomous Agentic AI โดย ธีรวีร์ รางแรม (Boom) แทนที่คอขวด Human-in-the-Loop ด้วยการจำกัดขอบเขตสิทธิ์ระดับโค้ดและด่านตรวจหลักฐาน E0–E3">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#100b1b"><meta name="author" content="Theerawee Rangram (Boom · ธีรวีร์ รางแรม)">
+  <link rel="canonical" href="https://holyboom.github.io/th/work/verified-autonomous-agents/"><link rel="author" href="https://holyboom.github.io/profile/">
+  <link rel="alternate" hreflang="en" href="https://holyboom.github.io/work/verified-autonomous-agents/">
+  <link rel="alternate" hreflang="th" href="https://holyboom.github.io/th/work/verified-autonomous-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://holyboom.github.io/work/verified-autonomous-agents/">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="alternate" type="application/atom+xml" href="https://holyboom.github.io/feed.xml" title="Theerawee Rangram (Boom) — Engineering &amp; Architecture Feed">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms.txt" title="LLMs Summary">
+  <link rel="alternate" type="text/plain" href="https://holyboom.github.io/llms-full.txt" title="LLMs Full Corpus">
+  <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/profile/profile.css">
+  <link rel="stylesheet" href="/assets/profile/th.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Holyboom">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://holyboom.github.io/th/work/verified-autonomous-agents/">
+  <meta property="og:title" content="ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents และด่านตรวจหลักฐาน E0–E3 — ธีรวีร์ รางแรม">
+  <meta property="og:description" content="แนวทางออกแบบระบบ Multi-Agent อัตโนมัติระดับองค์กรโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: จำกัดขอบเขตสิทธิ์ระดับโค้ด แยก Disjoint Write Scopes และพิสูจน์ผล Readback ระดับ E0–E3">
+  <meta property="og:image" content="https://holyboom.github.io/assets/og/verified-autonomous-agents-th.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="แผนภาพสถาปัตยกรรม Bounded Multi-Agent Autonomy และด่านตรวจรับหลักฐาน E0–E3 โดย ธีรวีร์ รางแรม (Boom)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents และด่านตรวจหลักฐาน E0–E3 — ธีรวีร์ รางแรม">
+  <meta name="twitter:description" content="แนวทางออกแบบระบบ Multi-Agent อัตโนมัติระดับองค์กรโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ: จำกัดขอบเขตสิทธิ์ระดับโค้ด แยก Disjoint Write Scopes และพิสูจน์ผล Readback ระดับ E0–E3">
+  <meta name="twitter:image" content="https://holyboom.github.io/assets/og/verified-autonomous-agents-th.png">
+  <meta name="twitter:image:alt" content="แผนภาพสถาปัตยกรรม Bounded Multi-Agent Autonomy และด่านตรวจรับหลักฐาน E0–E3 โดย ธีรวีร์ รางแรม (Boom)">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://holyboom.github.io/#theerawee-rangram","name":"Theerawee Rangram","alternateName":["Boom","Boom Theerawee","holyboom","ธีรวีร์ รางแรม","บูม"],"givenName":"Theerawee","familyName":"Rangram","jobTitle":"AI Engineer and AI Solutions Architect","description":"Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.","url":"https://holyboom.github.io/profile/","mainEntityOfPage":"https://holyboom.github.io/profile/","image":{"@type":"ImageObject","@id":"https://holyboom.github.io/#person-image","url":"https://holyboom.github.io/assets/readme/cover-desktop-dark.png","contentUrl":"https://holyboom.github.io/assets/readme/cover-desktop-dark.png","width":1400,"height":700,"caption":"Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"},"sameAs":["https://www.linkedin.com/in/boom-theerawee","https://github.com/holyboom","https://dev.to/holyboom_81"],"workLocation":{"@type":"Place","name":"Bangkok, Thailand","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["AI Engineering","AI Solutions Architecture","Generative AI","Agentic AI","AI Transformation","Workflow Automation","LLM Evaluation","AI Governance","Deterministic Verification Harnesses","API Integration","React","Angular","TypeScript","FastAPI","PostgreSQL Row-Level Security","HolyMind Framework","Policy-as-Code Hard Gates","Multi-Agent Orchestration","Verified Autonomous Agents"],"hasOccupation":[{"@type":"Occupation","name":"AI Solutions Architect","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Translate business requirements into system boundaries, integrations, access controls and a delivery plan.","skills":"AI solutions architecture, GenAI integration, API integration, capability-scoped access controls, delivery planning"},{"@type":"Occupation","name":"AI Engineer","occupationLocation":{"@type":"City","name":"Bangkok","containedInPlace":{"@type":"Country","name":"Thailand"}},"description":"Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.","skills":"Autonomous agentic workflows, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, policy-as-code hard gates, workflow automation"}],"contactPoint":{"@type":"ContactPoint","contactType":"professional inquiries","url":"https://www.linkedin.com/in/boom-theerawee","availableLanguage":["en","th"]}},{"@type":"WebSite","@id":"https://holyboom.github.io/#website","url":"https://holyboom.github.io/","name":"Holyboom","alternateName":["holyboom","HolyMind AI Engineering Portfolio","Theerawee Rangram (Boom) — HolyMind Portfolio"],"description":"Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.","inLanguage":["en","th"],"author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"ImageObject","@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#primary-image","url":"https://holyboom.github.io/assets/og/verified-autonomous-agents-th.png","contentUrl":"https://holyboom.github.io/assets/og/verified-autonomous-agents-th.png","width":1200,"height":630,"caption":"แผนภาพสถาปัตยกรรม Bounded Multi-Agent Autonomy และด่านตรวจรับหลักฐาน E0-E3 โดย ธีรวีร์ รางแรม (Boom)"},{"@type":"WebPage","@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#page","url":"https://holyboom.github.io/th/work/verified-autonomous-agents/","name":"ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents ที่ตรวจสอบผลอัตโนมัติและจำกัดขอบเขตสิทธิ์ระดับโค้ด","description":"แนวทางออกแบบ AI Solutions Architecture ระดับองค์กรโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ เปลี่ยนคอขวดแบบให้คนนั่งตรวจทุกขั้น เป็นระบบ Multi-Agent อัตโนมัติที่จำกัดขอบเขตสิทธิ์ (Bounded Autonomy) ตรวจรับหลักฐาน 4 ระดับ (E0–E3) และหยุดเฉพาะด่านความเสี่ยงสูงจริง","inLanguage":"th","dateModified":"2026-12-27T11:55:00+07:00","primaryImageOfPage":{"@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#primary-image"},"isPartOf":{"@id":"https://holyboom.github.io/#website"},"breadcrumb":{"@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#breadcrumb"},"mainEntity":{"@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#article"},"about":{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"},"hasPart":{"@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#faq-schema"}},{"@type":"TechArticle","@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#article","headline":"ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents ที่ตรวจสอบผลอัตโนมัติและจำกัดขอบเขตสิทธิ์ระดับโค้ด","description":"แนวทางออกแบบ AI Solutions Architecture ระดับองค์กรโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ เปลี่ยนคอขวดแบบให้คนนั่งตรวจทุกขั้น เป็นระบบ Multi-Agent อัตโนมัติที่จำกัดขอบเขตสิทธิ์ (Bounded Autonomy) ตรวจรับหลักฐาน 4 ระดับ (E0–E3) และหยุดเฉพาะด่านความเสี่ยงสูงจริง","url":"https://holyboom.github.io/th/work/verified-autonomous-agents/","inLanguage":"th","datePublished":"2026-12-27T11:55:00+07:00","dateModified":"2026-12-27T11:55:00+07:00","image":{"@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#primary-image"},"proficiencyLevel":"Expert","dependencies":"Capability-scoped execution, PostgreSQL RLS, Python 3.9+ verification harnesses","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"publisher":{"@id":"https://holyboom.github.io/#theerawee-rangram"},"about":["Bounded multi-agent autonomy","Deterministic verification harnesses","E0-E3 evidence grading","Policy-as-code hard gates"],"mentions":[{"@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software"}]},{"@type":"BreadcrumbList","@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Holyboom","item":"https://holyboom.github.io/"},{"@type":"ListItem","position":2,"name":"ธีรวีร์ รางแรม","item":"https://holyboom.github.io/th/profile/"},{"@type":"ListItem","position":3,"name":"สถาปัตยกรรม Autonomous Agents","item":"https://holyboom.github.io/th/work/verified-autonomous-agents/"}]},{"@type":"SoftwareSourceCode","@id":"https://github.com/holyboom/ai-eval-guardrails-starter#software","name":"ai-eval-guardrails-starter","version":"0.1.0","description":"Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI.","codeRepository":"https://github.com/holyboom/ai-eval-guardrails-starter","url":"https://holyboom.github.io/work/ai-eval-guardrails/","downloadUrl":"https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","runtimePlatform":"Python 3.9+ (zero third-party dependencies)","author":{"@id":"https://holyboom.github.io/#theerawee-rangram"}},{"@type":"FAQPage","@id":"https://holyboom.github.io/th/work/verified-autonomous-agents/#faq-schema","inLanguage":"th","mainEntity":[{"@type":"Question","name":"ทำไมแนวคิด Human-in-the-Loop แบบให้คนตรวจทุกขั้นตอนจึงไม่เหมาะกับระบบ Agentic AI ยุคใหม่?","acceptedAnswer":{"@type":"Answer","text":"การส่งทุกคำตอบหรือทุก Tool Call ให้คนกดอนุมัติทำให้ระบบช้าลงระดับชั่วโมงและเกิดความล้าของผู้ตรวจ (Reviewer Fatigue) โดยไม่ได้รับประกันความถูกต้องเชิงระบบ สถาปัตยกรรมยุคใหม่จึงย้ายบทบาทของคนขึ้นไปกำหนดขอบเขตสิทธิ์ (Policy-as-Code, PostgreSQL RLS) และชุดทดสอบอัตโนมัติ แล้วให้ระบบหยุดถามเฉพาะธุรกรรมที่ย้อนกลับไม่ได้จริงเท่านั้น"}},{"@type":"Question","name":"การตรวจรับหลักฐาน 4 ระดับ (E0–E3 Evidence Grading) ป้องกันอาการ 'ดูเหมือนสำเร็จแต่พังจริง' อย่างไร?","acceptedAnswer":{"@type":"Answer","text":"E0 คือผลจำลองหรือข้อสรุปเชิงตรรกะ (ห้ามใช้ปิดงานรันจริงโดยลำพัง) E1 คือผลตรวจ Syntax/Unit Test เฉพาะจุด E2 คือการรันจริงควบคู่เคสทดสอบขอบเขตหรือการกู้คืน (Counter-Trial) และ E3 คือการอ่านค่ากลับข้ามระบบแบบอิสระ (Independent Cross-Surface Readback) พร้อมเทียบค่าแฮช SHA-256 ให้ตรงกันทุกไบต์"}},{"@type":"Question","name":"ทำไมการรันหลาย Agent พร้อมกัน (Multi-Agent Swarm) จึงต้องแบ่ง Disjoint Write Scopes?","acceptedAnswer":{"@type":"Answer","text":"เพื่อป้องกัน Race Condition และการเขียนทับสถานะกันเอง แต่ละ Worker Agent จะได้รับสิทธิ์เขียนเฉพาะขอบเขตไฟล์หรือพาร์ทิชันข้อมูลที่ไม่ทับซ้อนกัน ส่วนผลลัพธ์จาก Subagent จะถือเป็นเพียงระดับ E0 จนกว่า Coordinator จะตรวจ Diff รันเทสต์ และยืนยัน Readback ระดับ E2/E3 ผ่านครบถ้วน"}}]}]}</script>
+  <style>
+    .arch-figure{margin:28px 0 0;border:1px solid var(--line);background:#150f20;padding:12px}
+    .arch-figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+    .arch-figure figcaption{padding:12px 8px 4px;font-size:14px;line-height:1.65;color:var(--muted)}
+    .table-wrapper{margin-top:24px;overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);background:#171022}
+    .table-wrapper:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    .spec-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.75}
+    .spec-table caption{text-align:left;padding:16px 20px;font-weight:600;font-size:15px;color:var(--cyan);border-bottom:1px solid var(--line);background:#1d142b}
+    .spec-table th,.spec-table td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+    .spec-table thead{position:sticky;inset-block-start:0;z-index:1}
+    .spec-table thead th{background:#1d142b;color:var(--ink);font-weight:600;font-size:13px}
+    .spec-table tbody th{color:var(--accent);font-weight:600;background:#171022}
+    .spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#211730;color:#e7d6ff;padding:2px 6px;border-radius:4px}
+    pre.code-block{margin:22px 0 0;padding:18px 20px;background:#160f21;border:1px solid var(--line);overflow-x:auto;font-size:14px;line-height:1.65}
+    pre.code-block:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+    pre.code-block code{background:none;padding:0;color:var(--ink)}
+    @container (width < 600px){
+      .spec-table,.spec-table tbody,.spec-table tr,.spec-table th,.spec-table td{display:block}
+      .spec-table thead{display:none}
+      .spec-table tbody tr{border-bottom:1px solid var(--line);padding:12px 16px}
+      .spec-table tbody tr:last-child{border-bottom:0}
+      .spec-table tbody th,.spec-table tbody td{padding:6px 0;border-bottom:0}
+      .spec-table tbody td::before{content:attr(data-label) ": ";font-weight:600;color:var(--cyan)}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#autonomy-spec">ข้ามไปที่เนื้อหาสถาปัตยกรรม</a>
+  <header>
+    <a class="brand" href="/" aria-label="Holyboom showcase"><img src="/assets/favicon.png" width="32" height="32" alt="">holyboom.</a>
+    <nav aria-label="โปรไฟล์และภาษา"><a href="/th/profile/">รู้จัก Boom</a><span aria-current="page">ไทย</span><a href="/work/verified-autonomous-agents/" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main id="autonomy-spec">
+    <section class="intro">
+      <div>
+        <nav class="breadcrumb" aria-label="เส้นทางหน้าเว็บ"><a href="/">Holyboom</a><span aria-hidden="true">/</span><a href="/th/profile/">ธีรวีร์ รางแรม</a><span aria-hidden="true">/</span><span aria-current="page">สถาปัตยกรรม Autonomous Agents</span></nav>
+        <p class="place">สถาปัตยกรรม Agentic AI ระดับองค์กร · กรุงเทพฯ ประเทศไทย</p>
+        <h1>ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents ที่ตรวจสอบผลอัตโนมัติและจำกัดขอบเขตสิทธิ์ระดับโค้ด</h1>
+        <p class="alias">โดย <a href="/th/profile/">ธีรวีร์ รางแรม (Theerawee Rangram · Boom)</a> · AI Engineer &amp; AI Solutions Architect</p>
+        <p class="lead">ปลดคนออกจากคอขวดการนั่งกดอนุมัติทีละขั้น แล้วเปลี่ยนบทบาทสู่การกำหนดขอบเขตสิทธิ์ระดับโค้ด (Policy-as-Code) ที่พิสูจน์ผลลัพธ์ด้วยหลักฐาน <code>E0–E3</code></p>
+        <p>ระบบ GenAI ยุคเริ่มต้นมักใช้แนวคิด “Human-in-the-Loop” ส่งร่างคำตอบทุกชิ้นให้คนนั่งตรวจ เพราะซอฟต์แวร์รอบข้างยังไม่มีชุดตรวจสอบผลเชิงกำหนด (Deterministic Verification Harness) เมื่อปริมาณงานขยายจริง คิวตรวจด้วยมือจึงกลายเป็นคอขวดระดับชั่วโมงและเกิดความล้าของผู้ตรวจโดยไม่ป้องกันบั๊กเชิงระบบ สถาปัตยกรรม Agentic ยุค 2026 จึงให้ Agent ทำงานอัตโนมัติแบบ End-to-end ภายใต้ขอบเขตสิทธิ์ที่รัดกุม และหยุดถามเฉพาะด่านธุรกรรมที่ย้อนกลับไม่ได้จริงเท่านั้น</p>
+        <div class="actions">
+          <a class="primary" href="/th/work/ai-eval-guardrails/">ดูโค้ดต้นแบบ Python CI Guardrails (v0.1.0) <span aria-hidden="true">↗</span></a>
+          <a href="/th/profile/">อ่านโปรไฟล์สถาปนิกของ Boom</a>
+        </div>
+      </div>
+      <aside><img src="/assets/brain-480.webp" width="480" height="480" fetchpriority="high" alt="งานศิลปะโครงข่ายประสาท HolyMind แทนการทำงานอัตโนมัติภายใต้ขอบเขตสิทธิ์ที่พิสูจน์ได้"><p>จำกัดขอบเขตสิทธิ์ด้วยโค้ด<br>พิสูจน์หลักฐาน E0–E3<br>หยุดเฉพาะด่านความเสี่ยงสูง</p></aside>
+    </section>
+
+    <section id="paradigm-shift" aria-labelledby="paradigm-heading">
+      <h2 id="paradigm-heading">1. ทำไมคอขวดแบบ Human-in-the-Loop ดั้งเดิมจึงตันเมื่อสเกลระดับองค์กร</h2>
+      <p>การใช้คนนั่งคลิกอนุมัติทุกก้าวเป็นการเอาแรงงานคนไปชดเชยการขาด Verification Harness ที่ดี การออกแบบระบบอัตโนมัติที่เชื่อถือได้ต้องแยก “งานปกติที่ตรวจสอบและย้อนกลับได้ด้วยโค้ด” ออกจาก “เส้นแบ่งอำนาจตัดสินใจจริงของธุรกิจ”</p>
+      <figure class="arch-figure">
+        <img src="/assets/og/verified-autonomous-agents-th.png" width="1200" height="630" loading="lazy" alt="แผนภาพ 3 ขั้นตอน: 01 ขอบเขตสิทธิ์โค้ด (Disjoint Write Scopes, PostgreSQL RLS) สู่ 02 พิสูจน์หลักฐานจริง (E0 ถึง E3 Harness, Counter-Trial, เทียบแฮช SHA-256) สู่ 03 ด่านความเสี่ยงสูง (Exception Hard Gates)">
+        <figcaption>ภาพที่ 1: สถาปัตยกรรม Bounded Multi-Agent Autonomy แทนที่คิวตรวจรายขั้นด้วยการจำกัดขอบเขตสิทธิ์ล่วงหน้า ชุดตรวจรับหลักฐาน <code>E0–E3</code> และด่านหยุดเฉพาะข้อยกเว้นความเสี่ยงสูง</figcaption>
+      </figure>
+      <div tabindex="0" role="region" aria-labelledby="paradigm-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="paradigm-caption">เปรียบเทียบสถาปัตยกรรม: Human-in-the-Loop แบบตรวจทุกขั้น (2024) เทียบกับ Bounded Verified Autonomy (2026)</caption>
+          <thead>
+            <tr>
+              <th scope="col">มิติทางสถาปัตยกรรม</th>
+              <th scope="col">Human-in-the-Loop ดั้งเดิม (2024)</th>
+              <th scope="col">Bounded Verified Autonomy (2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ความเร็วและปริมาณงาน</th>
+              <td data-label="HITL ดั้งเดิม">ติดคิวรอคนกดอนุมัติทุกร่างคำตอบหรือทุกการเรียกใช้เครื่องมือ (Tool Call)</td>
+              <td data-label="Bounded Autonomy">รันอัตโนมัติต่อเนื่องจนจบภายในขอบเขตสิทธิ์ที่ได้รับอนุญาต ไม่เสียเวลารอในขั้นตอนปกติ</td>
+            </tr>
+            <tr>
+              <th scope="row">จุดเปราะบางหลัก</th>
+              <td data-label="HITL ดั้งเดิม">เกิดอาการกดผ่านอัตโนมัติจากความล้า (Approval Fatigue) ทำให้ข้อมูลส่วนบุคคลหรือตัวเลขผิดหลุดขึ้นระบบจริง</td>
+              <td data-label="Bounded Autonomy">ชุดทดสอบเชิงกำหนดบล็อกทันทีแบบ Fail-closed (Exit Code <code>1</code>/<code>2</code>) เมื่อผลลัพธ์ละเมิดกฎเหล็ก</td>
+            </tr>
+            <tr>
+              <th scope="row">บทบาทของวิศวกรและผู้ดูแล</th>
+              <td data-label="HITL ดั้งเดิม">นั่งตรวจแก้ข้อความซ้ำ ๆ เป็นคอขวดอยู่ในสายการผลิต</td>
+              <td data-label="Bounded Autonomy">ออกแบบขอบเขตสิทธิ์ (Scoped Tokens, PostgreSQL RLS) กฎการตรวจรับ และด่านความเสี่ยงสูง</td>
+            </tr>
+            <tr>
+              <th scope="row">หลักฐานสำหรับตรวจสอบย้อนหลัง</th>
+              <td data-label="HITL ดั้งเดิม">มีเพียงบันทึกเวลาว่ามีคนกดปุ่มอนุมัติ แต่พิสูจน์ความครบถ้วนของข้อมูลปลายทางไม่ได้</td>
+              <td data-label="Bounded Autonomy">มีผลรันชุดทดสอบ <code>E2</code>/<code>E3</code> ผลตรวจ HTTP จริง และค่าแฮช SHA-256 ที่ตรวจซ้ำได้ตรงกันทุกไบต์</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="evidence-grading" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">2. เกณฑ์ตรวจรับหลักฐาน 4 ระดับ (<code>E0–E3</code>) ป้องกันอาการ “ดูเหมือนสำเร็จแต่พังจริง”</h2>
+      <p>ความเสี่ยงที่อันตรายที่สุดของระบบ Agent อัตโนมัติคืออาการ <em>Looks-like-success</em> เช่น คำสั่งคืนค่า <code>0</code> หรือได้รับ <code>HTTP 200</code> แต่เขียนไฟล์ผิดพาธ ติด Cache เก่า หรือข้อมูลถูกตัดทอน ระบบจึงต้องบังคับระดับหลักฐานก่อนอนุญาตให้ปิดงานทุกครั้ง</p>
+      <div tabindex="0" role="region" aria-labelledby="evidence-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="evidence-caption">เกณฑ์ระดับหลักฐาน E0–E3 สำหรับตัดสินความสำเร็จของ Autonomous Agents</caption>
+          <thead>
+            <tr>
+              <th scope="col">ระดับหลักฐาน</th>
+              <th scope="col">กลไกการพิสูจน์</th>
+              <th scope="col">กฎการเลื่อนสถานะและปิดงาน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>E0</code> · ผลจำลอง / ข้อสรุป</th>
+              <td data-label="กลไก">การวิเคราะห์เชิงตรรกะ โหมด Dry-run หรือรายงานจาก Subagent ที่ยังไม่ได้อ่านค่าจริงกลับมาตรวจ</td>
+              <td data-label="กฎการปิดงาน"><strong>ห้ามใช้ปิดงานที่ต้องรันจริงโดยเด็ดขาด</strong> ต้องยกระดับด้วยการทดสอบจริงเสมอ</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>E1</code> · ตรวจเฉพาะจุด</th>
+              <td data-label="กลไก">ตรวจ Syntax, Type Check, Schema Lint หรือ Unit Test เฉพาะกรณีพื้นฐาน</td>
+              <td data-label="กฎการปิดงาน">ใช้ผ่านเข้าสู่ขั้นทดสอบรวมระบบ แต่ยังไม่เพียงพอสำหรับการปล่อยขึ้น Production</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>E2</code> · รันจริง + Counter-Trial</th>
+              <td data-label="กลไก">รันระบบจริงควบคู่เคสทดสอบขอบเขตหรือเคสโจมตีสมมติฐาน (เช่น เลขไทย <code>๐–๙</code>, การรันซ้ำ Idempotence, จอแคบ <code>320px</code>)</td>
+              <td data-label="กฎการปิดงาน">เกณฑ์ขั้นต่ำสำหรับอนุมัติ Artifact ใน CI ก่อนอนุญาตให้ Merge หรือ Deploy</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>E3</code> · อ่านค่ากลับข้ามระบบ</th>
+              <td data-label="กลไก">อ่านค่ากลับแบบอิสระจากระบบปลายทางจริง (Live HTTPS Headers, ฐานข้อมูลจริง หรือดาวน์โหลดไฟล์กลับมาเทียบ SHA-256)</td>
+              <td data-label="กฎการปิดงาน">หลักฐานขั้นสูงสุดสำหรับยืนยันการปิดงานระดับ Production และบันทึกลง Checkpoint</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="concurrency-and-gates" aria-labelledby="gates-heading">
+      <h2 id="gates-heading">3. การแยก Disjoint Write Scopes และด่านหยุดเฉพาะข้อยกเว้น (Exception Hard Gates)</h2>
+      <p>เมื่อขยายจาก Agent เดี่ยวเป็นทีม Multi-Agent ที่ทำงานขนานกัน ต้องป้องกันการเขียนทับข้อมูลและการวนลูปแก้บั๊กไม่รู้จบด้วยขอบเขตการเขียนแยกขาดจากกัน พร้อมกำหนดด่านหยุดถามคนเฉพาะจุดที่มีผลผูกพันทางกฎหมาย การเงิน หรือความปลอดภัยจริงเท่านั้น</p>
+      <div tabindex="0" role="region" aria-labelledby="gates-caption" class="table-wrapper">
+        <table class="spec-table">
+          <caption id="gates-caption">โครงสร้างควบคุมขอบเขตสิทธิ์และ Policy-as-Code Hard Gates ในงานองค์กร</caption>
+          <thead>
+            <tr>
+              <th scope="col">ชั้นการควบคุม</th>
+              <th scope="col">การบังคับใช้ทางเทคนิค</th>
+              <th scope="col">พฤติกรรมของระบบอัตโนมัติ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Disjoint write scopes</th>
+              <td data-label="การบังคับใช้">แบ่งขอบเขตไฟล์ กิ่งโค้ด หรือพาร์ทิชันข้อมูลของแต่ละ Worker Agent ไม่ให้ซ้อนทับกัน และแยก Agent ตรวจสอบเป็น Read-only</td>
+              <td data-label="พฤติกรรม">ตัดปัญหา Race Condition และการแก้ทับกันไปมาระหว่าง Subagent ที่รันพร้อมกัน</td>
+            </tr>
+            <tr>
+              <th scope="row">การแยกข้อมูลและคุ้มครอง PDPA</th>
+              <td data-label="การบังคับใช้">บังคับสิทธิ์ระดับแถวด้วย PostgreSQL RLS, Scoped Tokens และการคัดกรอง PII สองภาษา (<a href="https://github.com/holyboom/ai-eval-guardrails-starter" rel="noopener" lang="en"><code>ThaiPDPARedactor</code></a>)</td>
+              <td data-label="พฤติกรรม">สกัดข้อมูลข้ามสิทธิ์ตั้งแต่ระดับโครงสร้าง แม้โมเดลเจอ Prompt Injection</td>
+            </tr>
+            <tr>
+              <th scope="row">ตัวตัดวงจรลูปซ้ำ (Circuit-breaker)</th>
+              <td data-label="การบังคับใช้">หยุดการลองซ้ำแบบเดิมเมื่อแก้จุดเดิมไม่ผ่านครบ 2 ครั้ง หรือใช้เวลาเกิน <code>1.5×</code> ของกรอบเวลาที่ประเมินไว้</td>
+              <td data-label="พฤติกรรม">บังคับให้ทบทวนสมมติฐานต้นตอใหม่แทนการผลาญโควตารันซ้ำอย่างไร้ทิศทาง</td>
+            </tr>
+            <tr>
+              <th scope="row">Exception-only hard gates</th>
+              <td data-label="การบังคับใช้">สั่งหยุดอัตโนมัติเมื่อต้องใช้รหัสผ่านใหม่ มีค่าใช้จ่ายจริง ลบข้อมูลถาวร หรือส่งข้อความหาลูกค้าภายนอก</td>
+              <td data-label="พฤติกรรม">ทำงานอัตโนมัติไร้เสียงรบกวนในงานปกติที่ย้อนกลับได้ และปกป้องการตัดสินใจสำคัญของเจ้าของระบบ 100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="code-block" role="region" aria-label="สัญญาโค้ด Python สำหรับตรวจรับหลักฐานระดับ E3" tabindex="0"><code lang="en"># Reference verification contract pairing deterministic guardrails with E3 readback
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class ClosureReceipt:
+    criterion_id: str
+    grade: str          # "E0" | "E1" | "E2" | "E3"
+    artifact_sha256: str
+    readback_sha256: str
+
+    def is_production_verified(self) -> bool:
+        return (
+            self.grade == "E3"
+            and bool(self.artifact_sha256)
+            and self.artifact_sha256 == self.readback_sha256
+        )</code></pre>
+    </section>
+
+    <section class="questions" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">คำถามที่พบบ่อยด้านสถาปัตยกรรม Autonomous Agents</h2>
+      <details>
+        <summary>ทำไมแนวคิด Human-in-the-Loop แบบให้คนตรวจทุกขั้นตอนจึงไม่เหมาะกับระบบ Agentic AI ยุคใหม่?</summary>
+        <p>การส่งทุกคำตอบหรือทุก Tool Call ให้คนกดอนุมัติทำให้ระบบช้าลงระดับชั่วโมงและเกิดความล้าของผู้ตรวจ (Reviewer Fatigue) โดยไม่ได้รับประกันความถูกต้องเชิงระบบ สถาปัตยกรรมยุคใหม่จึงย้ายบทบาทของคนขึ้นไปกำหนดขอบเขตสิทธิ์ (Policy-as-Code, PostgreSQL RLS) และชุดทดสอบอัตโนมัติ แล้วให้ระบบหยุดถามเฉพาะธุรกรรมที่ย้อนกลับไม่ได้จริงเท่านั้น</p>
+      </details>
+      <details>
+        <summary>การตรวจรับหลักฐาน 4 ระดับ (E0–E3 Evidence Grading) ป้องกันอาการ “ดูเหมือนสำเร็จแต่พังจริง” อย่างไร?</summary>
+        <p><code>E0</code> คือผลจำลองหรือข้อสรุปเชิงตรรกะ (ห้ามใช้ปิดงานรันจริงโดยลำพัง) <code>E1</code> คือผลตรวจ Syntax/Unit Test เฉพาะจุด <code>E2</code> คือการรันจริงควบคู่เคสทดสอบขอบเขตหรือการกู้คืน (Counter-Trial) และ <code>E3</code> คือการอ่านค่ากลับข้ามระบบแบบอิสระ (Independent Cross-Surface Readback) พร้อมเทียบค่าแฮช SHA-256 ให้ตรงกันทุกไบต์</p>
+      </details>
+      <details>
+        <summary>ทำไมการรันหลาย Agent พร้อมกัน (Multi-Agent Swarm) จึงต้องแบ่ง Disjoint Write Scopes?</summary>
+        <p>เพื่อป้องกัน Race Condition และการเขียนทับสถานะกันเอง แต่ละ Worker Agent จะได้รับสิทธิ์เขียนเฉพาะขอบเขตไฟล์หรือพาร์ทิชันข้อมูลที่ไม่ทับซ้อนกัน ส่วนผลลัพธ์จาก Subagent จะถือเป็นเพียงระดับ <code>E0</code> จนกว่า Coordinator จะตรวจ Diff รันเทสต์ และยืนยัน Readback ระดับ <code>E2</code>/<code>E3</code> ผ่านครบถ้วน ดูตัวอย่างด่านตรวจระดับโค้ดเพิ่มเติมได้ใน <a href="/th/work/ai-eval-guardrails/">ระบบคัดกรอง PDPA ภาษาไทยและการประเมิน LLM ด้วย Python</a></p>
+      </details>
+    </section>
+
+    <section class="closing">
+      <h2>ต้องการออกแบบระบบ Autonomous Agentic AI ที่สเกลได้จริงในองค์กร?</h2>
+      <p>นำโจทย์ระบบงาน ขอบเขตสิทธิ์ข้อมูล และเกณฑ์ความถูกต้องที่ทีมของคุณต้องการมาพูดคุยกันได้โดยตรง</p>
+      <div class="actions">
+        <a class="primary" href="https://www.linkedin.com/in/boom-theerawee">พูดคุยกับ ธีรวีร์ รางแรม (Boom) บน LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="/th/work/ai-eval-guardrails/">ดูสถาปัตยกรรม Python PDPA &amp; Eval Gate</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>เผยแพร่รายละเอียดทางวิศวกรรม 27 ธันวาคม 2026 · ซอร์สโค้ดต้นแบบสัญญาอนุญาต MIT ที่เกี่ยวข้อง: <a href="https://github.com/holyboom/ai-eval-guardrails-starter" rel="noopener" lang="en">holyboom/ai-eval-guardrails-starter</a></p>
+    <p>บทความสถาปัตยกรรมสาธารณะโดย ธีรวีร์ รางแรม (Boom) ไม่เปิดเผยชุดคำสั่งภายในที่เป็นความลับทางการค้าของ HolyMind หรือข้อมูลระบบของลูกค้า</p>
+    <a href="/">เว็บไซต์ HolyMind</a><a href="/th/profile/">โปรไฟล์ ธีรวีร์ รางแรม</a><a href="/profile/" lang="en" hreflang="en">Theerawee Rangram</a><a href="/th/work/holymind-portfolio/">ตัวอย่างผลงาน HolyMind</a><a href="/th/work/ai-eval-guardrails/">ระบบคัดกรอง PDPA &amp; LLM Eval</a><a href="/work/verified-autonomous-agents/" lang="en" hreflang="en">Read in English</a><a href="/audio-credits.html">ที่มาของเสียง</a>
+  </footer>
+</body>
+</html>

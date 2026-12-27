@@ -12,6 +12,15 @@
   "jobTitle": "AI Engineer and AI Solutions Architect",
   "description": "Bangkok-based AI Engineer and AI Solutions Architect, creator of HolyMind Framework, with 9+ years of software delivery across banking, insurance, fintech and e-commerce.",
   "url": "https://holyboom.github.io/profile/",
+  "image": {
+    "@type": "ImageObject",
+    "@id": "https://holyboom.github.io/#person-image",
+    "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+    "contentUrl": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+    "width": 1400,
+    "height": 700,
+    "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"
+  },
   "sameAs": [
     "https://www.linkedin.com/in/boom-theerawee",
     "https://github.com/holyboom",
@@ -38,7 +47,7 @@
     "Workflow Automation",
     "LLM Evaluation",
     "AI Governance",
-    "Human-in-the-loop Systems",
+    "Deterministic Verification Harnesses",
     "API Integration",
     "React",
     "Angular",

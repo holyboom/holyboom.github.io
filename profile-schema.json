@@ -8,7 +8,16 @@
     "th"
   ],
   "dateCreated": "2026-11-12T00:00:00+07:00",
-  "dateModified": "2026-12-26T21:00:00+07:00",
+  "dateModified": "2026-12-27T11:55:00+07:00",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "@id": "https://holyboom.github.io/#person-image",
+    "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+    "contentUrl": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+    "width": 1400,
+    "height": 700,
+    "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://holyboom.github.io/#website",
@@ -19,7 +28,7 @@
       "HolyMind AI Engineering Portfolio",
       "Theerawee Rangram (Boom) — HolyMind Portfolio"
     ],
-    "description": "Interactive HolyMind portfolio and bilingual professional profile of Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
+    "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
     "inLanguage": [
       "en",
       "th"
@@ -48,6 +57,15 @@
     "description": "Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.",
     "url": "https://holyboom.github.io/profile/",
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
+    "image": {
+      "@type": "ImageObject",
+      "@id": "https://holyboom.github.io/#person-image",
+      "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+      "contentUrl": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+      "width": 1400,
+      "height": 700,
+      "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"
+    },
     "sameAs": [
       "https://www.linkedin.com/in/boom-theerawee",
       "https://github.com/holyboom",
@@ -71,7 +89,7 @@
       "Workflow Automation",
       "LLM Evaluation",
       "AI Governance",
-      "Human-in-the-loop Systems",
+      "Deterministic Verification Harnesses",
       "API Integration",
       "React",
       "Angular",
@@ -79,8 +97,9 @@
       "FastAPI",
       "PostgreSQL Row-Level Security",
       "HolyMind Framework",
-      "Guardrails",
-      "Agent Orchestration"
+      "Policy-as-Code Hard Gates",
+      "Multi-Agent Orchestration",
+      "Verified Autonomous Agents"
     ],
     "hasOccupation": [
       {
@@ -95,7 +114,7 @@
           }
         },
         "description": "Translate business requirements into system boundaries, integrations, access controls and a delivery plan.",
-        "skills": "AI solutions architecture, GenAI integration, API integration, access controls, delivery planning"
+        "skills": "AI solutions architecture, GenAI integration, API integration, capability-scoped access controls, delivery planning"
       },
       {
         "@type": "Occupation",
@@ -108,8 +127,8 @@
             "name": "Thailand"
           }
         },
-        "description": "Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.",
-        "skills": "Agentic workflows, agent orchestration, LLM evaluation, guardrails, human-in-the-loop review, workflow automation"
+        "description": "Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.",
+        "skills": "Autonomous agentic workflows, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, policy-as-code hard gates, workflow automation"
       }
     ],
     "contactPoint": {

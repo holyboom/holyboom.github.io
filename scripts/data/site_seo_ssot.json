@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "created_datetime": "2026-11-12T00:00:00+07:00",
-  "updated": "2026-12-26T21:00:00+07:00",
-  "updated_date": "2026-12-26",
+  "updated": "2026-12-27T11:55:00+07:00",
+  "updated_date": "2026-12-27",
   "base_url": "https://holyboom.github.io",
   "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
   "entity": {
@@ -22,6 +22,15 @@
     "description": "Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok and creator of HolyMind Framework. 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce; began developing applied AI capabilities in 2024 while at ttb.",
     "url": "https://holyboom.github.io/profile/",
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
+    "image": {
+      "@type": "ImageObject",
+      "@id": "https://holyboom.github.io/#person-image",
+      "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+      "contentUrl": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+      "width": 1400,
+      "height": 700,
+      "caption": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect in Bangkok, Creator of HolyMind Framework"
+    },
     "sameAs": [
       "https://www.linkedin.com/in/boom-theerawee",
       "https://github.com/holyboom",
@@ -45,7 +54,7 @@
       "Workflow Automation",
       "LLM Evaluation",
       "AI Governance",
-      "Human-in-the-loop Systems",
+      "Deterministic Verification Harnesses",
       "API Integration",
       "React",
       "Angular",
@@ -53,8 +62,9 @@
       "FastAPI",
       "PostgreSQL Row-Level Security",
       "HolyMind Framework",
-      "Guardrails",
-      "Agent Orchestration"
+      "Policy-as-Code Hard Gates",
+      "Multi-Agent Orchestration",
+      "Verified Autonomous Agents"
     ],
     "hasOccupation": [
       {
@@ -69,7 +79,7 @@
           }
         },
         "description": "Translate business requirements into system boundaries, integrations, access controls and a delivery plan.",
-        "skills": "AI solutions architecture, GenAI integration, API integration, access controls, delivery planning"
+        "skills": "AI solutions architecture, GenAI integration, API integration, capability-scoped access controls, delivery planning"
       },
       {
         "@type": "Occupation",
@@ -82,8 +92,8 @@
             "name": "Thailand"
           }
         },
-        "description": "Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.",
-        "skills": "Agentic workflows, agent orchestration, LLM evaluation, guardrails, human-in-the-loop review, workflow automation"
+        "description": "Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.",
+        "skills": "Autonomous agentic workflows, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, policy-as-code hard gates, workflow automation"
       }
     ],
     "contactPoint": {
@@ -103,7 +113,7 @@
       "HolyMind AI Engineering Portfolio",
       "Theerawee Rangram (Boom) — HolyMind Portfolio"
     ],
-    "description": "Interactive HolyMind portfolio and bilingual professional profile of Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
+    "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Engineer and AI Solutions Architect in Bangkok, Thailand.",
     "inLanguage": ["en", "th"]
   },
   "projects": {
@@ -114,12 +124,12 @@
       "alternateName": "HolyMind",
       "url": "https://holyboom.github.io/#framework",
       "status": "ACTIVE",
-      "description": "A 34-skill AI engineering framework created by Theerawee Rangram (Boom), organized into Reason (13 skills), Build (12 skills), and Verify (9 skills): understand the goal, connect the capabilities, and verify the result with inspectable evidence and human review. The public site presents the skill taxonomy for exploration; framework source code is proprietary and not published.",
+      "description": "A 34-skill AI engineering framework created by Theerawee Rangram (Boom), organized into Reason (13 skills), Build (12 skills), and Verify (9 skills): understand the goal, connect the capabilities, and verify the result with deterministic verification harnesses, graded evidence readback, and bounded policy gates. The public site presents the skill taxonomy for exploration; framework source code is proprietary and not published.",
       "about": [
         "Agentic AI",
-        "Workflow design",
-        "LLM evaluation",
-        "Human review",
+        "Bounded multi-agent orchestration",
+        "Deterministic verification harnesses",
+        "Policy-as-code hard gates",
         "Source traceability"
       ]
     },
@@ -130,10 +140,10 @@
       "url": "https://holyboom.github.io/",
       "status": "ACTIVE",
       "stack": "Static HTML5, Vanilla ES2022, WebGL/Canvas, Web Audio PCM synthesis, GSAP ScrollTrigger, Python 3 & Playwright deterministic CI gates",
-      "description": "Browser-based interactive AI engineering showcase demonstrating workflow boundaries, three fictional source-to-output workbench scenarios, 34 HolyMind skills, scroll-driven Mozart K.545 sonification, and bilingual EN/TH recruiter documentation with zero live LLM calls or fabricated client claims.",
+      "description": "Browser-based interactive AI engineering showcase demonstrating explicit capability boundaries, three fictional source-to-output workbench scenarios, 34 HolyMind skills, scroll-driven Mozart K.545 sonification, and bilingual EN/TH recruiter documentation with zero live LLM calls or fabricated client claims.",
       "about": [
-        "Workflow design",
-        "Human review",
+        "Workflow architecture",
+        "Deterministic verification gates",
         "Source traceability",
         "Interactive software engineering"
       ]
@@ -170,9 +180,15 @@
       "lang": "en",
       "in_language": ["en", "th"],
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
       "schema_kind": "homepage_profile_graph",
       "title": "Theerawee Rangram | HolyMind AI Engineering, Bangkok",
+      "primary_image": {
+        "url": "https://holyboom.github.io/social-preview.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "HolyMind AI Engineering Portfolio by Theerawee Rangram (Boom) in Bangkok, Thailand"
+      },
       "summary_for_llms": "Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM | Interactive HolyMind showcase, 34-skill Reason/Build/Verify taxonomy, 3 fictional source-traceable workbench scenarios, and planning brief builder by Theerawee Rangram (Boom)."
     },
     {
@@ -182,7 +198,7 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
       "hreflang_group": {
         "en": "https://holyboom.github.io/profile/",
         "th": "https://holyboom.github.io/th/profile/",
@@ -190,7 +206,13 @@
       },
       "schema_kind": "bilingual_profile_page",
       "title": "Theerawee Rangram (Boom) | AI Solutions Architect, Bangkok",
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs."
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+        "width": 1400,
+        "height": 700,
+        "caption": "Theerawee Rangram (Boom) — AI Engineer & AI Solutions Architect Profile, Bangkok"
+      },
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), verified autonomous agentic harnesses, stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs."
     },
     {
       "file": "th/profile/index.html",
@@ -199,7 +221,7 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
       "hreflang_group": {
         "en": "https://holyboom.github.io/profile/",
         "th": "https://holyboom.github.io/th/profile/",
@@ -207,7 +229,13 @@
       },
       "schema_kind": "bilingual_profile_page",
       "title": "ธีรวีร์ รางแรม (Boom) | AI Engineer และ AI Solutions Architect กรุงเทพฯ",
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การพัฒนา GenAI และ Agentic Workflows ตั้งแต่ปี 2567 บทบาทที่เหมาะสม และคำถามสำหรับทีมสรรหาบุคลากร"
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
+        "width": 1400,
+        "height": 700,
+        "caption": "ธีรวีร์ รางแรม (บูม / Boom) — AI Engineer และ AI Solutions Architect กรุงเทพฯ"
+      },
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การออกแบบระบบ Autonomous Agentic Workflows, ชุดตรวจสอบผลเชิงกำหนด (Deterministic Verification Harnesses) และคำถามสำหรับทีมสรรหาบุคลากร"
     },
     {
       "file": "work/holymind-portfolio/index.html",
@@ -216,7 +244,7 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/holymind-portfolio/",
         "th": "https://holyboom.github.io/th/work/holymind-portfolio/",
@@ -226,6 +254,12 @@
       "page_name": "HolyMind Portfolio: Workflow, Motion and Evidence",
       "page_description": "An interactive portfolio project explaining workflow boundaries, inspectable fictional examples, explicit visitor choices and connected motion.",
       "breadcrumb_leaf": "HolyMind Portfolio",
+      "primary_image": {
+        "url": "https://holyboom.github.io/social-preview.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "HolyMind Portfolio Workflow, Motion and Evidence Architecture"
+      },
       "summary_for_llms": "Status: ACTIVE | Language: EN | Technical architecture & case study for the HolyMind interactive portfolio: explains deterministic workflow boundaries, why workbench scenarios use inspectable fictional sources rather than unverified live LLM claims, visitor-driven brief generation, and motion/audio accessibility."
     },
     {
@@ -235,7 +269,7 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/holymind-portfolio/",
         "th": "https://holyboom.github.io/th/work/holymind-portfolio/",
@@ -245,6 +279,12 @@
       "page_name": "HolyMind: ตัวอย่าง Workflow และหลักฐานที่ตรวจสอบได้",
       "page_description": "ผลงานแบบโต้ตอบที่อธิบายขอบเขต workflow ตัวอย่างสมมติที่ย้อนดูแหล่งข้อมูลได้ การเลือกอย่างชัดเจนของผู้ชม และภาพเคลื่อนไหวที่เชื่อมกัน",
       "breadcrumb_leaf": "ตัวอย่างผลงาน HolyMind",
+      "primary_image": {
+        "url": "https://holyboom.github.io/social-preview.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "ตัวอย่างผลงาน HolyMind และขอบเขต Workflow ที่ตรวจสอบย้อนกลับได้"
+      },
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง"
     },
     {
@@ -254,7 +294,8 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-26T20:30:00+07:00",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/ai-eval-guardrails/",
         "th": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
@@ -266,6 +307,12 @@
       "breadcrumb_parent_name": "Theerawee Rangram",
       "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
       "breadcrumb_leaf": "AI Eval & Thai PDPA Guardrails",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/ai-eval-guardrails-en.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "Architecture diagram of TruthfulnessGuard, ThaiPDPARedactor (ASCII 0-9 & Thai ๐-๙), and eval_gate.py CI exit codes 0/1/2 by Theerawee Rangram"
+      },
       "faqs": [
         [
           "Why pair deterministic Python guardrails with LLM evaluation instead of using an LLM judge alone?",
@@ -276,8 +323,8 @@
           "Real Thai documents, government forms, and chat messages routinely mix Thai numerals and non-ASCII typographic dashes from Word, PDF, or mobile keyboards. Standard English PII regex libraries only scan ASCII 0–9 and hyphen-minus, leaving Thai-script national IDs and phone numbers unmasked."
         ],
         [
-          "How does this starter relate to Boom’s enterprise AI Solutions Architecture work?",
-          "It isolates the verification pattern Boom applies when designing production GenAI and agentic workflows in Bangkok: define clear input/output boundaries, enforce deterministic safety and privacy checks in CI, and route ambiguous or unsupported claims to human review."
+          "How does this starter replace manual human-in-the-loop babysitting in enterprise AI workflows?",
+          "Instead of routing every model response through a slow manual review queue, this architecture enforces zero-latency deterministic gates (TruthfulnessGuard, ThaiPDPARedactor, and CI exit codes 0/1/2) automatically, reserving exception-only hard gates strictly for unsupported claims or policy boundaries."
         ]
       ],
       "summary_for_llms": "Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.1.0 release."
@@ -289,7 +336,8 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-26T20:30:00+07:00",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/ai-eval-guardrails/",
         "th": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
@@ -301,6 +349,12 @@
       "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
       "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
       "breadcrumb_leaf": "ระบบประเมิน LLM & คัดกรอง PDPA",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/ai-eval-guardrails-th.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "แผนภาพสถาปัตยกรรม TruthfulnessGuard, ThaiPDPARedactor (เลขอารบิก 0-9 และเลขไทย ๐-๙) และ eval_gate.py บน GitHub Actions CI โดย ธีรวีร์ รางแรม"
+      },
       "faqs": [
         [
           "ทำไมจึงต้องมีชั้นตรวจสอบแบบ Deterministic ด้วย Python ควบคู่กับการประเมินโมเดล LLM?",
@@ -311,11 +365,95 @@
           "ข้อมูลจริงจากแบบฟอร์มราชการ เอกสาร PDF และแชตของลูกค้าในไทยมักมีเลขไทยหรือขีดคั่นพิเศษปะปนอยู่เสมอ หากใช้ Regex ที่ตรวจเฉพาะเลขอารบิก 0–9 ข้อมูลระบุตัวตนสำคัญอาจหลุดรอดเข้าสู่ระบบ AI หรือ Log ได้"
         ],
         [
-          "โครงการนี้เชื่อมโยงกับงานออกแบบ AI Solutions Architecture ของ ธีรวีร์ รางแรม อย่างไร?",
-          "โครงการนี้แสดงวิธีแยกขอบเขตความปลอดภัยที่ตรวจสอบได้ออกมาเป็นด่าน CI ที่ชัดเจน ซึ่งเป็นหลักการเดียวกับที่ใช้ออกแบบระบบ GenAI และ Agentic Workflows ให้ทีมองค์กรในกรุงเทพฯ"
+          "สถาปัตยกรรมนี้ช่วยลดคอขวดแบบ Human-in-the-Loop ดั้งเดิมในระบบองค์กรอย่างไร?",
+          "แทนที่จะให้คนนั่งตรวจคำตอบทุกชิ้นด้วยมือ ระบบใช้ด่านตรวจสอบเชิงกำหนดอัตโนมัติ (TruthfulnessGuard, ThaiPDPARedactor และ CI Exit Code 0/1/2) สกัดกั้นข้อมูลส่วนบุคคลและคำกล่าวอ้างที่ไม่มีหลักฐานทันทีในระดับโค้ด โดยส่งต่อเฉพาะกรณีข้อยกเว้นที่ข้ามขอบเขตสิทธิ์จริงเท่านั้น"
         ]
       ],
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | License: MIT | Python 3.9+ | คำอธิบายสถาปัตยกรรมเชิงลึกฉบับภาษาไทยของ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขอารบิก 0-9 และเลขไทย ๐-๙ พร้อมตรวจความคงที่เมื่อรันซ้ำ) และ eval_gate.py (Exit Code 0/1/2 สำหรับบล็อก Regression ใน GitHub Actions CI) โดย ธีรวีร์ รางแรม (Boom)"
+    },
+    {
+      "file": "work/verified-autonomous-agents/index.html",
+      "route": "/work/verified-autonomous-agents/",
+      "canonical_url": "https://holyboom.github.io/work/verified-autonomous-agents/",
+      "lang": "en",
+      "in_language": "en",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-27T11:55:00+07:00",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/verified-autonomous-agents/",
+        "th": "https://holyboom.github.io/th/work/verified-autonomous-agents/",
+        "x-default": "https://holyboom.github.io/work/verified-autonomous-agents/"
+      },
+      "schema_kind": "tech_article_autonomy_graph",
+      "page_name": "Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & Deterministic Verification Harnesses",
+      "page_description": "Enterprise AI Solutions Architecture blueprint by Theerawee Rangram (Boom) in Bangkok: replace step-by-step human-in-the-loop bottlenecks with capability-scoped autonomous agents, E0–E3 graded evidence readbacks, disjoint write scopes, and policy-as-code hard gates.",
+      "breadcrumb_parent_name": "Theerawee Rangram",
+      "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
+      "breadcrumb_leaf": "Verified Autonomous Agents",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/verified-autonomous-agents-en.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "Bounded Multi-Agent Autonomy architecture: Capability Scope -> Disjoint Agent Execution -> E0-E3 Deterministic Verification Harness -> Exception-Only Hard Gates by Theerawee Rangram"
+      },
+      "faqs": [
+        [
+          "Why does step-by-step human-in-the-loop (HITL) fail in production agentic systems?",
+          "Routing every intermediate draft or tool call to a human reviewer turns the human into a high-latency, fatigue-prone bottleneck without proving system correctness. Production autonomy shifts humans upstream into defining capability boundaries, PostgreSQL Row-Level Security policies, and deterministic verification harnesses—pausing only on true irreversible hard gates."
+        ],
+        [
+          "What is E0–E3 graded evidence verification in autonomous agent workflows?",
+          "It is a four-tier proof rubric that prevents 'looks-like-success' hallucinations: E0 labels static or simulated reasoning (never sufficient alone to close an executable task), E1 validates isolated syntax or unit checks, E2 executes realistic runs paired with boundary or recovery counter-trials, and E3 confirms independent cross-surface readback and cryptographic SHA-256 parity."
+        ],
+        [
+          "How do multi-agent swarms run concurrently without corrupting shared enterprise state?",
+          "Each concurrent worker agent is assigned a strictly disjoint write scope (separate files, branches, or tenant RLS partitions) or a read-only verification lane. Subagent outputs are treated as E0 claims until the coordinator independently verifies diffs, tests, and readbacks at E2 or E3 before promotion."
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Enterprise Agentic AI Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) explaining how to replace legacy 2024 step-by-step human-in-the-loop bottlenecks with Bounded Multi-Agent Autonomy: capability-scoped execution (PostgreSQL RLS, scoped tokens), disjoint concurrent write scopes, E0-E3 graded evidence verification harnesses, and exception-only policy-as-code hard gates."
+    },
+    {
+      "file": "th/work/verified-autonomous-agents/index.html",
+      "route": "/th/work/verified-autonomous-agents/",
+      "canonical_url": "https://holyboom.github.io/th/work/verified-autonomous-agents/",
+      "lang": "th",
+      "in_language": "th",
+      "index_policy": "INDEX_ALWAYS",
+      "lastmod": "2026-12-27",
+      "published": "2026-12-27T11:55:00+07:00",
+      "hreflang_group": {
+        "en": "https://holyboom.github.io/work/verified-autonomous-agents/",
+        "th": "https://holyboom.github.io/th/work/verified-autonomous-agents/",
+        "x-default": "https://holyboom.github.io/work/verified-autonomous-agents/"
+      },
+      "schema_kind": "tech_article_autonomy_graph",
+      "page_name": "ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents ที่ตรวจสอบผลอัตโนมัติและจำกัดขอบเขตสิทธิ์ระดับโค้ด",
+      "page_description": "แนวทางออกแบบ AI Solutions Architecture ระดับองค์กรโดย ธีรวีร์ รางแรม (Boom) กรุงเทพฯ เปลี่ยนคอขวดแบบให้คนนั่งตรวจทุกขั้น เป็นระบบ Multi-Agent อัตโนมัติที่จำกัดขอบเขตสิทธิ์ (Bounded Autonomy) ตรวจรับหลักฐาน 4 ระดับ (E0–E3) และหยุดเฉพาะด่านความเสี่ยงสูงจริง",
+      "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
+      "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
+      "breadcrumb_leaf": "สถาปัตยกรรม Autonomous Agents",
+      "primary_image": {
+        "url": "https://holyboom.github.io/assets/og/verified-autonomous-agents-th.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "แผนภาพสถาปัตยกรรม Bounded Multi-Agent Autonomy และด่านตรวจรับหลักฐาน E0-E3 โดย ธีรวีร์ รางแรม (Boom)"
+      },
+      "faqs": [
+        [
+          "ทำไมแนวคิด Human-in-the-Loop แบบให้คนตรวจทุกขั้นตอนจึงไม่เหมาะกับระบบ Agentic AI ยุคใหม่?",
+          "การส่งทุกคำตอบหรือทุก Tool Call ให้คนกดอนุมัติทำให้ระบบช้าลงระดับชั่วโมงและเกิดความล้าของผู้ตรวจ (Reviewer Fatigue) โดยไม่ได้รับประกันความถูกต้องเชิงระบบ สถาปัตยกรรมยุคใหม่จึงย้ายบทบาทของคนขึ้นไปกำหนดขอบเขตสิทธิ์ (Policy-as-Code, PostgreSQL RLS) และชุดทดสอบอัตโนมัติ แล้วให้ระบบหยุดถามเฉพาะธุรกรรมที่ย้อนกลับไม่ได้จริงเท่านั้น"
+        ],
+        [
+          "การตรวจรับหลักฐาน 4 ระดับ (E0–E3 Evidence Grading) ป้องกันอาการ 'ดูเหมือนสำเร็จแต่พังจริง' อย่างไร?",
+          "E0 คือผลจำลองหรือข้อสรุปเชิงตรรกะ (ห้ามใช้ปิดงานรันจริงโดยลำพัง) E1 คือผลตรวจ Syntax/Unit Test เฉพาะจุด E2 คือการรันจริงควบคู่เคสทดสอบขอบเขตหรือการกู้คืน (Counter-Trial) และ E3 คือการอ่านค่ากลับข้ามระบบแบบอิสระ (Independent Cross-Surface Readback) พร้อมเทียบค่าแฮช SHA-256 ให้ตรงกันทุกไบต์"
+        ],
+        [
+          "ทำไมการรันหลาย Agent พร้อมกัน (Multi-Agent Swarm) จึงต้องแบ่ง Disjoint Write Scopes?",
+          "เพื่อป้องกัน Race Condition และการเขียนทับสถานะกันเอง แต่ละ Worker Agent จะได้รับสิทธิ์เขียนเฉพาะขอบเขตไฟล์หรือพาร์ทิชันข้อมูลที่ไม่ทับซ้อนกัน ส่วนผลลัพธ์จาก Subagent จะถือเป็นเพียงระดับ E0 จนกว่า Coordinator จะตรวจ Diff รันเทสต์ และยืนยัน Readback ระดับ E2/E3 ผ่านครบถ้วน"
+        ]
+      ],
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates"
     },
     {
       "file": "audio-credits.html",
@@ -324,11 +462,17 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-26",
+      "lastmod": "2026-12-27",
       "schema_kind": "audio_provenance_graph",
       "page_name": "HolyMind Audio Credits & Licensing",
       "page_description": "Audio sample credits, Mozart K.545 score transcription notices, CC BY / CC BY-SA / CC0 licenses and source provenance for the HolyMind interactive portfolio.",
       "breadcrumb_leaf": "Audio Credits & Licensing",
+      "primary_image": {
+        "url": "https://holyboom.github.io/social-preview.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "HolyMind Audio Credits, Mozart K.545 Transcription & Open-Source Sample Provenance"
+      },
       "summary_for_llms": "Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures."
     }
   ]

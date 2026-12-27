@@ -41,7 +41,6 @@
   "02 / Orchestration": "02 / สิ่งที่ทำงานร่วมกัน",
   "Applications, models, and tools connected around the task.": "แอปพลิเคชัน โมเดล และเครื่องมือต่าง ๆ เชื่อมกันตามงานที่ต้องทำ",
   "03 / Review & access": "03 / สิทธิ์และการตรวจทาน",
-  "Explicit permissions, inspectable sources, and human review paths.": "รู้ว่าใครใช้ข้อมูลอะไรได้ เปิดดูที่มาได้ และมีจุดให้คนตรวจทาน",
   "An illustration of my design approach, not a live system diagram.": "ภาพนี้อธิบายวิธีคิดในการออกแบบ ไม่ใช่แผนผังระบบที่กำลังให้บริการ",
   "Explore the work": "ลองดูในผลงาน",
   "FOLLOW A CAPABILITY INTO THE WORK": "ตามสกิลไปดูในผลงาน",
@@ -74,5 +73,6 @@
   "Living architecture · 07": "เรื่องเล่าผ่านเส้นใย · 07",
   "Living architecture · 08": "เรื่องเล่าผ่านเส้นใย · 08",
   "Living architecture · 09": "เรื่องเล่าผ่านเส้นใย · 09",
-  "Living architecture · 10": "เรื่องเล่าผ่านเส้นใย · 10"
+  "Living architecture · 10": "เรื่องเล่าผ่านเส้นใย · 10",
+  "Explicit permissions, inspectable sources, and deterministic verification gates.": "กำหนดสิทธิ์ข้อมูลชัดเจน เปิดดูที่มาได้ และมีด่านตรวจสอบผลอัตโนมัติ"
 }

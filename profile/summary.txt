@@ -2,18 +2,18 @@ THEERAWEE RANGRAM (BOOM)
 AI Engineer & AI Solutions Architect | Bangkok, Thailand
 ธีรวีร์ รางแรม
 
-I connect business requirements, software architecture and hands-on implementation. I began developing my AI capabilities in 2024 while still at ttb. My focus is practical GenAI integration, agentic workflows and automation with explicit permissions, human review and inspectable evidence.
+I connect business requirements, software architecture and hands-on implementation. I began developing my AI capabilities in 2024 while still at ttb. My focus is practical GenAI integration, autonomous agentic workflows and automation with explicit permissions, deterministic verification harnesses and inspectable evidence.
 9+ years of software delivery across banking, insurance, fintech and e-commerce. Creator of HolyMind Framework.
 
 ROLE FIT
 AI Solutions Architect: Translate business requirements into system boundaries, integrations, access controls and a delivery plan.
-AI Engineer and GenAI Engineer: Build AI-assisted workflows that connect models, tools and existing applications, with evaluation and human review.
+AI Engineer and GenAI Engineer: Build autonomous agentic workflows that connect models, tools and existing applications, with deterministic evaluation harnesses and bounded policy gates.
 Forward Deployed Engineer: Bring customer-facing requirements, hands-on software delivery and international stakeholder coordination into one implementation conversation.
 AI Transformation Consultant: Identify a useful first use case, define the workflow and governance, and agree how its results will be evaluated.
 These are relevant roles to discuss, not a list of job titles I have held. Scope, availability and commercial terms are agreed in conversation.
 
 CORE CAPABILITIES
-Enterprise software experience plus applied AI architecture: GenAI integration, agent orchestration, LLM evaluation, guardrails, API integration and human-in-the-loop decisions. My application work includes TypeScript, React, Angular, FastAPI and PostgreSQL row-level security.
+Enterprise software experience plus applied AI architecture: GenAI integration, multi-agent orchestration, deterministic verification harnesses, runtime guardrails, API integration and policy-as-code hard gates. My application work includes TypeScript, React, Angular, FastAPI and PostgreSQL row-level security.
 
 SELECTED EXPERIENCE
 Independent AI Solutions Architect
