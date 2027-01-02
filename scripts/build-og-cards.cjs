@@ -28,7 +28,7 @@ const CARDS = [
       { step: '03 / CI HARNESS', name: 'eval_gate.py', detail: '8 golden fixtures · Exit codes 0 / 1 / 2 in GitHub Actions' },
     ],
     author: 'Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Engineer & AI Solutions Architect, Bangkok',
-    badge: 'v0.1.0 · Python stdlib',
+    badge: 'v0.2.0 · Python stdlib',
   },
   {
     file: 'ai-eval-guardrails-th.png',
@@ -41,7 +41,7 @@ const CARDS = [
       { step: '03 / ด่านบล็อก CI', name: 'eval_gate.py', detail: 'ชุดทดสอบมาตรฐาน 8 เคส · Exit Code 0 / 1 / 2 บน GitHub Actions' },
     ],
     author: 'ธีรวีร์ รางแรม (Theerawee Rangram · Boom) — AI Engineer & AI Solutions Architect กรุงเทพฯ',
-    badge: 'v0.1.0 · Python stdlib',
+    badge: 'v0.2.0 · Python stdlib',
   },
   {
     file: 'verified-autonomous-agents-en.png',

@@ -1,8 +1,8 @@
 {
-  "version": "1.5.0",
-  "created_datetime": "2026-11-12T00:00:00+07:00",
-  "updated": "2026-12-28T02:45:00+07:00",
-  "updated_date": "2026-12-28",
+  "version": "1.6.0",
+  "created_datetime": "2026-11-11T17:00:00Z",
+  "updated": "2027-01-02T09:00:00Z",
+  "updated_date": "2027-01-02",
   "base_url": "https://holyboom.github.io",
   "indexnow_key": "e0ad7af3e67c2e99f62f08ac4b786ec5",
   "entity": {
@@ -19,7 +19,7 @@
       "บูม"
     ],
     "jobTitle": "AI Solutions Architect, AI Experience Engineer, and AI Engineer",
-    "description": "Theerawee Rangram (Boom), AI Solutions Architect, AI Experience Engineer, and AI Engineer in Bangkok, creator of HolyMind Framework. I make complex AI systems feel simple to use and easier for enterprises to trust — combining 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce (applied AI capabilities began at ttb in 2024).",
+    "description": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) is an AI Solutions Architect, AI Experience Engineer, and AI Engineer in Bangkok, Thailand, and creator of HolyMind Framework — designing human-centered agentic AI systems, LLM evaluation and Thai PDPA guardrails, and PostgreSQL RLS architectures backed by 9+ years in enterprise software (applied AI began at ttb in 2024).",
     "url": "https://holyboom.github.io/profile/",
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
     "image": {
@@ -115,8 +115,7 @@
     "name": "Holyboom",
     "alternateName": [
       "holyboom",
-      "HolyMind AI Engineering Portfolio",
-      "Theerawee Rangram (Boom) — HolyMind Portfolio"
+      "holyboom.github.io"
     ],
     "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Solutions Architect & AI Experience Engineer in Bangkok, Thailand.",
     "inLanguage": [
@@ -167,7 +166,9 @@
       "license_spdx": "MIT",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.9+ (zero third-party dependencies)",
-      "description": "Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI."
+      "description": "Zero-dependency Python reference implementation for deterministic LLM truthfulness checks (TruthfulnessGuard), Thai PDPA-aware PII masking across ASCII and Thai numerals (ThaiPDPARedactor), 8-case golden dataset evaluation (eval_gate.py), and merge-blocking GitHub Actions CI.",
+      "version": "0.2.0",
+      "downloadUrl": "https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.2.0"
     },
     "jarvis_smart_living": {
       "@type": "WebApplication",
@@ -191,16 +192,17 @@
         "th"
       ],
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
+      "lastmod": "2027-01-02",
       "schema_kind": "homepage_profile_graph",
-      "title": "Theerawee Rangram | HolyMind AI Engineering, Bangkok",
+      "title": "Theerawee Rangram, AI Solutions Architect & AI Experience Engineer",
       "primary_image": {
         "url": "https://holyboom.github.io/social-preview.png",
         "width": 1200,
         "height": 630,
         "caption": "HolyMind AI Engineering Portfolio by Theerawee Rangram (Boom) in Bangkok, Thailand"
       },
-      "summary_for_llms": "Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM | Interactive HolyMind showcase, 34-skill Reason/Build/Verify taxonomy, 3 fictional source-traceable workbench scenarios, and planning brief builder by Theerawee Rangram (Boom)."
+      "summary_for_llms": "Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM | Interactive HolyMind showcase, 34-skill Reason/Build/Verify taxonomy, 3 fictional source-traceable workbench scenarios, and planning brief builder by Theerawee Rangram (Boom).",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "profile/index.html",
@@ -209,21 +211,22 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
+      "lastmod": "2027-01-02",
       "hreflang_group": {
         "en": "https://holyboom.github.io/profile/",
         "th": "https://holyboom.github.io/th/profile/",
         "x-default": "https://holyboom.github.io/profile/"
       },
       "schema_kind": "bilingual_profile_page",
-      "title": "Theerawee Rangram (Boom) | AI Solutions Architect & AI Experience Engineer",
+      "title": "Theerawee Rangram (Boom), AI Solutions Architect & AI Experience Engineer",
       "primary_image": {
         "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
         "width": 1400,
         "height": 700,
         "caption": "Theerawee Rangram (Boom) — AI Solutions Architect & AI Experience Engineer Profile, Bangkok"
       },
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI Experience Engineer, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), verified autonomous agentic harnesses, stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI Experience Engineer, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), verified autonomous agentic harnesses, stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs.",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "th/profile/index.html",
@@ -232,21 +235,22 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
+      "lastmod": "2027-01-02",
       "hreflang_group": {
         "en": "https://holyboom.github.io/profile/",
         "th": "https://holyboom.github.io/th/profile/",
         "x-default": "https://holyboom.github.io/profile/"
       },
       "schema_kind": "bilingual_profile_page",
-      "title": "ธีรวีร์ รางแรม (Boom) | AI Solutions Architect & AI Experience Engineer",
+      "title": "ธีรวีร์ รางแรม (Theerawee Rangram), AI Solutions & Experience Architect",
       "primary_image": {
         "url": "https://holyboom.github.io/assets/readme/cover-desktop-dark.png",
         "width": 1400,
         "height": 700,
         "caption": "ธีรวีร์ รางแรม (บูม / Boom) — AI Solutions Architect & AI Experience Engineer กรุงเทพฯ"
       },
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การออกแบบระบบ Autonomous Agentic Workflows, ชุดตรวจสอบผลเชิงกำหนด (Deterministic Verification Harnesses) และคำถามสำหรับทีมสรรหาบุคลากร"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การออกแบบระบบ Autonomous Agentic Workflows, ชุดตรวจสอบผลเชิงกำหนด (Deterministic Verification Harnesses) และคำถามสำหรับทีมสรรหาบุคลากร",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "work/index.html",
@@ -255,8 +259,8 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-27T14:15:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-27T07:15:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/",
         "th": "https://holyboom.github.io/th/work/",
@@ -315,7 +319,8 @@
           "Yes. Every route listed here is indexed in sitemap.xml, feed.xml (RFC 4287 Atom 1.0), llms.txt, and the zero-orphan grounding corpus llms-full.txt."
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: EN | Schema: CollectionPage + ItemList (5 bilingual works) | Central engineering pillar hub by Theerawee Rangram (Boom) indexing the 3-pillar Enterprise AI Solutions Architect trilogy (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, Thai PDPA Python Eval Gate) and the HolyMind interactive workflow case study. Includes Holyboom AI Forecast Scorecard #01 (Waymo CPUC Q3 2026 & September 2027 CSV1 forecasts)."
+      "summary_for_llms": "Status: ACTIVE | Language: EN | Schema: CollectionPage + ItemList (5 bilingual works) | Central engineering pillar hub by Theerawee Rangram (Boom) indexing the 3-pillar Enterprise AI Solutions Architect trilogy (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, Thai PDPA Python Eval Gate) and the HolyMind interactive workflow case study. Includes Holyboom AI Forecast Scorecard #01 (Waymo CPUC Q3 2026 & September 2027 CSV1 forecasts).",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "th/work/index.html",
@@ -324,8 +329,8 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-27T14:15:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-27T07:15:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/",
         "th": "https://holyboom.github.io/th/work/",
@@ -384,7 +389,8 @@
           "มีครบถ้วน ทุกหน้าในสารบัญนี้อยู่ใน sitemap.xml, feed.xml (มาตรฐาน Atom 1.0), llms.txt และคลังข้อมูลฉบับเต็มแบบไร้ Chunk กำพร้าที่ llms-full.txt"
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Schema: CollectionPage + ItemList (5 ผลงานสองภาษา) | หน้าสารบัญกลางรวบรวมสเปกวิศวกรรม AI ระดับองค์กรทั้ง 3 เสาหลัก (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, ระบบคัดกรอง PDPA ภาษาไทยด้วย Python) และกรณีศึกษา HolyMind โดย ธีรวีร์ รางแรม (Boom) รวมถึงบทวิเคราะห์ Holyboom AI Forecast Scorecard #01 (Waymo แคลิฟอร์เนีย ไตรมาส 3 ปี 2026)"
+      "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Schema: CollectionPage + ItemList (5 ผลงานสองภาษา) | หน้าสารบัญกลางรวบรวมสเปกวิศวกรรม AI ระดับองค์กรทั้ง 3 เสาหลัก (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, ระบบคัดกรอง PDPA ภาษาไทยด้วย Python) และกรณีศึกษา HolyMind โดย ธีรวีร์ รางแรม (Boom) รวมถึงบทวิเคราะห์ Holyboom AI Forecast Scorecard #01 (Waymo แคลิฟอร์เนีย ไตรมาส 3 ปี 2026)",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "work/holymind-portfolio/index.html",
@@ -393,7 +399,7 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
+      "lastmod": "2027-01-02",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/holymind-portfolio/",
         "th": "https://holyboom.github.io/th/work/holymind-portfolio/",
@@ -413,7 +419,8 @@
       "breadcrumb_parent_name": "Theerawee Rangram",
       "breadcrumb_parent_url": "https://holyboom.github.io/profile/",
       "breadcrumb_hub_name": "Engineering Work",
-      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "th/work/holymind-portfolio/index.html",
@@ -422,7 +429,7 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
+      "lastmod": "2027-01-02",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/holymind-portfolio/",
         "th": "https://holyboom.github.io/th/work/holymind-portfolio/",
@@ -442,7 +449,8 @@
       "breadcrumb_parent_name": "ธีรวีร์ รางแรม",
       "breadcrumb_parent_url": "https://holyboom.github.io/th/profile/",
       "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
-      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "work/ai-eval-guardrails/index.html",
@@ -451,8 +459,8 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-26T20:30:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-26T13:30:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/ai-eval-guardrails/",
         "th": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
@@ -484,9 +492,10 @@
           "Instead of routing every model response through a slow manual review queue, this architecture enforces zero-latency deterministic gates (TruthfulnessGuard, ThaiPDPARedactor, and CI exit codes 0/1/2) automatically, reserving exception-only hard gates strictly for unsupported claims or policy boundaries."
         ]
       ],
-      "summary_for_llms": "Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.1.0 release.",
+      "summary_for_llms": "Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.2.0 release.",
       "breadcrumb_hub_name": "Engineering Work",
-      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "th/work/ai-eval-guardrails/index.html",
@@ -495,8 +504,8 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-26T20:30:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-26T13:30:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/ai-eval-guardrails/",
         "th": "https://holyboom.github.io/th/work/ai-eval-guardrails/",
@@ -530,7 +539,8 @@
       ],
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | License: MIT | Python 3.9+ | คำอธิบายสถาปัตยกรรมเชิงลึกฉบับภาษาไทยของ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขอารบิก 0-9 และเลขไทย ๐-๙ พร้อมตรวจความคงที่เมื่อรันซ้ำ) และ eval_gate.py (Exit Code 0/1/2 สำหรับบล็อก Regression ใน GitHub Actions CI) โดย ธีรวีร์ รางแรม (Boom)",
       "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
-      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "work/verified-autonomous-agents/index.html",
@@ -539,8 +549,8 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-27T11:55:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-27T04:55:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/verified-autonomous-agents/",
         "th": "https://holyboom.github.io/th/work/verified-autonomous-agents/",
@@ -574,7 +584,8 @@
       ],
       "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Enterprise Agentic AI Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) explaining how to replace legacy 2024 step-by-step human-in-the-loop bottlenecks with Bounded Multi-Agent Autonomy: capability-scoped execution (PostgreSQL RLS, scoped tokens), disjoint concurrent write scopes, E0-E3 graded evidence verification harnesses, and exception-only policy-as-code hard gates.",
       "breadcrumb_hub_name": "Engineering Work",
-      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "th/work/verified-autonomous-agents/index.html",
@@ -583,8 +594,8 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-27T11:55:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-27T04:55:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/verified-autonomous-agents/",
         "th": "https://holyboom.github.io/th/work/verified-autonomous-agents/",
@@ -618,7 +629,8 @@
       ],
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates",
       "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
-      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "work/enterprise-ai-rls-architecture/index.html",
@@ -627,8 +639,8 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-27T13:10:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-27T06:10:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/",
         "th": "https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/",
@@ -662,7 +674,8 @@
       ],
       "summary_for_llms": "Status: ACTIVE | Language: EN | Domain: Regulated Enterprise AI Solutions Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) detailing kernel-enforced PostgreSQL FORCE ROW LEVEL SECURITY (NOBYPASSRLS), FastAPI transaction-local set_config capability scopes for async pool safety, RLS-CT01..CT04 counter-trials, and Thai PDPA egress guardrails.",
       "breadcrumb_hub_name": "Engineering Work",
-      "breadcrumb_hub_url": "https://holyboom.github.io/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "th/work/enterprise-ai-rls-architecture/index.html",
@@ -671,8 +684,8 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "published": "2026-12-27T13:10:00+07:00",
+      "lastmod": "2027-01-02",
+      "published": "2026-12-27T06:10:00Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/enterprise-ai-rls-architecture/",
         "th": "https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/",
@@ -706,7 +719,8 @@
       ],
       "summary_for_llms": "Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม AI ระดับองค์กรภายใต้การกำกับดูแล | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config, ชุดทดสอบ Counter-Trials RLS-CT01..CT04 และด่านคัดกรอง PDPA ขาออก",
       "breadcrumb_hub_name": "ผลงานและสเปกสถาปัตยกรรม",
-      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/"
+      "breadcrumb_hub_url": "https://holyboom.github.io/th/work/",
+      "modified_at": "2027-01-02T09:00:00Z"
     },
     {
       "file": "audio-credits.html",
@@ -715,7 +729,7 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
+      "lastmod": "2027-01-02",
       "schema_kind": "audio_provenance_graph",
       "page_name": "HolyMind Audio Credits & Licensing",
       "page_description": "Audio sample credits, Mozart K.545 score transcription notices, CC BY / CC BY-SA / CC0 licenses and source provenance for the HolyMind interactive portfolio.",
@@ -726,7 +740,8 @@
         "height": 630,
         "caption": "HolyMind Audio Credits, Mozart K.545 Transcription & Open-Source Sample Provenance"
       },
-      "summary_for_llms": "Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures."
+      "summary_for_llms": "Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures.",
+      "modified_at": "2027-01-02T09:00:00Z"
     }
   ],
   "articles": [
@@ -737,8 +752,8 @@
       "lang": "en",
       "in_language": "en",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "modified_at": "2026-12-28T02:45:00+07:00",
+      "lastmod": "2026-12-27",
+      "modified_at": "2026-12-27T19:45:00Z",
       "schema_kind": "editorial_article",
       "title": "Where did Waymo’s extra miles go? | Holyboom AI Forecast Scorecard #01",
       "primary_image": {
@@ -748,12 +763,14 @@
         "caption": "Holyboom AI Forecast Scorecard 01: California Q3 vs Q2 2026 Waymo deployment (+18.33% vehicle miles, -3.24% completed trips; 72 of every 100 net new miles occurred before pickup travel)."
       },
       "summary_for_llms": "Waymo logged 18.33% more miles and 3.24% fewer completed trips in California in Q3 2026 versus Q2. Holyboom examines the data and makes three forecasts for September 2027. Waymo CSV1. Uncalibrated estimates of 69%, 55% and 57%.",
-      "published": "2026-12-27T21:21:08+07:00",
+      "published": "2026-12-27T14:21:08Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/waymo-forecast/",
         "th": "https://holyboom.github.io/th/work/waymo-forecast/",
         "x-default": "https://holyboom.github.io/work/waymo-forecast/"
-      }
+      },
+      "frozen_byte_identity": true,
+      "indexnow_exclude": true
     },
     {
       "file": "th/work/waymo-forecast/index.html",
@@ -762,8 +779,8 @@
       "lang": "th",
       "in_language": "th",
       "index_policy": "INDEX_ALWAYS",
-      "lastmod": "2026-12-28",
-      "modified_at": "2026-12-28T02:45:00+07:00",
+      "lastmod": "2026-12-27",
+      "modified_at": "2026-12-27T19:45:00Z",
       "schema_kind": "editorial_article",
       "title": "Waymo วิ่งไกลขึ้น แต่เที่ยวลดลง | Holyboom AI Forecast Scorecard #01",
       "primary_image": {
@@ -773,12 +790,22 @@
         "caption": "Holyboom AI Forecast Scorecard 01 วิเคราะห์ Waymo ในแคลิฟอร์เนีย ไตรมาส 3 ปี 2026 เทียบกับไตรมาสก่อน ไมล์รถเพิ่ม 18.33% เที่ยวสำเร็จลด 3.24% ทุก 100 ไมล์ที่เพิ่มสุทธิ ราว 72 ไมล์เป็นช่วงที่รถไม่มีผู้โดยสารและยังไม่ได้มุ่งไปรับใคร ที่มาจาก Waymo ยื่นต่อ CPUC"
       },
       "summary_for_llms": "ไตรมาส 3 ปี 2026 เทียบไตรมาสก่อน ไมล์รถ Waymo ในแคลิฟอร์เนียเพิ่ม 18.33% เที่ยวสำเร็จลด 3.24% Holyboom แยกที่มาของระยะทางและพยากรณ์ 3 เหตุการณ์สำหรับกันยายน 2027 ใช้ Waymo CSV1 เปิดผล โอกาส 69%, 55%, 57% ยังไม่ผ่านการสอบเทียบกับผลจริง",
-      "published": "2026-12-27T21:21:08+07:00",
+      "published": "2026-12-27T14:21:08Z",
       "hreflang_group": {
         "en": "https://holyboom.github.io/work/waymo-forecast/",
         "th": "https://holyboom.github.io/th/work/waymo-forecast/",
         "x-default": "https://holyboom.github.io/work/waymo-forecast/"
-      }
+      },
+      "frozen_byte_identity": true,
+      "indexnow_exclude": true
     }
-  ]
+  ],
+  "frozen_files_sha256": {
+    "th/work/waymo-forecast/cover.png": "6a38c3ec430f335e955177c08fb7b8c97b93b4356ad30788d516a0f910f640f0",
+    "th/work/waymo-forecast/index.html": "f01b309472bcfc22a5495b6cb3a3f062b9bf3007b1607025eb5eaa2b0bb1cbff",
+    "th/work/waymo-forecast/waymo-data.json": "853ee5057daf8f20073087df397769113290bb4d4653cb65a6ee1f28bb4777f0",
+    "th/work/waymo-forecast/waymo-interactive.js": "e99c3b8321ee4ec2db98e9bb7310d26ad5d5d28d0794103474ab0197828c8de0",
+    "work/waymo-forecast/cover.png": "c0b03abda57663f923f35be333c8a80d5ab8d6e89d13e9a0c88ec6c29ca1ffa2",
+    "work/waymo-forecast/index.html": "e3c876d2fff7886daad091b7c82b7b8ce2aca0fd35cdc8c238194f46dda72c44"
+  }
 }

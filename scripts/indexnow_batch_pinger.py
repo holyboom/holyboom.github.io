@@ -51,22 +51,40 @@ def load_urls_from_sitemap(source: str) -> list[str]:
     return urls
 
 
+def load_excluded_urls(ssot_path: str, explicit_excludes: list[str]) -> set[str]:
+    excluded = {u.strip() for u in explicit_excludes if u and u.strip()}
+    if ssot_path:
+        ssot = json.loads(Path(ssot_path).read_text(encoding="utf-8"))
+        for entry in (*ssot.get("routes", []), *ssot.get("articles", [])):
+            if entry.get("indexnow_exclude") is True and entry.get("canonical_url"):
+                excluded.add(entry["canonical_url"].strip())
+    return excluded
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Batch IndexNow Submitter for Static & CMS Deployments (v1.3)")
+    ap = argparse.ArgumentParser(description="Batch IndexNow Submitter for Static & CMS Deployments (v1.4)")
     ap.add_argument("--sitemap", required=True, help="Local file path or HTTPS URL to sitemap.xml")
     ap.add_argument("--host", required=True, help="Canonical hostname, e.g. holyboom.github.io")
     ap.add_argument("--key", default="", help="32-char hex IndexNow key hosted at https://<host>/<key>.txt")
     ap.add_argument("--key-location", default="", help="Optional explicit keyLocation URL if not at root")
+    ap.add_argument("--ssot", default="", help="Optional path to site_seo_ssot.json honoring indexnow_exclude=true")
+    ap.add_argument("--exclude-url", action="append", default=[], help="Canonical URL to exclude from IndexNow batch (repeatable)")
     ap.add_argument("--verify-key-live", action="store_true", help="Verify key file is live over HTTPS before POST")
     ap.add_argument("--dry-run", action="store_true", help="Validate URL list and payload without network POST")
     ap.add_argument("--submit", action="store_true", help="Execute live POST to api.indexnow.org")
     args = ap.parse_args()
 
     expected_host = args.host.strip().lower()
-    urls = sorted(set(load_urls_from_sitemap(args.sitemap)))
-    bad = [u for u in urls if urllib.parse.urlsplit(u).netloc.lower() != expected_host]
+    raw_urls = sorted(set(load_urls_from_sitemap(args.sitemap)))
+    bad = [u for u in raw_urls if urllib.parse.urlsplit(u).netloc.lower() != expected_host]
     if bad:
         raise ValueError(f"Found {len(bad)} URLs in sitemap with netloc != '{expected_host}': {bad[:3]}")
+
+    excluded_set = load_excluded_urls(args.ssot, args.exclude_url)
+    urls = [u for u in raw_urls if u not in excluded_set]
+    excluded_count = len(raw_urls) - len(urls)
+    if not urls:
+        raise ValueError("Zero URLs remaining after IndexNow exclusion filter.")
 
     payload = {
         "host": args.host.strip(),
@@ -77,7 +95,10 @@ def main() -> None:
         payload["keyLocation"] = args.key_location
 
     if args.dry_run or not args.submit:
-        print(f"[INDEXNOW_DRY_RUN_PASS] Validated {len(urls)} canonical URLs for host '{expected_host}'.")
+        print(
+            f"[INDEXNOW_DRY_RUN_PASS] Validated {len(urls)} canonical URLs for host '{expected_host}' "
+            f"(excluded {excluded_count} held URLs)."
+        )
         return
 
     if not args.key or len(args.key) < 8:
@@ -96,7 +117,10 @@ def main() -> None:
         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": UA},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
-        print(f"[INDEXNOW_SUBMITTED] HTTP {resp.status} for {len(urls)} URLs on {expected_host}.")
+        print(
+            f"[INDEXNOW_SUBMITTED] HTTP {resp.status} for {len(urls)} URLs on {expected_host} "
+            f"(excluded {excluded_count} held URLs)."
+        )
 
 
 if __name__ == "__main__":

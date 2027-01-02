@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import argparse
 from collections import deque
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -28,6 +30,23 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+
+
+def check_not_future_iso(val: str, label: str, issues: list[str]) -> None:
+    raw = (val or "").strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            issues.append(f"{label}: timestamp {val!r} missing timezone offset")
+            return
+        dt_utc = dt.astimezone(timezone.utc)
+        now_utc = datetime.now(timezone.utc)
+        if dt_utc > now_utc + timedelta(seconds=60):
+            issues.append(f"{label}: future timestamp {val!r} exceeds now_utc ({now_utc.isoformat()})")
+    except ValueError as exc:
+        issues.append(f"{label}: invalid ISO timestamp {val!r} ({exc})")
 
 EXPECTED_ROUTES = (
     "/work/waymo-forecast/",
@@ -301,6 +320,8 @@ def main() -> int:
                 sitemap_locs.append(loc)
                 if lastmod_el is None or not lastmod_el.text or not ISO_DATETIME_RE.match(lastmod_el.text.strip()):
                     r02_issues.append(f"sitemap.xml invalid ISO DateTime lastmod for {loc}")
+                else:
+                    check_not_future_iso(lastmod_el.text.strip(), f"sitemap.xml:{loc}", r02_issues)
                 hl_map: dict[str, str] = {}
                 for xel in url_el.findall("xhtml:link", ns):
                     if xel.attrib.get("rel") == "alternate" and xel.attrib.get("hreflang"):
@@ -323,6 +344,8 @@ def main() -> int:
                 sitemap_pages_locs.append(loc)
                 if lastmod_el is None or not lastmod_el.text or not ISO_DATETIME_RE.match(lastmod_el.text.strip()):
                     r02_issues.append(f"sitemap-pages.xml invalid ISO DateTime lastmod for {loc}")
+                else:
+                    check_not_future_iso(lastmod_el.text.strip(), f"sitemap-pages.xml:{loc}", r02_issues)
     except Exception as exc:
         r02_issues.append(f"sitemap-pages.xml: {exc}")
 
@@ -479,6 +502,9 @@ def main() -> int:
         author_metas = [m.get("content", "") for m in doc.metas if m.get("name", "").lower() == "author"]
         if len(author_metas) != 1 or "Theerawee Rangram" not in author_metas[0]:
             r05_issues.append(f"{route}: missing or invalid <meta name='author'>")
+        og_site_names = [m.get("content", "") for m in doc.metas if m.get("property", "").lower() == "og:site_name"]
+        if og_site_names != ["Holyboom"]:
+            r05_issues.append(f"{route}: expected og:site_name='Holyboom', got {og_site_names}")
         author_links = [l.get("href", "") for l in doc.links if "author" in l.get("rel", "").lower().split()]
         if author_links != [expected_author_href]:
             r05_issues.append(f"{route}: expected <link rel='author' href='{expected_author_href}'>, got {author_links}")
@@ -515,6 +541,10 @@ def main() -> int:
         if dangling:
             r05_issues.append(f"{route}: dangling @id {dangling}")
 
+        ws_nodes = [n for n in walk_jsonld_nodes(parsed) if n.get("@type") == "WebSite" and "name" in n]
+        if not ws_nodes or any(w.get("name") != "Holyboom" for w in ws_nodes):
+            r05_issues.append(f"{route}: WebSite.name must equal 'Holyboom', got {[w.get('name') for w in ws_nodes]}")
+
         date_fields_checked = 0
         has_image_obj = False
         has_primary_image = False
@@ -531,6 +561,8 @@ def main() -> int:
                     val = str(node[df])
                     if not ISO_DATETIME_RE.match(val):
                         r05_issues.append(f"{route}: {nt} {df}={val!r} is not ISO 8601 DateTime")
+                    else:
+                        check_not_future_iso(val, f"{route}:{nt}.{df}", r05_issues)
         if date_fields_checked == 0:
             r05_issues.append(f"{route}: missing dateModified in JSON-LD")
         if not has_image_obj or not has_primary_image:
@@ -563,8 +595,20 @@ def main() -> int:
                 r05_issues.append(f"{route}: forbidden instagram.com in Person.sameAs")
 
         for sw_node in (n for n in walk_jsonld_nodes(parsed) if n.get("@type") == "SoftwareSourceCode"):
-            if sw_node.get("version") != "0.1.0":
-                r05_issues.append(f"{route}: SoftwareSourceCode.version={sw_node.get('version')!r} must match live release '0.1.0'")
+            if sw_node.get("version") != "0.2.0":
+                r05_issues.append(f"{route}: SoftwareSourceCode.version={sw_node.get('version')!r} must match live release '0.2.0'")
+
+    ssot_file = Path(__file__).resolve().parent / "data" / "site_seo_ssot.json"
+    if args.mode == "local" and ssot_file.is_file():
+        frozen_map = json.loads(ssot_file.read_text(encoding="utf-8")).get("frozen_files_sha256") or {}
+        for rel_p, exp_sha in sorted(frozen_map.items()):
+            fp = site_dir / rel_p
+            if not fp.is_file():
+                r05_issues.append(f"frozen artifact missing in {site_dir}: {rel_p}")
+            else:
+                act_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+                if act_sha != exp_sha.lower():
+                    r05_issues.append(f"frozen SHA-256 mismatch on {rel_p}: expected {exp_sha}, got {act_sha}")
 
     for json_endpoint in ("/profile/person.json", "/profile-schema.json"):
         try:
@@ -634,13 +678,18 @@ def main() -> int:
         upd_el = feed_root.find("a:updated", ns_atom)
         if upd_el is None or not upd_el.text or not ISO_DATETIME_RE.match(upd_el.text.strip()):
             r07_issues.append("feed.xml missing valid ISO 8601 <updated>")
+        else:
+            check_not_future_iso(upd_el.text.strip(), "feed.xml:updated", r07_issues)
         for ent in feed_root.findall("a:entry", ns_atom):
             link_el = ent.find("a:link", ns_atom)
             e_upd = ent.find("a:updated", ns_atom)
-            if link_el is not None and link_el.attrib.get("href"):
-                feed_entries.append(link_el.attrib["href"])
+            href = link_el.attrib.get("href", "") if link_el is not None else ""
+            if href:
+                feed_entries.append(href)
             if e_upd is None or not e_upd.text or not ISO_DATETIME_RE.match(e_upd.text.strip()):
                 r07_issues.append("feed.xml entry missing valid ISO 8601 <updated>")
+            else:
+                check_not_future_iso(e_upd.text.strip(), f"feed.xml:{href}", r07_issues)
         if sorted(feed_entries) != sorted(expected_urls):
             r07_issues.append(f"feed.xml entries mismatch: got {len(feed_entries)}, expected {len(expected_urls)}")
     except Exception as exc:
@@ -673,6 +722,8 @@ def main() -> int:
                 if exc.code != 404:
                     r08_issues.append(f"__rank1_404_probe__ returned HTTP {exc.code}, expected 404")
                 raw_404 = exc.read().decode("utf-8", errors="replace")
+        if "16 canonical public routes." not in raw_404 or "14 canonical public routes." in raw_404:
+            r08_issues.append("404.html must display accurate '16 canonical public routes.' count")
         p404 = RouteDocParser()
         p404.feed(raw_404)
         robots_404 = [m.get("content", "").lower() for m in p404.metas if m.get("name", "").lower() == "robots"]

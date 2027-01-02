@@ -47,13 +47,22 @@ const fs = require('fs');
   check('kinetic-headings-whitelisted', initSnap.eng.kineticHeadings.length === 5 && initSnap.h1Label === 'Make the unlikely work.' && !initSnap.aboutTouched && !initSnap.connectTouched, { headings: initSnap.eng.kineticHeadings, h1Label: initSnap.h1Label });
   check('desktop-no-overflow', !initSnap.overflow);
 
+  const waitOrRecordError = async (label, promise) => {
+   try {
+    await promise;
+   } catch (err) {
+    const msg = String(err && err.message ? err.message : err);
+    if (!msg.includes('Timeout')) errors.push(`${label}: ${msg}`);
+   }
+  };
+
   // Brain-tap shockwave + live RMS > 0 coupling
   await page.locator('.brain-trigger[data-brain-target="hero"]').click({ force: true });
-  await page.waitForFunction(() => window.HolyMindAudio?.readMasterRms() > 0, undefined, { timeout: 1500 }).catch(() => {});
+  await waitOrRecordError('brain-tap-rms', page.waitForFunction(() => window.HolyMindAudio?.readMasterRms() > 0, undefined, { timeout: 1500 }));
   const afterTap = await page.evaluate(() => ({
-   shock: window.HolyMindEngine.snapshot().lastShock,
-   audioActive: window.HolyMindEngine.snapshot().audioActive,
-   rms: window.HolyMindAudio.readMasterRms()
+   shock: window.HolyMindEngine?.snapshot().lastShock,
+   audioActive: window.HolyMindEngine?.snapshot().audioActive,
+   rms: window.HolyMindAudio?.readMasterRms()
   }));
   check('brain-tap-triggers-gpu-shockwave', !!afterTap.shock && afterTap.shock.x > 0.3 && afterTap.shock.x < 1.0, afterTap);
   check('audio-wave-activates-with-live-rms', afterTap.audioActive === true && afterTap.rms > 0, { audioActive: afterTap.audioActive, rms: afterTap.rms });
@@ -64,12 +73,12 @@ const fs = require('fs');
    const top = document.getElementById('what-i-do').getBoundingClientRect().top + scrollY;
    scrollTo({ top, behavior: 'instant' });
   });
-  await page.waitForFunction(() => !window.HolyMindEngine.snapshot().running, undefined, { timeout: 3500 }).catch(() => {});
+  await waitOrRecordError('zero-volume-idle', page.waitForFunction(() => !window.HolyMindEngine?.snapshot().running, undefined, { timeout: 3500 }));
   const zeroVolBefore = await page.evaluate(() => ({
-   audioActive: window.HolyMindEngine.snapshot().audioActive,
-   rms: window.HolyMindAudio.readMasterRms(),
-   running: window.HolyMindEngine.snapshot().running,
-   draws: window.HolyMindEngine.snapshot().drawCount
+   audioActive: window.HolyMindEngine?.snapshot().audioActive,
+   rms: window.HolyMindAudio?.readMasterRms(),
+   running: window.HolyMindEngine?.snapshot().running,
+   draws: window.HolyMindEngine?.snapshot().drawCount
   }));
   await page.waitForTimeout(400);
   const zeroVolAfter = await page.evaluate(() => window.HolyMindEngine.snapshot().drawCount);

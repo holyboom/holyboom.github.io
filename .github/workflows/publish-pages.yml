@@ -41,7 +41,7 @@ jobs:
           python3 scripts/seo_geo_bundle_auditor.py --mode local --site-dir dist --base-url https://holyboom.github.io --max-html-bytes 100000 --require-llms-full
           python3 scripts/seo_rank1_verifier.py --mode local --site-dir dist --base-url https://holyboom.github.io
           python3 scripts/verify-sov-ledger.py
-          python3 scripts/indexnow_batch_pinger.py --sitemap dist/sitemap.xml --host holyboom.github.io --key e0ad7af3e67c2e99f62f08ac4b786ec5 --dry-run
+          python3 scripts/indexnow_batch_pinger.py --sitemap dist/sitemap.xml --host holyboom.github.io --key e0ad7af3e67c2e99f62f08ac4b786ec5 --ssot scripts/data/site_seo_ssot.json --dry-run
       - name: Install browser test dependencies
         run: |
           npm ci
@@ -123,4 +123,4 @@ jobs:
             echo "Waiting 10s for GitHub Pages CDN edge propagation (attempt $attempt/6)..."
             sleep 10
           done
-          python3 scripts/indexnow_batch_pinger.py --sitemap https://holyboom.github.io/sitemap.xml --host holyboom.github.io --key e0ad7af3e67c2e99f62f08ac4b786ec5 --submit || echo "::warning::IndexNow endpoint transient status; deploy remains valid."
+          python3 scripts/indexnow_batch_pinger.py --sitemap https://holyboom.github.io/sitemap.xml --host holyboom.github.io --key e0ad7af3e67c2e99f62f08ac4b786ec5 --ssot scripts/data/site_seo_ssot.json --submit || echo "::warning::IndexNow endpoint transient status; deploy remains valid."

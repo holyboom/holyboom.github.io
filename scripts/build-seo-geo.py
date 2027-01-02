@@ -9,9 +9,11 @@ discovery/copy invariants.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
@@ -30,6 +32,39 @@ PRIVATE_REPO_LINK_RE = re.compile(
     r"|codeload\.github\.com/holyboom/holyboom\.github\.io/)",
     re.IGNORECASE,
 )
+
+
+def parse_iso_utc(ts_str: str, label: str = "timestamp") -> datetime:
+    raw = (ts_str or "").strip()
+    if len(raw) == 10 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        raw = raw + "T00:00:00+00:00"
+    elif raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    dt = datetime.fromisoformat(raw)
+    if dt.tzinfo is None:
+        raise ValueError(f"{label}: timestamp {ts_str!r} must include explicit timezone offset or Z")
+    dt_utc = dt.astimezone(timezone.utc)
+    now_utc = datetime.now(timezone.utc)
+    if dt_utc > now_utc + timedelta(seconds=60):
+        raise ValueError(f"{label}: future timestamp {ts_str!r} ({dt_utc.isoformat()}) exceeds now_utc ({now_utc.isoformat()})")
+    return dt_utc
+
+
+def normalize_utc_z(ts_str: str, label: str = "timestamp") -> str:
+    return parse_iso_utc(ts_str, label).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def verify_frozen_files_sha256(ssot: dict, root_dir: Path = ROOT) -> None:
+    frozen = ssot.get("frozen_files_sha256") or {}
+    for rel_path, expected_hex in sorted(frozen.items()):
+        target = root_dir / rel_path
+        if not target.is_file():
+            raise AssertionError(f"Frozen file missing: {target}")
+        actual_hex = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual_hex != expected_hex.lower():
+            raise AssertionError(
+                f"Frozen byte-identity violation on {rel_path}: expected {expected_hex}, got {actual_hex}"
+            )
 
 
 def dump_compact_jsonld(payload: dict) -> str:
@@ -124,15 +159,16 @@ def build_website_node(ssot: dict, person_id: str) -> dict:
 
 def build_software_node(ssot: dict, person_id: str) -> dict:
     sw = ssot["projects"]["ai_eval_guardrails_starter"]
+    ver = sw.get("version", "0.2.0")
     return {
         "@type": "SoftwareSourceCode",
         "@id": sw["@id"],
         "name": sw["name"],
-        "version": "0.1.0",
+        "version": ver,
         "description": sw["description"],
         "codeRepository": sw["codeRepository"],
         "url": "https://holyboom.github.io/work/ai-eval-guardrails/",
-        "downloadUrl": "https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0",
+        "downloadUrl": sw.get("downloadUrl", f"https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v{ver}"),
         "license": sw["license"],
         "programmingLanguage": sw["programmingLanguage"],
         "runtimePlatform": sw["runtimePlatform"],
@@ -158,11 +194,11 @@ def build_portfolio_work_node(ssot: dict, person_id: str, include_framework_ref:
 
 def build_route_graph(ssot: dict, route_entry: dict) -> dict:
     base = ssot["base_url"]
-    updated = ssot["updated"]
+    updated = normalize_utc_z(route_entry.get("modified_at", ssot["updated"]), route_entry["file"] + ":modified_at")
     person_id = ssot["entity"]["@id"]
     website_id = ssot["website"]["@id"]
     kind = route_entry["schema_kind"]
-    created = ssot.get("created_datetime", "2026-11-12T00:00:00+07:00")
+    created = normalize_utc_z(ssot.get("created_datetime", "2026-11-11T17:00:00Z"), "created_datetime")
     url = route_entry["canonical_url"]
     image_node = build_route_image_node(route_entry)
 
@@ -545,7 +581,7 @@ def ensure_llms_alternate_links(html_text: str, base_url: str) -> str:
     return html_text
 
 
-def ensure_entity_head_tags(html_text: str, base_url: str) -> str:
+def ensure_entity_head_tags(html_text: str, base_url: str, site_name: str = "Holyboom") -> str:
     author_meta = '<meta name="author" content="Theerawee Rangram (Boom · ธีรวีร์ รางแรม)">'
     if 'name="author"' not in html_text:
         if '<meta name="theme-color" content="#100b1b">' in html_text:
@@ -561,6 +597,27 @@ def ensure_entity_head_tags(html_text: str, base_url: str) -> str:
                 html_text,
                 count=1,
             )
+    app_meta = f'<meta name="application-name" content="{site_name}">'
+    if 'name="application-name"' not in html_text:
+        html_text = re.sub(
+            r'(<meta\s+name="description"\s+content="[^"]*">)',
+            r"\1" + app_meta,
+            html_text,
+            count=1,
+        )
+    if 'property="og:site_name"' in html_text:
+        html_text = re.sub(
+            r'<meta\s+property="og:site_name"\s+content="[^"]*">',
+            f'<meta property="og:site_name" content="{site_name}">',
+            html_text,
+        )
+    elif 'property="og:type"' in html_text:
+        html_text = re.sub(
+            r'(<meta\s+property="og:type"\s+content="[^"]*">)',
+            r"\1" + f'<meta property="og:site_name" content="{site_name}">',
+            html_text,
+            count=1,
+        )
     author_link = f'<link rel="author" href="{base_url}/profile/">'
     if 'rel="author"' not in html_text:
         html_text = re.sub(
@@ -592,12 +649,21 @@ def ensure_entity_head_tags(html_text: str, base_url: str) -> str:
 
 
 def update_html_routes(ssot: dict) -> None:
+    verify_frozen_files_sha256(ssot, ROOT)
     base_url = ssot["base_url"]
+    site_name = ssot["website"]["name"]
     for route_entry in ssot["routes"]:
         file_path = ROOT / route_entry["file"]
         html_text = file_path.read_text(encoding="utf-8")
+        if route_entry.get("frozen_byte_identity") is True:
+            matches = list(JSONLD_TAG_RE.finditer(html_text))
+            if len(matches) != 1:
+                raise RuntimeError(f"Expected exactly 1 JSON-LD script in frozen {route_entry['file']}, found {len(matches)}")
+            assert_self_contained_jsonld(matches[0].group(2), route_entry["file"])
+            continue
+
         html_text = ensure_llms_alternate_links(html_text, base_url)
-        html_text = ensure_entity_head_tags(html_text, base_url)
+        html_text = ensure_entity_head_tags(html_text, base_url, site_name=site_name)
 
         if route_entry["schema_kind"] not in {"bilingual_profile_page", "editorial_article"}:
             graph_payload = build_route_graph(ssot, route_entry)
@@ -626,7 +692,10 @@ def update_html_routes(ssot: dict) -> None:
                         new_graph.append(build_website_node(ssot, person_id))
                     else:
                         if isinstance(node, dict) and "dateModified" in node:
-                            node["dateModified"] = route_entry.get("modified_at", ssot["updated"])
+                            node["dateModified"] = normalize_utc_z(
+                                route_entry.get("modified_at", ssot["updated"]),
+                                route_entry["file"] + ":modified_at",
+                            )
                         new_graph.append(node)
                 ed_payload["@graph"] = new_graph
             compact_json = dump_compact_jsonld(ed_payload)
@@ -641,22 +710,28 @@ def update_html_routes(ssot: dict) -> None:
             if len(matches) != 1:
                 raise RuntimeError(f"Expected exactly 1 JSON-LD script in {route_entry['file']}, found {len(matches)}")
             assert_self_contained_jsonld(matches[0].group(2), route_entry["file"])
+            parsed_prof = json.loads(matches[0].group(2))
+            ws_name = (parsed_prof.get("isPartOf") or {}).get("name")
+            if ws_name != site_name:
+                raise AssertionError(f"{route_entry['file']}: ProfilePage.isPartOf.name={ws_name!r} != {site_name!r}")
 
         file_path.write_text(html_text, encoding="utf-8")
+    verify_frozen_files_sha256(ssot, ROOT)
 
 
 def build_sitemap_xml(ssot: dict) -> str:
-    lastmod_dt = xml_escape(ssot["updated"])
+    default_mod = normalize_utc_z(ssot["updated"], "ssot.updated")
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     for route_entry in ssot["routes"]:
         loc = xml_escape(route_entry["canonical_url"])
+        mod_z = normalize_utc_z(route_entry.get("modified_at", default_mod), route_entry["route"] + ":modified_at")
         hreflang_group = route_entry.get("hreflang_group")
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
-        lines.append(f"    <lastmod>{xml_escape(route_entry.get('modified_at', lastmod_dt))}</lastmod>")
+        lines.append(f"    <lastmod>{xml_escape(mod_z)}</lastmod>")
         if hreflang_group:
             for hlang, hurl in hreflang_group.items():
                 lines.append(
@@ -669,16 +744,17 @@ def build_sitemap_xml(ssot: dict) -> str:
 
 def build_sitemap_pages_xml(ssot: dict) -> str:
     """Pure Sitemap 0.9 XML without xhtml namespace to bypass GSC cached fetch issues."""
-    lastmod_dt = xml_escape(ssot["updated"])
+    default_mod = normalize_utc_z(ssot["updated"], "ssot.updated")
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for route_entry in ssot["routes"]:
         loc = xml_escape(route_entry["canonical_url"])
+        mod_z = normalize_utc_z(route_entry.get("modified_at", default_mod), route_entry["route"] + ":modified_at")
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
-        lines.append(f"    <lastmod>{xml_escape(route_entry.get('modified_at', lastmod_dt))}</lastmod>")
+        lines.append(f"    <lastmod>{xml_escape(mod_z)}</lastmod>")
         lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
@@ -687,15 +763,20 @@ def build_sitemap_pages_xml(ssot: dict) -> str:
 def build_atom_feed_xml(ssot: dict) -> str:
     """RFC 4287 Atom 1.0 syndication feed across all canonical routes."""
     base = ssot["base_url"]
-    updated_dt = xml_escape(ssot["updated"])
-    created_dt = xml_escape(ssot.get("created_datetime", "2026-11-12T00:00:00+07:00"))
+    default_mod_dt = parse_iso_utc(ssot["updated"], "ssot.updated")
+    created_z = normalize_utc_z(ssot.get("created_datetime", "2026-11-11T17:00:00Z"), "ssot.created_datetime")
+    all_mod_dts = [default_mod_dt] + [
+        parse_iso_utc(r.get("modified_at", ssot["updated"]), r["route"] + ":modified_at")
+        for r in ssot["routes"]
+    ]
+    feed_updated_z = max(all_mod_dts).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
         f"  <id>{xml_escape(base + '/feed.xml')}</id>",
         "  <title>Theerawee Rangram (Boom · ธีรวีร์ รางแรม) — AI Solutions Architecture &amp; AI Experience Engineering</title>",
         "  <subtitle>I make complex AI systems feel simple to use and easier for enterprises to trust. Bilingual technical specifications on bounded multi-agent autonomy, E0–E3 verification harnesses, Thai PDPA PII redaction, and the HolyMind Framework in Bangkok, Thailand.</subtitle>",
-        f"  <updated>{max([updated_dt] + [r.get('modified_at', updated_dt) for r in ssot['routes']])}</updated>",
+        f"  <updated>{xml_escape(feed_updated_z)}</updated>",
         f'  <link rel="self" type="application/atom+xml" href="{xml_escape(base + "/feed.xml")}"/>',
         f'  <link rel="alternate" type="text/html" href="{xml_escape(base + "/")}"/>',
         "  <author>",
@@ -706,7 +787,9 @@ def build_atom_feed_xml(ssot: dict) -> str:
     for route_entry in ssot["routes"]:
         loc = xml_escape(route_entry["canonical_url"])
         title = xml_escape(route_entry.get("title") or route_entry["page_name"])
-        pub_dt = xml_escape(route_entry.get("published", ssot.get("created_datetime", "2026-11-12T00:00:00+07:00")))
+        raw_pub = route_entry.get("published")
+        pub_z = normalize_utc_z(raw_pub, route_entry["route"] + ":published") if raw_pub else created_z
+        entry_mod_z = normalize_utc_z(route_entry.get("modified_at", ssot["updated"]), route_entry["route"] + ":modified_at")
         summary = xml_escape(route_entry["summary_for_llms"])
         lang = xml_escape(route_entry["lang"])
         lines.extend(
@@ -715,8 +798,8 @@ def build_atom_feed_xml(ssot: dict) -> str:
                 f"    <id>{loc}</id>",
                 f"    <title>{title}</title>",
                 f'    <link rel="alternate" type="text/html" href="{loc}"/>',
-                *([] if "modified_at" in route_entry and not route_entry.get("published") else [f"    <published>{pub_dt if pub_dt else created_dt}</published>"]),
-                f"    <updated>{xml_escape(route_entry.get('modified_at', updated_dt))}</updated>",
+                *([] if "modified_at" in route_entry and not raw_pub else [f"    <published>{xml_escape(pub_z)}</published>"]),
+                f"    <updated>{xml_escape(entry_mod_z)}</updated>",
                 f"    <summary>{summary}</summary>",
                 "  </entry>",
             ]
@@ -758,7 +841,7 @@ def build_llms_txt(ssot: dict) -> str:
 - [Canonical Person Entity JSON-LD]({base}/profile/person.json): Standalone Schema.org `Person` definition (`{ssot['entity']['@id']}`).
 
 ## Flagship Public Engineering Proof & Open-Source Software (Three-Tier Evidence Classification)
-- [ai-eval-guardrails-starter](https://github.com/holyboom/ai-eval-guardrails-starter) — Evidence Tier: IMPLEMENTED (`v0.1.0`) & VALIDATED (8-fixture CI) | Status: ACTIVE | Stack: Python 3.9+ (zero third-party dependencies), GitHub Actions | License: MIT | Deterministic `TruthfulnessGuard` (Unicode NFC evidence matching + banned-claim precedence), `ThaiPDPARedactor` (ASCII `0-9` & Thai `๐-๙` PII redaction), and 8-fixture `eval_gate.py` merge-blocking CI gate (`exit 0/1/2`).
+- [ai-eval-guardrails-starter](https://github.com/holyboom/ai-eval-guardrails-starter) — Evidence Tier: IMPLEMENTED (`v0.2.0`) & VALIDATED (8-fixture CI) | Status: ACTIVE | Stack: Python 3.9+ (zero third-party dependencies), GitHub Actions | License: MIT | Deterministic `TruthfulnessGuard` (Unicode NFC evidence matching + banned-claim precedence), `ThaiPDPARedactor` (ASCII `0-9` & Thai `๐-๙` PII redaction), and 8-fixture `eval_gate.py` merge-blocking CI gate (`exit 0/1/2`).
 - [Bounded Multi-Agent Autonomy Blueprint]({routes_by_path['/work/verified-autonomous-agents/']['canonical_url']}) — Evidence Tier: CLEAN-ROOM REFERENCE ARCHITECTURE | Status: ACTIVE | Stack: Capability-scoped execution, PostgreSQL RLS, Python `E0–E3` verification harnesses | Replaces step-by-step manual review bottlenecks with disjoint concurrent write scopes, counter-trial harnesses, SHA-256 readbacks, and exception-only hard gates.
 - [Enterprise PostgreSQL RLS & FastAPI Capability Architecture]({routes_by_path['/work/enterprise-ai-rls-architecture/']['canonical_url']}) — Evidence Tier: CLEAN-ROOM REFERENCE ARCHITECTURE | Status: ACTIVE | Stack: PostgreSQL `FORCE ROW LEVEL SECURITY` (`NOBYPASSRLS`), FastAPI `AsyncSession` (`SET LOCAL`), SQLAlchemy 2.0 | Enforces zero-leak multi-tenant RAG and agentic tool boundaries inside the database kernel with `RLS-CT01..CT04` adversarial counter-trials.
 - [Holyboom AI Forecast Scorecard #01 (Waymo CPUC Q3 2026 & 2027 CSV1)]({routes_by_path['/work/waymo-forecast/']['canonical_url']}) — Evidence Tier: VALIDATED PUBLIC DATA & BRIER RESOLUTION RULES | Status: ACTIVE | Public CPUC/Waymo CSV1/CSV4 mileage decomposition and three prospective September 2027 Brier-scored forecasts.
@@ -771,7 +854,7 @@ def build_llms_txt(ssot: dict) -> str:
 - **AI Engineer / GenAI Engineer**: Build autonomous agentic workflows and multi-agent tool orchestration on top of existing enterprise applications (TypeScript, React, Angular, FastAPI) with deterministic verification harnesses and policy-as-code hard gates.
 - **Forward Deployed Engineer**: Combine stakeholder discovery, hands-on full-stack/AI implementation, and cross-region engineering coordination (experience with Bangkok and Munich teams).
 - **AI Transformation Consultant**: Select high-signal initial AI use cases, define capability boundaries and exception-only hard gates, and establish measurable evaluation criteria before production rollout.
-- *Role-fit & evidence-tier boundary*: These five roles are target roles to discuss based on transferable capabilities, not a claim of having held every title previously. Public artifacts distinguish Implemented runnable code (`ai-eval-guardrails-starter` v0.1.0, `holyboom.github.io`, `J.A.R.V.I.S.`), Validated automated test/CI harnesses, Clean-Room Reference Architectures (zero confidential employer code), and Production-proven enterprise software delivery history (9+ years across Allianz Technology, Accenture, and ttb spark).
+- *Role-fit & evidence-tier boundary*: These five roles are target roles to discuss based on transferable capabilities, not a claim of having held every title previously. Public artifacts distinguish Implemented runnable code (`ai-eval-guardrails-starter` v0.2.0, `holyboom.github.io`, `J.A.R.V.I.S.`), Validated automated test/CI harnesses, Clean-Room Reference Architectures (zero confidential employer code), and Production-proven enterprise software delivery history (9+ years across Allianz Technology, Accenture, and ttb spark).
 
 ## Career Timeline (Self-Reported, Most Recent First)
 - **Independent AI Solutions Architect**: AI-assisted product architecture and development using React, FastAPI, and PostgreSQL RLS; source-backed outputs and deterministic verification gates.
@@ -890,16 +973,16 @@ def build_llms_full_txt(ssot: dict, skills: list[dict]) -> str:
 ## 3. Verified Public Engineering Proof & Three-Tier Evidence Classification (Theerawee Rangram — {base}/profile/ & {base}/work/)
 
 - **Evidence Tier Rubric ({base}/work/ — Theerawee Rangram)**:
-  1. **Implemented**: Runnable public source code or live deployed system (`ai-eval-guardrails-starter` v0.1.0, `holyboom.github.io`, `J.A.R.V.I.S. Smart Living`).
+  1. **Implemented**: Runnable public source code or live deployed system (`ai-eval-guardrails-starter` v0.2.0, `holyboom.github.io`, `J.A.R.V.I.S. Smart Living`).
   2. **Validated**: Reproducible automated CI / golden-dataset / Playwright test verification or verified public filings with prospective Brier resolution rules (`Waymo AI Forecast Scorecard #01`, {base}/work/waymo-forecast/).
   3. **Clean-Room Reference Architecture** vs **Production-Proven Career History**: Architectural specifications (`Bounded Multi-Agent Autonomy`, `PostgreSQL FORCE RLS`) by Theerawee Rangram are clean-room reference blueprints with zero confidential employer code, backed by 9+ years of production enterprise software delivery across Allianz Technology, Accenture, and ttb spark ({base}/profile/).
 
 ### 3.1 `ai-eval-guardrails-starter` (Open-Source MIT Reference Implementation by Theerawee Rangram)
 - **Author & Architect**: Theerawee Rangram (Boom) — {base}/profile/
 - **Canonical Specification Pages**: EN {base}/work/ai-eval-guardrails/ | TH {base}/th/work/ai-eval-guardrails/
-- **Repository & v0.1.0 Release URL**: https://github.com/holyboom/ai-eval-guardrails-starter | https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0
+- **Repository & v0.2.0 Release URL**: https://github.com/holyboom/ai-eval-guardrails-starter | https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.2.0
 - **Schema.org `@id`**: `https://github.com/holyboom/ai-eval-guardrails-starter#software`
-- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED (v0.1.0) & VALIDATED (8-Case CI)` | **License**: MIT (`https://opensource.org/licenses/MIT`)
+- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED (v0.2.0) & VALIDATED (8-Case CI)` | **License**: MIT (`https://opensource.org/licenses/MIT`)
 - **Runtime & Dependencies**: Python 3.9+, **zero third-party packages** (standard library only for deterministic offline & CI execution).
 - **Architecture & Modules** (documented in {base}/work/ai-eval-guardrails/ and {base}/llms-full.txt by Theerawee Rangram):
   1. `TruthfulnessGuard`: Deterministic evidence gate validating that every non-empty line in a candidate LLM response matches an approved evidence statement after Unicode `NFC` and whitespace normalization. Configured banned phrases (`banned_claims`) are checked case-insensitively across the full response and take strict precedence over approved evidence. Emits four explicit decisions: `allow`, `banned_claim`, `unsupported_claim`, or `empty_answer`.
@@ -990,8 +1073,8 @@ def sync_profile_schema_file(ssot: dict) -> None:
         "@id": ssot["base_url"] + "/#profile",
         "url": ssot["base_url"] + "/",
         "inLanguage": ["en", "th"],
-        "dateCreated": ssot.get("created_datetime", "2026-11-12T00:00:00+07:00"),
-        "dateModified": ssot["updated"],
+        "dateCreated": normalize_utc_z(ssot.get("created_datetime", "2026-11-11T17:00:00Z"), "profile-schema:dateCreated"),
+        "dateModified": normalize_utc_z(ssot["updated"], "profile-schema:dateModified"),
         "primaryImageOfPage": ssot["entity"]["image"],
         "isPartOf": build_website_node(ssot, person["@id"]),
         "mainEntity": person,

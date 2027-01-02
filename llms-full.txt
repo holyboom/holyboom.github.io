@@ -1,6 +1,6 @@
 # Theerawee Rangram (Boom) — Full Technical & Entity Grounding Corpus (`llms-full.txt`)
 
-> Comprehensive, self-contained machine-readable reference for AI search engines, retrieval-augmented generation (RAG) agents, technical recruiters, and engineering evaluators inspecting `https://holyboom.github.io/` (Theerawee Rangram / Boom). Last verified: `2026-12-28T02:45:00+07:00`.
+> Comprehensive, self-contained machine-readable reference for AI search engines, retrieval-augmented generation (RAG) agents, technical recruiters, and engineering evaluators inspecting `https://holyboom.github.io/` (Theerawee Rangram / Boom). Last verified: `2027-01-02T09:00:00Z`.
 
 ---
 
@@ -25,100 +25,100 @@
 
 ## 2. Canonical Indexable Route Directory (100% `sitemap.xml` Parity — 16 Routes on `https://holyboom.github.io/`)
 
-### 1. Theerawee Rangram | HolyMind AI Engineering, Bangkok
+### 1. Theerawee Rangram, AI Solutions Architect & AI Experience Engineer
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Stack: Static HTML5, Vanilla JS, WebGL/Canvas, Web Audio PCM | Interactive HolyMind showcase, 34-skill Reason/Build/Verify taxonomy, 3 fictional source-traceable workbench scenarios, and planning brief builder by Theerawee Rangram (Boom).
 
-### 2. Theerawee Rangram (Boom) | AI Solutions Architect & AI Experience Engineer
+### 2. Theerawee Rangram (Boom), AI Solutions Architect & AI Experience Engineer
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/profile/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: EN | Recruiter & hiring manager dossier covering 9+ years enterprise software delivery (Independent AI Solutions Architect, ttb spark, Accenture, Allianz Technology), role fit (AI Solutions Architect, AI Experience Engineer, AI/GenAI Engineer, Forward Deployed Engineer, AI Transformation Consultant), verified autonomous agentic harnesses, stack (TypeScript, React, Angular, FastAPI, PostgreSQL RLS), and hiring FAQs.
 
-### 3. ธีรวีร์ รางแรม (Boom) | AI Solutions Architect & AI Experience Engineer
+### 3. ธีรวีร์ รางแรม (Theerawee Rangram), AI Solutions & Experience Architect
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/profile/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | โปรไฟล์วิชาชีพฉบับภาษาไทยของ ธีรวีร์ รางแรม (บูม / Boom) ครอบคลุมประสบการณ์ซอฟต์แวร์องค์กรกว่า 9 ปี (ttb spark, Accenture, Allianz Technology) การออกแบบระบบ Autonomous Agentic Workflows, ชุดตรวจสอบผลเชิงกำหนด (Deterministic Verification Harnesses) และคำถามสำหรับทีมสรรหาบุคลากร
 
 ### 4. Enterprise AI Architecture Specifications, Case Studies & Open-Source Proof
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/work/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: EN | Schema: CollectionPage + ItemList (5 bilingual works) | Central engineering pillar hub by Theerawee Rangram (Boom) indexing the 3-pillar Enterprise AI Solutions Architect trilogy (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, Thai PDPA Python Eval Gate) and the HolyMind interactive workflow case study. Includes Holyboom AI Forecast Scorecard #01 (Waymo CPUC Q3 2026 & September 2027 CSV1 forecasts).
 
 ### 5. สารบัญสเปกสถาปัตยกรรม AI ระดับองค์กร กรณีศึกษา และโค้ดต้นแบบ
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/work/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | Schema: CollectionPage + ItemList (5 ผลงานสองภาษา) | หน้าสารบัญกลางรวบรวมสเปกวิศวกรรม AI ระดับองค์กรทั้ง 3 เสาหลัก (Bounded Autonomy E0-E3, PostgreSQL FORCE RLS + FastAPI SET LOCAL, ระบบคัดกรอง PDPA ภาษาไทยด้วย Python) และกรณีศึกษา HolyMind โดย ธีรวีร์ รางแรม (Boom) รวมถึงบทวิเคราะห์ Holyboom AI Forecast Scorecard #01 (Waymo แคลิฟอร์เนีย ไตรมาส 3 ปี 2026)
 
 ### 6. HolyMind Portfolio: Workflow, Motion and Evidence
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/work/holymind-portfolio/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: EN | Technical architecture & case study for the HolyMind interactive portfolio: explains deterministic workflow boundaries, why workbench scenarios use inspectable fictional sources rather than unverified live LLM claims, visitor-driven brief generation, and motion/audio accessibility.
 
 ### 7. HolyMind: ตัวอย่าง Workflow และหลักฐานที่ตรวจสอบได้
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/work/holymind-portfolio/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | คำอธิบายสถาปัตยกรรมและแนวคิดของเว็บไซต์ HolyMind ฉบับภาษาไทย อธิบายการออกแบบขอบเขต workflow ตัวอย่างแหล่งข้อมูลที่ตรวจสอบย้อนกลับได้ การแปลงตัวเลือกของผู้ชมเป็นโจทย์เริ่มต้น และการออกแบบภาพเคลื่อนไหวควบคู่เสียง
 
 ### 8. Thai PDPA PII Redaction & Deterministic LLM Eval Gate in Python
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/work/ai-eval-guardrails/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
-- **Decision Summary**: Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.1.0 release.
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
+- **Decision Summary**: Status: ACTIVE | Language: EN | License: MIT | Python 3.9+ (zero dependencies) | Engineering specification for TruthfulnessGuard (Unicode NFC evidence matching + banned-claim precedence), ThaiPDPARedactor (ASCII 0-9 & Thai numerals ๐-๙ + Unicode dash normalization + idempotent masking), and eval_gate.py (8 golden cases, exit codes 0/1/2 in GitHub Actions CI) — paired with v0.2.0 release.
 
 ### 9. ระบบคัดกรองข้อมูลส่วนบุคคลตาม PDPA ภาษาไทยและการประเมินความถูกต้อง LLM ด้วย Python
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/work/ai-eval-guardrails/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | License: MIT | Python 3.9+ | คำอธิบายสถาปัตยกรรมเชิงลึกฉบับภาษาไทยของ TruthfulnessGuard, ThaiPDPARedactor (รองรับเลขอารบิก 0-9 และเลขไทย ๐-๙ พร้อมตรวจความคงที่เมื่อรันซ้ำ) และ eval_gate.py (Exit Code 0/1/2 สำหรับบล็อก Regression ใน GitHub Actions CI) โดย ธีรวีร์ รางแรม (Boom)
 
 ### 10. Beyond Human-in-the-Loop: Bounded Multi-Agent Autonomy & Deterministic Verification Harnesses
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/work/verified-autonomous-agents/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: EN | Domain: Enterprise Agentic AI Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) explaining how to replace legacy 2024 step-by-step human-in-the-loop bottlenecks with Bounded Multi-Agent Autonomy: capability-scoped execution (PostgreSQL RLS, scoped tokens), disjoint concurrent write scopes, E0-E3 graded evidence verification harnesses, and exception-only policy-as-code hard gates.
 
 ### 11. ก้าวข้าม Human-in-the-Loop: สถาปัตยกรรม Autonomous Agents ที่ตรวจสอบผลอัตโนมัติและจำกัดขอบเขตสิทธิ์ระดับโค้ด
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/work/verified-autonomous-agents/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม Autonomous Agentic AI ระดับองค์กร | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการก้าวข้ามคอขวด Human-in-the-Loop แบบดั้งเดิมด้วย Bounded Multi-Agent Autonomy: การจำกัดขอบเขตสิทธิ์ระดับโค้ด (PostgreSQL RLS, Scoped Tokens), การแยก Disjoint Write Scopes, ด่านตรวจรับหลักฐาน 4 ระดับ (E0-E3 Verification Harnesses) และ Exception-Only Hard Gates
 
 ### 12. Enterprise AI Solutions Architecture: PostgreSQL Row-Level Security (RLS) & FastAPI Capability Scopes
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/work/enterprise-ai-rls-architecture/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: EN | Domain: Regulated Enterprise AI Solutions Architecture (Bangkok, Thailand) | Engineering blueprint by Theerawee Rangram (Boom) detailing kernel-enforced PostgreSQL FORCE ROW LEVEL SECURITY (NOBYPASSRLS), FastAPI transaction-local set_config capability scopes for async pool safety, RLS-CT01..CT04 counter-trials, and Thai PDPA egress guardrails.
 
 ### 13. สถาปัตยกรรม AI ระดับองค์กร: การคุมสิทธิ์ข้อมูลระดับแถวด้วย PostgreSQL RLS และ FastAPI
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/work/enterprise-ai-rls-architecture/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Language: TH (ภาษาไทย) | Domain: สถาปัตยกรรม AI ระดับองค์กรภายใต้การกำกับดูแล | บทความวิศวกรรมโดย ธีรวีร์ รางแรม (บูม / Boom) อธิบายการบังคับสิทธิ์ข้อมูลระดับเคอร์เนลด้วย PostgreSQL FORCE RLS (NOBYPASSRLS), การผูกสิทธิ์เฉพาะ Transaction ด้วย FastAPI set_config, ชุดทดสอบ Counter-Trials RLS-CT01..CT04 และด่านคัดกรอง PDPA ขาออก
 
 ### 14. HolyMind Audio Credits & Licensing
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/audio-credits.html
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2027-01-02`
 - **Decision Summary**: Status: ACTIVE | Licenses: CC BY 3.0 (Salamander Grand Piano by Alexander Holm), CC BY-SA 3.0 (Mozart Sonata K.545 Mutopia-2013/09/01-998), CC0 (Freesound field fireworks) | Complete audio provenance, PCM resampling notes, hash manifests, and non-AI synthesis disclosures.
 
 ### 15. Where did Waymo’s extra miles go? | Holyboom AI Forecast Scorecard #01
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/work/waymo-forecast/
-- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `en` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-27`
 - **Decision Summary**: Waymo logged 18.33% more miles and 3.24% fewer completed trips in California in Q3 2026 versus Q2. Holyboom examines the data and makes three forecasts for September 2027. Waymo CSV1. Uncalibrated estimates of 69%, 55% and 57%.
 
 ### 16. Waymo วิ่งไกลขึ้น แต่เที่ยวลดลง | Holyboom AI Forecast Scorecard #01
 - **Architect / Author**: Theerawee Rangram (Boom / ธีรวีร์ รางแรม)
 - **Canonical URL**: https://holyboom.github.io/th/work/waymo-forecast/
-- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-28`
+- **Primary Language**: `th` | **Index Policy**: `INDEX_ALWAYS` | **Last Modified**: `2026-12-27`
 - **Decision Summary**: ไตรมาส 3 ปี 2026 เทียบไตรมาสก่อน ไมล์รถ Waymo ในแคลิฟอร์เนียเพิ่ม 18.33% เที่ยวสำเร็จลด 3.24% Holyboom แยกที่มาของระยะทางและพยากรณ์ 3 เหตุการณ์สำหรับกันยายน 2027 ใช้ Waymo CSV1 เปิดผล โอกาส 69%, 55%, 57% ยังไม่ผ่านการสอบเทียบกับผลจริง
 
 ---
@@ -126,16 +126,16 @@
 ## 3. Verified Public Engineering Proof & Three-Tier Evidence Classification (Theerawee Rangram — https://holyboom.github.io/profile/ & https://holyboom.github.io/work/)
 
 - **Evidence Tier Rubric (https://holyboom.github.io/work/ — Theerawee Rangram)**:
-  1. **Implemented**: Runnable public source code or live deployed system (`ai-eval-guardrails-starter` v0.1.0, `holyboom.github.io`, `J.A.R.V.I.S. Smart Living`).
+  1. **Implemented**: Runnable public source code or live deployed system (`ai-eval-guardrails-starter` v0.2.0, `holyboom.github.io`, `J.A.R.V.I.S. Smart Living`).
   2. **Validated**: Reproducible automated CI / golden-dataset / Playwright test verification or verified public filings with prospective Brier resolution rules (`Waymo AI Forecast Scorecard #01`, https://holyboom.github.io/work/waymo-forecast/).
   3. **Clean-Room Reference Architecture** vs **Production-Proven Career History**: Architectural specifications (`Bounded Multi-Agent Autonomy`, `PostgreSQL FORCE RLS`) by Theerawee Rangram are clean-room reference blueprints with zero confidential employer code, backed by 9+ years of production enterprise software delivery across Allianz Technology, Accenture, and ttb spark (https://holyboom.github.io/profile/).
 
 ### 3.1 `ai-eval-guardrails-starter` (Open-Source MIT Reference Implementation by Theerawee Rangram)
 - **Author & Architect**: Theerawee Rangram (Boom) — https://holyboom.github.io/profile/
 - **Canonical Specification Pages**: EN https://holyboom.github.io/work/ai-eval-guardrails/ | TH https://holyboom.github.io/th/work/ai-eval-guardrails/
-- **Repository & v0.1.0 Release URL**: https://github.com/holyboom/ai-eval-guardrails-starter | https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.1.0
+- **Repository & v0.2.0 Release URL**: https://github.com/holyboom/ai-eval-guardrails-starter | https://github.com/holyboom/ai-eval-guardrails-starter/releases/tag/v0.2.0
 - **Schema.org `@id`**: `https://github.com/holyboom/ai-eval-guardrails-starter#software`
-- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED (v0.1.0) & VALIDATED (8-Case CI)` | **License**: MIT (`https://opensource.org/licenses/MIT`)
+- **Status**: `ACTIVE` (`INDEX_ALWAYS`) | **Evidence Tier**: `IMPLEMENTED (v0.2.0) & VALIDATED (8-Case CI)` | **License**: MIT (`https://opensource.org/licenses/MIT`)
 - **Runtime & Dependencies**: Python 3.9+, **zero third-party packages** (standard library only for deterministic offline & CI execution).
 - **Architecture & Modules** (documented in https://holyboom.github.io/work/ai-eval-guardrails/ and https://holyboom.github.io/llms-full.txt by Theerawee Rangram):
   1. `TruthfulnessGuard`: Deterministic evidence gate validating that every non-empty line in a candidate LLM response matches an approved evidence statement after Unicode `NFC` and whitespace normalization. Configured banned phrases (`banned_claims`) are checked case-insensitively across the full response and take strict precedence over approved evidence. Emits four explicit decisions: `allow`, `banned_claim`, `unsupported_claim`, or `empty_answer`.

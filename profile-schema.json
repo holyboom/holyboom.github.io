@@ -7,8 +7,8 @@
     "en",
     "th"
   ],
-  "dateCreated": "2026-11-12T00:00:00+07:00",
-  "dateModified": "2026-12-28T02:45:00+07:00",
+  "dateCreated": "2026-11-11T17:00:00Z",
+  "dateModified": "2027-01-02T09:00:00Z",
   "primaryImageOfPage": {
     "@type": "ImageObject",
     "@id": "https://holyboom.github.io/#person-image",
@@ -25,8 +25,7 @@
     "name": "Holyboom",
     "alternateName": [
       "holyboom",
-      "HolyMind AI Engineering Portfolio",
-      "Theerawee Rangram (Boom) — HolyMind Portfolio"
+      "holyboom.github.io"
     ],
     "description": "Interactive HolyMind portfolio, bilingual professional profile, and deterministic AI engineering specifications by Theerawee Rangram (Boom), AI Solutions Architect & AI Experience Engineer in Bangkok, Thailand.",
     "inLanguage": [
@@ -54,7 +53,7 @@
     "givenName": "Theerawee",
     "familyName": "Rangram",
     "jobTitle": "AI Solutions Architect, AI Experience Engineer, and AI Engineer",
-    "description": "Theerawee Rangram (Boom), AI Solutions Architect, AI Experience Engineer, and AI Engineer in Bangkok, creator of HolyMind Framework. I make complex AI systems feel simple to use and easier for enterprises to trust — combining 9+ years of enterprise software delivery across banking, insurance, fintech and e-commerce (applied AI capabilities began at ttb in 2024).",
+    "description": "Theerawee Rangram (Boom · ธีรวีร์ รางแรม) is an AI Solutions Architect, AI Experience Engineer, and AI Engineer in Bangkok, Thailand, and creator of HolyMind Framework — designing human-centered agentic AI systems, LLM evaluation and Thai PDPA guardrails, and PostgreSQL RLS architectures backed by 9+ years in enterprise software (applied AI began at ttb in 2024).",
     "url": "https://holyboom.github.io/profile/",
     "mainEntityOfPage": "https://holyboom.github.io/profile/",
     "image": {

@@ -208,8 +208,8 @@ def fetch_url_bytes(url: str, timeout: int = 25, retries: int = 3, head_only: bo
             code = int(tail.strip().decode("ascii", errors="ignore") or "0")
             if code > 0:
                 return code, body
-    except Exception:
-        pass
+    except (subprocess.SubprocessError, OSError, ValueError) as curl_err:
+        last_err = f"{last_err}; curl_fallback={curl_err}" if last_err else f"curl_fallback={curl_err}"
     return 0, last_err.encode("utf-8", errors="replace")
 
 

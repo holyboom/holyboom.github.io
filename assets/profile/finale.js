@@ -219,8 +219,8 @@
    layoutWidth=innerWidth;layoutHeight=innerHeight;
   }
   function progress(y){return y>=end-1?1:clamp((y-start)/Math.max(1,end-start));}
-  function load(){if(loaded)return;loaded=true;for(const s of model.skills){const img=new Image();img.src='/assets/skills/'+s.id+'.webp';img.decode().then(async()=>{let bitmap=img;if(root.createImageBitmap){try{bitmap=await createImageBitmap(img,{resizeWidth:160,resizeHeight:160,resizeQuality:'high'});}catch{}}if(bitmap===img){const tile=document.createElement('canvas');tile.width=tile.height=160;tile.getContext('2d').drawImage(img,0,0,160,160);bitmap=tile;}textures.set(s.id,bitmap);img.removeAttribute('src');wake();}).catch(()=>{});}}
-  function desired(y){if(y>start-innerHeight*1.4)load();return y>=start&&y<anchors[10];}
+  function load(){if(loaded)return;loaded=true;for(const s of model.skills){const img=new Image();img.src='/assets/skills/'+s.id+'.webp';img.decode().then(async()=>{let bitmap=img;if(root.createImageBitmap){try{bitmap=await createImageBitmap(img,{resizeWidth:160,resizeHeight:160,resizeQuality:'high'});}catch(err){if(err)bitmap=img;}}if(bitmap===img){const tile=document.createElement('canvas');tile.width=tile.height=160;tile.getContext('2d').drawImage(img,0,0,160,160);bitmap=tile;}textures.set(s.id,bitmap);img.removeAttribute('src');wake();},()=>{img.removeAttribute('src');wake();});}}
+  function desired(y){if(y>start-innerHeight*1.4)load();return y>=start&&y<anchors[10]-1;}
   function host(y){const wanted=desired(y),p=progress(y);document.documentElement.classList.toggle('profile-finale-active',wanted);if(!wanted){thoughtLayer?.hide();if(active){active=false;settled=false;professional.classList.remove('finale-active','finale-settled');portal.style.display='none';caption?.classList.remove('is-visible');}return null;}
    if(!active){active=true;sourceRect=sourceBounds(y);padding=stagePadding();}
    professional.classList.add('finale-active');const nextSettled=p>=1;if(settled&&!nextSettled)time.capture();settled=nextSettled;professional.classList.toggle('finale-settled',settled);

@@ -54,8 +54,8 @@ All **14 canonical HTML routes** (`6` bilingual EN/TH pairs + `/` + `/audio-cred
 gh repo edit holyboom/ai-eval-guardrails-starter \
   --homepage "https://holyboom.github.io/work/ai-eval-guardrails/"
 
-# 2) Update v0.1.0 release notes with the /work/ hub + all 3 bilingual HTML specification pillars + architect profile + llms-full.txt
-gh release edit v0.1.0 \
+# 2) Update v0.2.0 release notes with the /work/ hub + all 3 bilingual HTML specification pillars + architect profile + llms-full.txt
+gh release edit v0.2.0 \
   --repo holyboom/ai-eval-guardrails-starter \
   --notes "Production LLM evaluation & Thai PDPA PII redaction guardrails (exit codes 0/1/2).
 - Engineering Specifications & Case Studies Hub (EN/TH): https://holyboom.github.io/work/ | https://holyboom.github.io/th/work/
